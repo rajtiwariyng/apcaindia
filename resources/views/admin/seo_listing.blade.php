@@ -1,15 +1,11 @@
 @include('Admin::common-file.header')
 @include('Admin::common-file.sidebar')
-@php $pagetitle = 'Manage SEO (page titles & descriptions)'; @endphp
+@php $pagetitle = 'SEO'; @endphp
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <div class="content-wrapper moncord-navigator-main-container">
  <section class="content-header">
       <h1 class="info-box-text">{{ $pagetitle }}
       </h1>
-      <ol class="breadcrumb">
-        <li><a href="{{ url('/admin/dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-        <li class="active">{{ $pagetitle }}</li>
-      </ol>
     </section>
   <section class="content">
     <div class="moncord-navigator-container">
@@ -24,9 +20,9 @@
                        <i class="fa fa-search"></i>
                     </button>
                   </div>
-                  <div class="btn" onclick="gotopage('seo/create')">Add SEO for a page</div>
+                  <div class="btn" onclick="gotopage('seo/create')">Add SEO entry</div>
                 </div>
-                <p style="margin:10px 0 0">Pages with no entry here show a default title. Blog posts and International Program pages are also edited from their own editors (saving a post there overwrites its entry here).</p>
+                <p class="seo-note"><i class="fa fa-info-circle"></i> Pages without an entry use a default title. Blogs and International Program pages also save their SEO from their own forms.</p>
 
                 <div class="documentTable" id="content">
                   @include('Admin::seo_ajax')

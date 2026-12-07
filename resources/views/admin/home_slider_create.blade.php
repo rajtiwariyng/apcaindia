@@ -66,7 +66,7 @@ if(count($data)>0) {
 
             <div class="form-group">
               <label for="">Caption <span class="astric">*</span></label>
-              <input type="text" name="caption" id="caption" placeholder="caption" class="form-control" value="{{ $caption }}">
+              <input type="text" name="caption" id="caption" class="form-control" value="{{ $caption }}">
             </div>
 
             <div class="form-group">
@@ -99,13 +99,13 @@ if(count($data)>0) {
 
             <div class="form-group">
               <label for="order_by">Order <span class="astric">*</span></label>
-              <input type="text" name="order_by" id="order_by" placeholder="Slider Order" class="form-control" value="{{ $order_by }}" maxlength="2">
+              <input type="text" name="order_by" id="order_by" class="form-control" value="{{ $order_by }}" maxlength="2">
             </div>
 
             <div class="form-group">
               <label for="">Publishing options</label>
               <select class="form-control" id="publishingOption" name="publishingOption">
-                <option value="">Please select status</option>
+                <option value="">Select</option>
                 <option value="1" {{ $status=="1" ? 'selected' : '' }}>Published</option>
                 <option value="0" {{ $status=="0" ? 'selected' : '' }}>Unpublished</option>
               </select>

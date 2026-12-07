@@ -72,7 +72,7 @@ $status="";
             <form action="" onsubmit="return upatecmsdata()">    
                <div class="form-group">
                   <label for=""> Name<span class="astric">*</span></label>                              
-                  <input type="text" name="name" id="name" placeholder="Enter Your Name" class="form-control ckeditor" value="<?php echo $category_name;?>">                    
+                  <input type="text" name="name" id="name" class="form-control ckeditor" value="<?php echo $category_name;?>">                    
                 </div>
                        
                 
@@ -82,7 +82,7 @@ $status="";
             <label for="">Publishing options <span class="astric"></span></label>                  
                  
                 <select class="form-control" id="publishingOption" name="publishingOption">                 
-                      <option value="">Please select publishing options</option>
+                      <option value="">Select</option>
                       <option value="1" <?php if($status=="1"){echo "selected";}?> >Published</option>
                       <option value="0" <?php if($status=="0"){echo "selected";} ?> >Unpublished</option>
                  

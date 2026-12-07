@@ -67,7 +67,7 @@ $status="";
             <form action="" onsubmit="return upatecmsdata()">    
                <div class="form-group">
                   <label for="">Question<span class="astric">*</span></label>                              
-                  <input type="text" name="question" id="question" placeholder="Enter Your question" class="form-control" value="<?php echo $question;?>">                    
+                  <input type="text" name="question" id="question" class="form-control" value="<?php echo $question;?>">                    
                 </div>
                  <div class="form-group">
                   <label for="">Answer <span class="astric">*</span></label>                 
@@ -77,7 +77,7 @@ $status="";
                 <div class="form-group">
                     <label for="">Show on Homepage<span class="astric"></span></label>                 
                 <select class="form-control" id="home" name="home">                 
-                      <option value="">Please select display options</option>
+                      <option value="">Select</option>
                       <option value="0" <?php if($home=="0"){echo "selected";}?> >No</option>
                       <option value="1" <?php if($home=="1"){echo "selected";} ?> >Yes</option>                 
                 </select>                 
@@ -89,7 +89,7 @@ $status="";
                     <label for="">Status<span class="astric"></span></label>                  
                          
                     <select class="form-control" id="publishingOption" name="publishingOption">                 
-                          <option value="">Please select</option>
+                          <option value="">Select</option>
                           <option value="1" <?php if($status=="1"){echo "selected";}?> >Published</option>
                           <option value="0" <?php if($status=="0"){echo "selected";} ?> >Unpublished</option>
                     </select>

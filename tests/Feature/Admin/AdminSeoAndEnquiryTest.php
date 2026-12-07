@@ -48,7 +48,7 @@ class AdminSeoAndEnquiryTest extends TestCase
     public function test_listing_and_forms_render(): void
     {
         $id = DB::table('tbl_seo')->value('id');
-        $this->asAdmin()->get('/admin/seo/listing')->assertOk()->assertSee('Manage SEO');
+        $this->asAdmin()->get('/admin/seo/listing')->assertOk()->assertSee('<h1 class="info-box-text">SEO', false);
         $this->asAdmin()->get('/admin/seo/create')->assertOk();
         $this->asAdmin()->get('/admin/seo/create/'.$id)->assertOk();
         $this->asAdmin()->get('/admin/seo/create/999999999')->assertNotFound();

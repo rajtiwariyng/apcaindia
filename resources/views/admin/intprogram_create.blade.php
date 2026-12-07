@@ -80,17 +80,17 @@ $getcategory=DB::table('tbl_blog_category')->where('status','=','1')->get();
             <form action="" onsubmit="return upatecmsdata()">    
                <div class="form-group">
                   <label for=""> Name<span class="astric">*</span></label>                              
-                  <input type="text" name="name" id="name" placeholder="Enter Your Name" class="form-control" value="<?php echo $name;?>">                    
+                  <input type="text" name="name" id="name" class="form-control" value="<?php echo $name;?>">                    
                 </div>
 
                 <div class="form-group">
                   <label for="">Duration<span class="astric">*</span></label>                              
-                  <input type="text" name="duration" id="duration" placeholder="Enter Your duration" class="form-control" value="<?php echo $duration;?>">                    
+                  <input type="text" name="duration" id="duration" class="form-control" value="<?php echo $duration;?>">                    
                 </div>
 
                 <div class="form-group">
                   <label for="slug">Slug<span class="astric">*</span></label>                              
-                  <input type="text" name="slug" id="slug" placeholder="Enter Your slug" class="form-control" value="<?php echo $slug;?>">                    
+                  <input type="text" name="slug" id="slug" class="form-control" value="<?php echo $slug;?>">                    
                 </div>
                
                 <div class="form-group">
@@ -116,7 +116,7 @@ $getcategory=DB::table('tbl_blog_category')->where('status','=','1')->get();
                   </div>          
                 <div class="form-group">
                   <label for="">Order<span class="astric">*</span></label>                              
-                  <input type="text" name="order_by" id="order_by" placeholder="Enter Your order_by" class="form-control" value="<?php echo $order_by;?>">                    
+                  <input type="text" name="order_by" id="order_by" class="form-control" value="<?php echo $order_by;?>">                    
                 </div>
                
 
@@ -125,7 +125,7 @@ $getcategory=DB::table('tbl_blog_category')->where('status','=','1')->get();
             <label for="">Publishing options <span class="astric"></span></label>                  
                  
                 <select class="form-control" id="publishingOption" name="publishingOption">                 
-                      <option value="">Please select publishing options</option>
+                      <option value="">Select</option>
                       <option value="1" <?php if($status=="1"){echo "selected";}?> >Published</option>
                       <option value="0" <?php if($status=="0"){echo "selected";} ?> >Unpublished</option>
                  

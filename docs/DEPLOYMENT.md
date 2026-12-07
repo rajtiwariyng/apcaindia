@@ -117,6 +117,11 @@ Package: `docs/deploy/build_demo_package_19.py` -> `deploy19_part1.zip` (26 file
 Verified on the demo: Add Blog and Add Home Program show the new title, breadcrumb and two-column layout.
 **Rollback:** copy the files back from the backup, `sudo -u www php artisan view:clear`.
 
+## Fourteenth deployment — 2026-12-07 (admin: breadcrumbs removed, text clean-up, one scrollbar)
+Package: `docs/deploy/build_demo_package_20.py` -> `deploy20_part1.zip` (53 files; manifest check 0 problems; no database change). Backup: `/root/apca_backup_20261207_textclean/files/`. Then `view:clear`.
+Verified on the demo: Blogs list titled "Blogs", no breadcrumb, "+ Add Blog", description plain text without "Read more", one scrollbar (wrapper no longer scrolls), 20px gap both sides.
+**Rollback:** copy the files back from the backup, `sudo -u www php artisan view:clear`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

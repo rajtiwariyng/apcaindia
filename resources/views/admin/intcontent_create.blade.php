@@ -63,17 +63,17 @@ if (count($data) > 0) {
                 <div class="box box-info">
                     <form action="" onsubmit="return updateintakecalender()" method="post">
                         <div class="form-group">
-                          <label for="">Seaction 1<span class="astric">*</span></label>
+                          <label for="">Section 1<span class="astric">*</span></label>
                           <textarea rows="5" class="form-control ckeditor" id="content" name="content"><?php echo $content;?></textarea> 
                         </div>
 
                         <div class="form-group">
                           <label for="">Program Title<span class="astric">*</span></label>                              
-                          <input type="text" name="program_title" id="program_title" placeholder="Enter Your program_title" class="form-control ckeditor" value="<?php echo $program_title;?>">                    
+                          <input type="text" name="program_title" id="program_title" class="form-control ckeditor" value="<?php echo $program_title;?>">                    
                         </div>
                         <div class="form-group">
                           <label for="">Student Title<span class="astric">*</span></label>                              
-                          <input type="text" name="students_title" id="students_title" placeholder="Enter Your students_title" class="form-control ckeditor" value="<?php echo $students_title;?>">                    
+                          <input type="text" name="students_title" id="students_title" class="form-control ckeditor" value="<?php echo $students_title;?>">                    
                         </div>
                         <div class="form-group">
                           <label for="">Description <span class="astric">*</span></label>
@@ -81,8 +81,8 @@ if (count($data) > 0) {
                         </div>
 
                         <div class="form-group">
-                          <label for="">Youtube Video ID (vSnjVGTW8D4)<span class="astric">*</span></label>                              
-                          <input type="text" name="url" id="url" placeholder="Enter Your url" class="form-control" value="<?php echo $url;?>">                    
+                          <label for="">YouTube video ID<span class="astric">*</span></label>                              
+                          <input type="text" name="url" id="url" placeholder="e.g. vSnjVGTW8D4" class="form-control" value="<?php echo $url;?>">                    
                         </div>
 
                         <div class="clearfix"></div>

@@ -88,7 +88,7 @@ if(count($data)>0) {
             <div class="form-group">
                             <label for="">Banner For Page <span class="astric"></span></label>
                             <select class="form-control" id="page" name="page">
-                                <option value="">Please select page</option>
+                                <option value="">Select page</option>
                                 <option value="home" {{ $pageSlug == 'home' ? 'selected' : '' }}>Home</option>
                                 <option value="advanced-diploma-in-pastry-bakery-arts" {{ $pageSlug == 'advanced-diploma-in-pastry-bakery-arts' ? 'selected' : '' }}>Advanced Diploma in Pastry & Bakery Arts</option>
                                 <option value="advanced-diploma-in-culinary-arts" {{ $pageSlug == 'advanced-diploma-in-culinary-arts' ? 'selected' : '' }}>Advanced Diploma in Culinary Arts</option>

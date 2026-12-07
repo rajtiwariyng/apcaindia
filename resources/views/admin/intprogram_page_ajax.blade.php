@@ -38,7 +38,8 @@
                                                    
                          }
                   $blogdescp=$dataresult->description;
-                  $blogshortdesc=substr($blogdescp,0,250);
+                  // plain text for the list (cutting the HTML at 250 chars broke tags and leaked inner tables)
+                  $blogshortdesc=e(\Illuminate\Support\Str::limit(trim(preg_replace('/\s+/u',' ',html_entity_decode(strip_tags($blogdescp), ENT_QUOTES))), 220));
                   $totalWord = str_word_count($blogdescp);
 
                  ?>
@@ -48,11 +49,10 @@
                       <td>
                       <?php if($totalWord >5){ ?>
 
-                      <span id="longMsg<?php echo $sn; ?>" style="display:none;"><?php echo $blogdescp ; ?></span>               
-                   <span id="shortMsg<?php echo $sn; ?>">
+                                     
+                   <span id="shortMsg<?php echo $sn; ?>" class="admin-clamp">
                    <?php echo $blogshortdesc." "; ?>
                   <!--  <span style="color:red;cursor:pointer;" onclick="abc(<?php //echo $sn; ?>)">Read more...</span> -->
-                    <a href="{{url('/')}}/admin/intprogrampage/create/<?php echo $dataresult->uniqueid;?>" title="Edit details"> <span style="color:red;cursor:pointer;">Read more...</span></a>
                    </span>
 
                    <br/>
@@ -61,7 +61,7 @@
                       }
                       else
                       {                  
-                      echo $blogdescp ;
+                      echo $blogshortdesc;
                       }
                     ?>
                     </td>

@@ -75,7 +75,7 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
             <form action="" onsubmit="return updategallery()">    
                <div class="form-group">
                   <label for="">Caption<span class="astric">*</span></label>                              
-                  <input type="text" name="caption" id="caption" placeholder="caption" class="form-control ckeditor" value="<?php echo $caption;?>">                    
+                  <input type="text" name="caption" id="caption" class="form-control ckeditor" value="<?php echo $caption;?>">                    
                 </div> 
              <div class="form-group">
                     <label for="">Image<span class="astric">*</span></label>
@@ -101,7 +101,7 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
                     <label for="">Category<span class="astric"></span></label>                 
               <select class="form-control" id="category" name="category">                 
                 <?php $select=''; if($category == ''){ $select = '"selected"';} ?>                
-                      <option value="" <?php echo $select; ?>>Please select event</option>
+                      <option value="" <?php echo $select; ?>>Select</option>
                       @if(count($data['eventcategory'])>0)
                       @foreach($data['eventcategory'] as $categories)
                       <option <?php if($categories->name==$category){echo "selected";}else{echo "";}?> value="{{$categories->name}}">{{$categories->name}}</option>
@@ -116,7 +116,7 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
             <label for="">Publishing options <span class="astric"></span></label>                  
                  
                 <select class="form-control" id="publishingOption" name="publishingOption">                 
-                      <option value="">Please select publishing options</option>
+                      <option value="">Select</option>
                       <option value="1" <?php if($status=="1"){echo "selected";}?> >Published</option>
                       <option value="0" <?php if($status=="0"){echo "selected";} ?> >Unpublished</option>
                  

@@ -50,7 +50,7 @@ class NewsTest extends TestCase
     {
         $this->get('/admin/news/listing')->assertRedirect('/admin-login');
         $this->post('/admin/news/addupdate', ['title' => 'x'])->assertRedirect('/admin-login');
-        $this->asAdmin()->get('/admin/news/listing')->assertOk()->assertSee('Manage News');
+        $this->asAdmin()->get('/admin/news/listing')->assertOk()->assertSee('News &amp; Events', false);
         $this->asAdmin()->get('/admin/news/create')->assertOk()->assertSee('In the News');
         $row = $this->insertNews(['title' => 'Test open day', 'slug' => 'test-open-day-'.uniqid(), 'description' => '<p>Text</p>']);
         $this->asAdmin()->get('/admin/news/create/'.$row->uniqueid)->assertOk()->assertSee('Test open day');

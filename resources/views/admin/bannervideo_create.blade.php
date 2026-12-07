@@ -106,7 +106,7 @@ if (count($data) > 0) {
                         <div class="form-group">
                             <label for="">Banner For Page <span class="astric"></span></label>
                             <select class="form-control" id="page" name="page">
-                                <option value="">Please select page</option>
+                                <option value="">Select page</option>
                                 <option value="home" {{ $pageSlug == 'home' ? 'selected' : '' }}>Home</option>
                                 <option value="contact-us" {{ $pageSlug == 'contact-us' ? 'selected' : '' }}>Contact Us</option>
                                 <option value="about-us" {{ $pageSlug == 'about-us' ? 'selected' : '' }}>About Us</option>
@@ -131,7 +131,7 @@ if (count($data) > 0) {
                         <div class="form-group">
                             <label for="">Publishing Options <span class="astric"></span></label>
                             <select class="form-control" id="publishingOption" name="publishingOption">
-                                <option value="">Please select status</option>
+                                <option value="">Select</option>
                                 <option value="1" <?php if($status == "1") { echo "selected"; } ?>>Published</option>
                                 <option value="0" <?php if($status == "0") { echo "selected"; } ?>>Unpublished</option>
                             </select>

@@ -61,7 +61,7 @@ if (count($data) > 0) {
                     <form action="" onsubmit="return updatepdf()">
                         <div class="form-group">
                           <label for="">Title<span class="astric">*</span></label>                              
-                          <input type="text" name="title" id="title" placeholder="Enter Your title" class="form-control ckeditor" value="<?php echo $title;?>">                    
+                          <input type="text" name="title" id="title" class="form-control ckeditor" value="<?php echo $title;?>">                    
                         </div>
 
                         <div class="form-group">
@@ -88,7 +88,7 @@ if (count($data) > 0) {
                         <div class="form-group">
                             <label for="">Course Type <span class="astric"></span></label>
                             <select class="form-control" id="page" name="page">
-                                <option value="">Please select</option>
+                                <option value="">Select</option>
                                 <option value="Full Time Programs Flyer" {{ $pageSlug == 'Full Time Programs Flyer' ? 'selected' : '' }}>Full Time Programs Flyer</option>
                                 <option value="Short Intensive Programs Flyer" {{ $pageSlug == 'Short Intensive Programs Flyer' ?'selected' : '' }}>Short Intensive Programs Flyer</option>
                                 <option value="Part-Time Weekend Programs Flyer" {{ $pageSlug == 'Part-Time Weekend Programs Flyer' ? 'selected' : '' }}>Part-Time Weekend Programs Flyer</option>
@@ -100,7 +100,7 @@ if (count($data) > 0) {
                         <div class="form-group">
                             <label for="">Publishing Options <span class="astric"></span></label>
                             <select class="form-control" id="publishingOption" name="publishingOption">
-                                <option value="">Please select status</option>
+                                <option value="">Select</option>
                                 <option value="1" <?php if($status == "1") { echo "selected"; } ?>>Published</option>
                                 <option value="0" <?php if($status == "0") { echo "selected"; } ?>>Unpublished</option>
                             </select>

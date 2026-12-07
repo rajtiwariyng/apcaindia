@@ -79,19 +79,19 @@ $getcategory=DB::table('tbl_blog_category')->where('status','=','1')->get();
             <form action="" onsubmit="return upatecmsdata()">    
                <div class="form-group">
                   <label for="">Name<span class="astric">*</span></label>                              
-                  <input type="text" name="name" id="name" placeholder="Enter Your Name" class="form-control ckeditor" value="<?php echo $name;?>">                    
+                  <input type="text" name="name" id="name" class="form-control ckeditor" value="<?php echo $name;?>">                    
                 </div>
                <div class="form-group">
                   <label for="">Designation<span class="astric">*</span></label>                              
-                  <input type="text" name="designation" id="designation" placeholder="Enter Your Designation" class="form-control" value="<?php echo $designation;?>">                    
+                  <input type="text" name="designation" id="designation" class="form-control" value="<?php echo $designation;?>">                    
                 </div>
                 <div class="form-group">
-                  <label for="">Instagram Url</label>                              
-                  <input type="text" name="insta" id="insta" placeholder="Insta Profile Url" class="form-control ckeditor" value="<?php echo $insta;?>">                    
+                  <label for="">Instagram URL</label>                              
+                  <input type="text" name="insta" id="insta" placeholder="https://www.instagram.com/…" class="form-control ckeditor" value="<?php echo $insta;?>">                    
                 </div>
                 <div class="form-group">
-                  <label for="">Facebook Url</label>                              
-                  <input type="text" name="facebook" id="facebook" placeholder="Facebook Profile Url" class="form-control ckeditor" value="<?php echo $facebook;?>">                    
+                  <label for="">Facebook URL</label>                              
+                  <input type="text" name="facebook" id="facebook" placeholder="https://www.facebook.com/…" class="form-control ckeditor" value="<?php echo $facebook;?>">                    
                 </div>
                 <div class="form-group">
                       <label for="">Image<span class="astric">*</span></label>
@@ -125,7 +125,7 @@ $getcategory=DB::table('tbl_blog_category')->where('status','=','1')->get();
             <label for="">Status<span class="astric"></span></label>                  
                  
                 <select class="form-control" id="publishingOption" name="publishingOption">                 
-                      <option value="">Please select</option>
+                      <option value="">Select</option>
                       <option value="1" <?php if($status=="1"){echo "selected";}?> >Published</option>
                       <option value="0" <?php if($status=="0"){echo "selected";} ?> >Unpublished</option>
                 </select>

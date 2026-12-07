@@ -54,7 +54,7 @@
                                     Your browser does not support the video tag.
                                 </video>
                             @else
-                                NO
+                                <span class="text-muted">—</span>
                             @endif
                          </td>
                          <td>{{ str_replace('-', ' ', $dataresult->pages) }}</td>

@@ -110,11 +110,11 @@ $getcategory=DB::table('tbl_blog_category')->where('status','=','1')->get();
                     <p class="" id="imgTest"> </p>
                 </div> 
                 <div class="form-group">
-                    <label for="">Img Alt <span class="astric">*</span></label>
+                    <label for="">Image alt text <span class="astric">*</span></label>
                     <input type="text" class="form-control" id="img_alt" name="img_alt" value="<?php echo $img_alt;?>" maxlength="300">
                 </div>
                 <div class="form-group">
-                    <label for="">Select category <span class="astric">*</span></label>                  
+                    <label for="">Category <span class="astric">*</span></label>                  
                   @if($btnName!="Update")
                     <select class="form-control" id="catgoryName" name="catgoryName">                 
                       <option value="">Select category</option>
@@ -172,7 +172,7 @@ $getcategory=DB::table('tbl_blog_category')->where('status','=','1')->get();
             <label for="">Publishing options <span class="astric"></span></label>                  
                  
                 <select class="form-control" id="publishingOption" name="publishingOption">                 
-                      <option value="">Please select</option>
+                      <option value="">Select</option>
                       <option value="1" <?php if($status=="1"){echo "selected";}?> >Published</option>
                       <option value="0" <?php if($status=="0"){echo "selected";} ?> >Unpublished</option>
                  

@@ -23,7 +23,7 @@
                 <div class="form-group">
                   <label for="image">News Image</label>
                   <input type="file" id="image" accept=".jpg,.jpeg,.png" onchange="previewImage()">
-                  <div class="news-hint">JPG or PNG, under 2 MB. Shown on the News page card (and at the top of the item's own page). Without an image the card shows the APCA logo.{{ $isEdit ? ' Leave empty to keep the current image.' : '' }}</div>
+                  <div class="news-hint">JPG or PNG, max 2 MB. No image = APCA logo.{{ $isEdit ? ' Empty keeps the current image.' : '' }}</div>
                   <img id="preview" class="img-responsive news-preview" src="{{ $isEdit && $news->image ? url('assets/upload/news/'.rawurlencode($news->image)) : '' }}" alt="" style="{{ $isEdit && $news->image ? '' : 'display:none' }}">
                 </div>
                 <div class="form-group">
@@ -46,12 +46,12 @@
                 <div class="form-group">
                   <label for="external_url">READ MORE link</label>
                   <input type="url" id="external_url" class="form-control" value="{{ $v('external_url') }}" maxlength="1000" placeholder="https://… (the article on the newspaper's website)">
-                  <div class="news-hint">For press coverage: the card's READ MORE opens this link in a new tab. Leave empty to give the item its own page on this site (then fill the full description).</div>
+                  <div class="news-hint">Press coverage: opens in a new tab. Empty = own page on this site.</div>
                 </div>
                 <div class="form-group">
                   <label for="pdf">PDF (newsletter)</label>
                   <input type="file" id="pdf" accept=".pdf">
-                  <div class="news-hint">Optional, under 20 MB. If a PDF is attached, the card opens the PDF.</div>
+                  <div class="news-hint">Optional, max 20 MB. The card then opens the PDF.</div>
                   @if($isEdit && $news->pdf)
                     <div style="margin-top:6px">Current: <a href="{{ url('assets/upload/news/pdf/'.rawurlencode($news->pdf)) }}" target="_blank" rel="noopener">{{ $news->pdf }}</a>
                       &nbsp;<label style="font-weight:normal"><input type="checkbox" id="remove_pdf" value="1"> remove</label></div>
@@ -60,7 +60,7 @@
                 <div class="form-group">
                   <label for="news_date">News Date<span class="astric">*</span></label>
                   <input type="date" id="news_date" class="form-control" value="{{ $v('news_date', date('Y-m-d')) }}">
-                  <div class="news-hint">The date shown on the news. News is listed newest date first.</div>
+                  <div class="news-hint">Newest date is listed first.</div>
                 </div>
                 <div class="form-group">
                   <label for="title">Title<span class="astric">*</span></label>
@@ -69,27 +69,27 @@
                 <div class="form-group">
                   <label for="slug">Slug (page address)<span class="astric">*</span></label>
                   <input type="text" id="slug" class="form-control" value="{{ $v('slug') }}" maxlength="180" oninput="slugTouched = true">
-                  <div class="news-hint">The news page will be {{ url('news') }}/<strong id="slug_preview">{{ $v('slug') }}</strong>. Filled from the title; only letters, numbers and dashes are kept.</div>
+                  <div class="news-hint">The news page will be {{ url('news') }}/<strong id="slug_preview">{{ $v('slug') }}</strong>. Filled from the title.</div>
                 </div>
                 <div class="form-group">
                   <label for="short_desc">Short Description</label>
                   <textarea rows="3" id="short_desc" class="form-control" maxlength="500">{{ $v('short_desc') }}</textarea>
-                  <div class="news-hint">Optional: 1–3 lines shown on the card.</div>
+                  <div class="news-hint">1–3 lines for the card.</div>
                 </div>
                 <div class="form-group">
                   <label for="description">Full Description</label>
-                  <div class="news-hint">Needed only when there is no READ MORE link and no PDF (the item then gets its own page).</div>
+                  <div class="news-hint">Only needed when there is no link and no PDF.</div>
                   <textarea rows="5" class="form-control ckeditor" id="description">{{ $v('description') }}</textarea>
                 </div>
                 <div class="form-group">
                   <label for="metatitle">Meta Title (SEO)</label>
                   <input type="text" id="metatitle" class="form-control" value="{{ $v('metatitle') }}" maxlength="300">
-                  <div class="news-hint">Optional. Empty = the news title + " | APCA India".</div>
+                  <div class="news-hint">Empty = news title + " | APCA India".</div>
                 </div>
                 <div class="form-group">
                   <label for="metadesc">Meta Description (SEO)</label>
                   <textarea rows="3" id="metadesc" class="form-control">{{ $v('metadesc') }}</textarea>
-                  <div class="news-hint">Optional. Empty = the short description.</div>
+                  <div class="news-hint">Empty = short description.</div>
                 </div>
                 <div class="form-group">
                   <label for="metakeywords">Meta Keywords (SEO)</label>
@@ -98,7 +98,7 @@
                 <div class="form-group">
                   <label for="status">Status<span class="astric">*</span></label>
                   <select id="status" class="form-control">
-                    <option value="">Please select</option>
+                    <option value="">Select</option>
                     <option value="1" @selected($isEdit && (string) $news->status === '1')>Published</option>
                     <option value="0" @selected($isEdit && (string) $news->status === '0')>Unpublished (draft)</option>
                   </select>

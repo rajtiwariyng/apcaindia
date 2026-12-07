@@ -63,7 +63,7 @@ if (count($data) > 0) {
                     <form action="" onsubmit="return updateintakecalender()" method="post">
                         <div class="form-group">
                           <label for="">Title<span class="astric">*</span></label>                              
-                          <input type="text" name="title" id="title" placeholder="Enter Your title" class="form-control ckeditor" value="<?php echo $title;?>">                    
+                          <input type="text" name="title" id="title" class="form-control ckeditor" value="<?php echo $title;?>">                    
                         </div>
                         <div class="form-group">
                           <label for="">Content <span class="astric">*</span></label>

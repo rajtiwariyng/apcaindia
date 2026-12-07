@@ -9,10 +9,6 @@
         <h1 class="info-box-text">
             Dashboard
         </h1>
-        <ol class="breadcrumb">
-            <li><a href="{{url('/admin/dashboard')}}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-            <li class="active">Dashboard</li>
-        </ol>
     </section>
     <!-- Main content -->
     <section class="content container-fluid">

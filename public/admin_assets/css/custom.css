@@ -269,13 +269,8 @@ width: 400px
 .content-wrapper > .content-header { background: #fff; padding: 18px 20px 16px; border-bottom: 1px solid #e3e6ef; margin-bottom: 4px; }
 .content-wrapper > .content-header > h1 { text-transform: none; color: #111f90; font-weight: 600; font-size: 24px; letter-spacing: 0; margin: 0; }
 .content-wrapper > .content-header > h1 > small { text-transform: none; color: #777; font-size: 14px; font-weight: 400; padding-left: 8px; }
-.content-wrapper > .content-header > .breadcrumb { top: 22px; right: 20px; font-size: 13px; background: transparent; }
-.content-wrapper > .content-header > .breadcrumb > li > a { color: #111f90; }
-.content-wrapper > .content-header > .breadcrumb > li > a:hover { color: #ff671d; }
-.content-wrapper > .content-header > .breadcrumb > .active { color: #777; }
 @media (max-width: 767px) {
   .content-wrapper > .content-header > h1 { font-size: 20px; }
-  .content-wrapper > .content-header > .breadcrumb { position: static; padding: 6px 0 0; margin: 0; }
 }
 
 /* Sidebar (2026-12-07): grouped sections; resources/views/admin/common-file/sidebar.blade.php */
@@ -340,7 +335,6 @@ a:hover > .admin-action-delete, a:focus > .admin-action-delete { background: #c6
 .ILBody .content-wrapper > .text-bold:empty { display: none; }
 .ILBody .content-wrapper > .content { padding: 20px 24px 32px; }
 .ILBody .content-wrapper > .content-header { padding: 20px 24px 18px; }
-.ILBody .content-wrapper > .content-header > .breadcrumb { right: 24px; }
 
 /* Panels: lists (.documentsBox) and forms (.box) */
 .ILBody .Documents .Start_Transaction_container .documentsBox,
@@ -432,3 +426,22 @@ a:hover > .admin-action-delete, a:focus > .admin-action-delete { background: #c6
   .ILBody .content .box.box-info form:has(> .form-group) > .form-group:not(:has(textarea, .cke, input[type=file], img, .checkbox, input[type=checkbox], input[type=radio])) { grid-column: auto; }
 }
 .ILBody .content .box .help-block, .ILBody .content .box small.text-muted, .ILBody .content .box .form-group > p { font-size: 12px; color: #7a8199; margin-top: 6px; }
+.ILBody .seo-note { margin: 0 0 14px; font-size: 12px; color: #7a8199; }
+.ILBody .seo-note .fa { color: #111f90; margin-right: 4px; }
+.ILBody .admin-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: #5a6072; font-size: 13px; max-width: 520px; }
+
+/* One scrollbar: AdminLTE made .wrapper a fixed-height scroll box inside a page that also scrolled (two scrollbars). Only the page scrolls now. */
+html, body.ILBody { height: auto; min-height: 100%; }
+.ILBody .wrapper { height: auto; min-height: 100vh; overflow: visible; overflow-x: clip; }
+.ILBody > .margin-ptag:empty, .ILBody > .margintop { position: fixed; }
+/* Even 20px around the panels (was 24px padding + 15px extra margin on lists) */
+.ILBody .content-wrapper > .content { padding: 20px 20px 28px; }
+.ILBody .content-wrapper > .content-header { padding-left: 20px; padding-right: 20px; }
+.ILBody .Documents .Start_Transaction_container { margin: 0; }
+.ILBody .control-sidebar-bg { display: none; }   /* empty AdminLTE right-panel background; slid off-screen on phones and caused sideways scrolling */
+/* Phones: the menu slides OVER the page (AdminLTE pushed page + footer 230px right, causing sideways scrolling) */
+@media (max-width: 767px) {
+  .ILBody.sidebar-open .content-wrapper, .ILBody.sidebar-open .main-footer { transform: none !important; margin-left: 0 !important; }
+  .ILBody.sidebar-open .main-sidebar { z-index: 1040; box-shadow: 8px 0 24px rgba(12,22,104,.25); }
+  .ILBody .main-header { position: relative; z-index: 1050; }   /* logo + ☰ stay above the open menu */
+}

@@ -9,17 +9,13 @@
 </style>
 <?php
 $pageurl =  Request::segment(2);
-$pagetitle="Manage Home Programs";
+$pagetitle="Home Programs";
  ?>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <div class="content-wrapper moncord-navigator-main-container">
  <section class="content-header">
       <h1 class="info-box-text">{{$pagetitle}}
       </h1>
-      <ol class="breadcrumb">
-        <li><a href="{{url('/admin/dashboard')}}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-        <li class="active">{{$pagetitle}} </li>
-      </ol>
     </section>
 <span class="text-bold">
  
@@ -43,7 +39,7 @@ $pagetitle="Manage Home Programs";
 
                   </div>            
                  
-                  <div class="btn" onclick="gotopage('homeprogram/create')">Add Program</div>
+                  <div class="btn" onclick="gotopage('homeprogram/create')">Add Home Program</div>
                 </div>
 
                 <div class="documentTable"  id="content">

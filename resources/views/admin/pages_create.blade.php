@@ -65,11 +65,11 @@ if (count($data) > 0) {
                     <form action="" onsubmit="return updatepages()" method="post">
                         <div class="form-group">
                           <label for="">Page Name<span class="astric">*</span></label>                              
-                          <input type="text" name="pages" id="pages" placeholder="Enter Your Name" class="form-control" value="<?php echo $pages;?>">                    
+                          <input type="text" name="pages" id="pages" class="form-control" value="<?php echo $pages;?>">                    
                         </div>
                         <div class="form-group">
                           <label for="">Title<span class="astric">*</span></label>                              
-                          <input type="text" name="title" id="title" placeholder="Enter Your title" class="form-control" value="<?php echo $title;?>">                    
+                          <input type="text" name="title" id="title" class="form-control" value="<?php echo $title;?>">                    
                         </div>
                         <div class="form-group">
                             <label for="">Image / Thumbnail<span class="astric">*</span></label>
@@ -122,7 +122,7 @@ if (count($data) > 0) {
                         <div class="form-group">
                             <label for="">Publishing Options <span class="astric"></span></label>
                             <select class="form-control" id="publishingOption" name="publishingOption">
-                                <option value="">Please select status</option>
+                                <option value="">Select</option>
                                 <option value="1" <?php if($status == "1") { echo "selected"; } ?>>Published</option>
                                 <option value="0" <?php if($status == "0") { echo "selected"; } ?>>Unpublished</option>
                             </select>

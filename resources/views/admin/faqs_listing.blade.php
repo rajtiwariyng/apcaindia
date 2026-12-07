@@ -9,17 +9,13 @@
 </style>
 <?php
 $pageurl =  Request::segment(2);
-$pagetitle="Manage FAQs";
+$pagetitle="FAQs";
  ?>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <div class="content-wrapper moncord-navigator-main-container">
  <section class="content-header">
       <h1 class="info-box-text">{{$pagetitle}}
       </h1>
-      <ol class="breadcrumb">
-        <li><a href="{{url('/admin/dashboard')}}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
-        <li class="active">{{$pagetitle}} </li>
-      </ol>
     </section>
 <span class="text-bold">
  
@@ -37,7 +33,7 @@ $pagetitle="Manage FAQs";
                     <button><i class="fa fa-search"></i></button>
                   </div> -->
                    <div class="searchBox">
-                    <input class="form-control searchwidth" id="search" value="" onkeydown="if (event.keyCode == 13) ajaxLoad('{{url('admin/faqs/listing')}}?search='+this.value)" placeholder="Search by description" name="search" type="text" id="search" autocomplete="off" />
+                    <input class="form-control searchwidth" id="search" value="" onkeydown="if (event.keyCode == 13) ajaxLoad('{{url('admin/faqs/listing')}}?search='+this.value)" placeholder="Search questions" name="search" type="text" id="search" autocomplete="off" />
                    <!--  <button><i class="fa fa-search"></i></button> -->
                    <button type="submit" onclick="ajaxLoad('{{url('admin/faqs/listing')}}?search='+$('#search').val())"
                     >
@@ -51,7 +47,7 @@ $pagetitle="Manage FAQs";
                   <div class="btn">Upload</div>
                   <div class="btn">Export</div> -->
                  
-                  <div class="btn" onclick="gotopage('faqs/create')">Add faqs</div>
+                  <div class="btn" onclick="gotopage('faqs/create')">Add FAQ</div>
                 </div>
 
                 <div class="documentTable"  id="content">

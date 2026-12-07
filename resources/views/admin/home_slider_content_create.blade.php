@@ -69,7 +69,7 @@ if(count($data)>0) {
 
             <div class="form-group">
               <label for="">Section 1 Title <span class="astric">*</span></label>
-              <input type="text" name="title" id="title" placeholder="title" class="form-control" value="{{ $title }}">
+              <input type="text" name="title" id="title" class="form-control" value="{{ $title }}">
             </div>
             <div class="form-group">
               <label for="">Content <span class="astric">*</span></label>
@@ -78,7 +78,7 @@ if(count($data)>0) {
 
             <div class="form-group">
               <label for="">Section  2 Title <span class="astric">*</span></label>
-              <input type="text" name="title2" id="title2" placeholder="title" class="form-control" value="{{ $title2 }}">
+              <input type="text" name="title2" id="title2" class="form-control" value="{{ $title2 }}">
             </div>
             <div class="form-group">
               <label for="">Content <span class="astric">*</span></label>
