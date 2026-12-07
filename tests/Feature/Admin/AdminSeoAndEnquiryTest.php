@@ -106,4 +106,30 @@ class AdminSeoAndEnquiryTest extends TestCase
                 ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;Test Visitor', false);
         }
     }
+
+    public function test_enquiry_filters_apply_to_list_and_download(): void
+    {
+        $tag = 'Filter'.uniqid();
+        $rows = [
+            ['full_name' => $tag.' Recent', 'page_name' => $tag.' Form A', 'created_at' => now()->subDay()],
+            ['full_name' => $tag.' Older', 'page_name' => $tag.' Form B', 'created_at' => now()->subDays(40)],
+        ];
+        foreach ($rows as $r) {
+            DB::table('contactus')->insert($r + ['email' => 'filter@example.com', 'mobile' => '9999999999', 'program' => 'Test Program',
+                'questions' => 'Test question', 'privacy' => 1, 'updated_at' => now()]);
+        }
+
+        $this->asAdmin()->get('/admin/contactus')->assertOk()->assertSee('Enquiries / Leads')->assertSee($tag.' Form A (1)');
+        $this->asAdmin()->get('/admin/contactus?search='.$tag)->assertOk()
+            ->assertSee($tag.' Recent')->assertSee($tag.' Older')->assertSee('badge-new', false);
+        $this->asAdmin()->get('/admin/contactus?search='.$tag.'&form='.urlencode($tag.' Form B'))->assertOk()
+            ->assertSee($tag.' Older')->assertDontSee($tag.' Recent');
+        $from = now()->subDays(10)->format('Y-m-d');
+        $this->asAdmin()->get('/admin/contactus?search='.$tag.'&from='.$from)->assertOk()
+            ->assertSee($tag.' Recent')->assertDontSee($tag.' Older')
+            ->assertSee('/admin/contact-download?search='.$tag.'&amp;from='.$from, false);
+        $this->asAdmin()->get('/admin/contact-download?search='.$tag.'&from='.$from)->assertOk()
+            ->assertSee($tag.' Recent')->assertDontSee($tag.' Older');
+        $this->asAdmin()->get('/admin/contactus?from=not-a-date&search='.$tag)->assertOk()->assertSee($tag.' Older');
+    }
 }

@@ -1,243 +1,85 @@
 @include('Admin::common-file.header')
 @include('Admin::common-file.sidebar')
+@php
+  // Enquiries / leads (table contactus = every site form). Filters since 2026-12-07; the download uses the same filters.
+  $pagetitle = 'Enquiries / Leads';
+  $query = array_filter($filters, fn ($v) => $v !== '');
+@endphp
 <style type="text/css">
-  
+  .enquiry-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 18px; }
+  .enquiry-filters .form-group { margin: 0; }
+  .enquiry-filters label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #555; }
+  .enquiry-filters .form-control { height: 36px; min-width: 150px; }
+  .enquiry-filters .enquiry-search { min-width: 240px; }
+  .enquiry-filters .btn { height: 36px; }
+  .enquiry-filters .btn-reset { background: #fff; border: 1px solid #999; color: #333; }
+  .enquiry-summary { margin-bottom: 12px; color: #555; }
+  .enquiry-summary .label { font-size: 12px; }
+  .badge-new { background: #ff671d; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 10px; margin-left: 6px; }
 </style>
-<?php
-  $pageurl =  Request::segment(3);  
-
- ?>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <div class="content-wrapper moncord-navigator-main-container">
+  <section class="content-header">
+    <h1 class="info-box-text">{{ $pagetitle }}
+      <small>All site forms</small>
+    </h1>
+    <ol class="breadcrumb">
+      <li><a href="{{ url('/admin/dashboard') }}"><i class="fa fa-dashboard"></i>Admin</a></li>
+      <li class="active">{{ $pagetitle }}</li>
+    </ol>
+  </section>
   <section class="content">
     <div class="moncord-navigator-container">
-       
         <div class="moncord-navi-main-container mnCreatReports Documents">
           <div class="row">
             <div class="Start_Transaction_container">
               <div class="documentsBox">
-                <div class="documentsBoxTopFlex">
-                <!--   <div class="searchBox">
-                    <input type="text" placeholder="Search">
-                    <button><i class="fa fa-search"></i></button>
-                  </div> -->
-                   <div class="searchBox">
-                    <input class="form-control searchwidth" id="search" value="" onkeydown="if (event.keyCode == 13) ajaxLoad('{{url('admin/contact-us')}}/{{$pageurl}}?search='+this.value)" placeholder="Search by name,email,phone" name="search" type="text" id="search" autocomplete="off" />
-
-                   <!--  <button><i class="fa fa-search"></i></button> -->
-                   <button type="submit" onclick="ajaxLoad('{{url('admin/request-call')}}/{{$pageurl}}?search='+$('#search').val())"
-                    >
-                       <i class="fa fa-search"></i>
-                    </button>
-
+                <form method="GET" action="{{ url('/admin/contactus') }}" class="enquiry-filters">
+                  <div class="form-group">
+                    <label for="search">Search</label>
+                    <input class="form-control enquiry-search" id="search" name="search" type="text" value="{{ $filters['search'] }}" placeholder="Name, email, phone or question" autocomplete="off">
                   </div>
+                  <div class="form-group">
+                    <label for="form">Form / page</label>
+                    <select class="form-control" id="form" name="form">
+                      <option value="">All forms</option>
+                      @foreach($forms as $f)
+                        <option value="{{ $f->page_name }}" @selected($filters['form'] === $f->page_name)>{{ $f->page_name }} ({{ $f->total }})</option>
+                      @endforeach
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="from">From</label>
+                    <input class="form-control" id="from" name="from" type="date" value="{{ $filters['from'] }}">
+                  </div>
+                  <div class="form-group">
+                    <label for="to">To</label>
+                    <input class="form-control" id="to" name="to" type="date" value="{{ $filters['to'] }}">
+                  </div>
+                  <button type="submit" class="btn btn-primary"><i class="fa fa-filter"></i> Filter</button>
+                  @if($query)
+                    <a href="{{ url('/admin/contactus') }}" class="btn btn-reset">Reset</a>
+                  @endif
+                  <a href="{{ url('/admin/contact-download').($query ? '?'.http_build_query($query) : '') }}" class="btn btn-success" style="margin-left:auto"><i class="fa fa-download"></i> Download{{ $query ? ' filtered' : '' }} ({{ $bannerifo->total() }})</a>
+                </form>
 
-                  
-                  <!-- <div class="btn">Filter</div>
-                  <div class="btn">Seperate</div>
-                  <div class="btn">Combine</div>
-                  <div class="btn">Upload</div>
-                  <div class="btn">Export</div> -->
-                  <?php 
-                     if($pageurl!="influencers" && $pageurl!="blog" && $pageurl!="about" && $pageurl!="termcondition" && $pageurl!="privacypolicy" && $pageurl!="services")
-                      { ?>                        
-                  <div class="btn" onclick="gotopage('contact-download')">Download</div>
-                      <?php } ?>
-                </div>
+                <p class="enquiry-summary">
+                  Showing <strong>{{ $bannerifo->total() }}</strong> of {{ $allCount }} enquiries
+                  · <span class="badge-new" style="margin-left:0">New</span> {{ $newCount }} in the last {{ \App\Http\Controllers\Admin\ContactEnquiryController::NEW_DAYS }} days
+                </p>
 
-                <div class="documentTable"  id="content">
-                  @include('Admin::ajaxcontact')                 
-                </div>
-                  <div class="loading">
-                    <i class="fa fa-refresh fa-spin fa-2x fa-fw"></i><br/>
-                    <span></span>
-                 </div>
-              
-                <div class="totalCountDocuments">
-                  <p><strong>Total Record</strong> : {{count($bannerifo)}}</p>
+                <div class="documentTable" id="content">
+                  @include('Admin::ajaxcontact')
                 </div>
               </div>
             </div>
-
           </div>
         </div>
     </div>
-
   </section>
 </div>
-
-<!--  -->
 
 <div class="control-sidebar-bg"></div>
 
 </div>
-<!-- Modal -->
-<div id="deletebtn" class="modal fade" role="dialog" >
-<div class="modal-dialog" style="width:340px !important;">
-<!-- Modal content-->
-<div class="modal-content">
-<div class="modal-header">
-<input type="hidden" id="rowidd" name="rowidd" />
-<h4 class="modal-title">Are you sure you want to delete ?</h4>
-</div>            
-<div class="modal-body" style="text-align: center;">
-<button type="button" class="btn btn-danger btn-sx" onclick=" return deleterow()" >Delete</button>&nbsp;&nbsp;&nbsp;&nbsp;
-<button type="button" class="btn btn-success btn-sx" data-dismiss="modal">Cancel</button>
-</div>      
-<span id="deleteresponse" style="margin-left: 32px;"></span>
-</div>
-</div>
-</div>
-<!-- Modal -->
 
-
- @include('Admin::common-file.footer') 
-
-<script type="text/javascript">
-function deletefunction(userid)
-{   
-$("#rowidd").val(userid);
-$("#deletebtn").modal("show");
-
-
-}
-
-/**/
-function deleterow()
-{
-var useridd =$("#rowidd").val();
-
-var formdata={"useridd":useridd};
-$.ajax({    
-headers: {'X-CSRF-Token':'{{ csrf_token() }}'}, 
-type: 'POST',
-url: "{{url('admin/deleteuserdata')}}",
-data: formdata,
-
-success:function(response) 
-{
-
-var resmessage =response.msg;
-var statusmessage = response.status;
-
-if(statusmessage=="200")
-{
-$("#deleteresponse").css("color","#ff0000");
-$("#deleteresponse").html(resmessage);
-setTimeout(function(){ location.reload();} ,3000);
-}
-else
-{ 
-
-$("#deleteresponse").css("color","#ff0000");
-$("#deleteresponse").html(resmessage);
-}
-
-
-}
-
-});
-return false;
-}
-
-</script>
-<script type="text/javascript">
-
-$( document ).ready(function() {
-   $(".pagination a").addClass("intro");
-});
-
-    $(document).on('click', 'a.intro', function (event) {
-    event.preventDefault();
-    ajaxLoad($(this).attr('href'));
-});
-
-function ajaxLoad(filename, content) {
-    content = typeof content !== 'undefined' ? content : 'content';
-//console.log(filename);
-//return false;
-    $('.loading').show();
-    $.ajax({
-        type: "GET",
-        url: filename,
-        contentType: false,
-        success: function (data) {
-            $("#" + content).html(data);
-            //console.log(data);
-            $('.loading').hide();
-        },
-        error: function (xhr, status, error) {
-            alert(xhr.responseText);
-        }
-    });
-}
-</script>
-
-<script>
-
-function check_status(id)
-{
-   
-   var tblname='tbl_manage_banner';
-   var status_val;
-   var id=id;
-   var new_value="check_box"+"_"+id;
-   
-   var check_box_1= document.getElementById("check_box"+"_"+id).checked;
-   //alert(check_box_1);
-   if(check_box_1==true)
-   {
-
-     status_val="1";
-     
-   }
-   else
-   {
-    
-     status_val="0";
-   }
-
-  
-    $.ajax({
-      headers: {'X-CSRF-Token':'{{ csrf_token() }}'},   
-      method: "POST",
-      url: "{{url('/admin/change_status')}}",
-      data: { id: id, status: status_val,tblname: tblname},
-      success:function(response) 
-      {
-        
-         if(response=="1")
-         {
-
-           if(status_val=="1")
-           {
-             document.getElementById("check_box"+"_"+id).checked="true";
-           }
-            else
-           {
-              document.getElementById("check_box"+"_"+id).checked="";
-           }
-
-           
-         }
-          if(response=="3")
-         {
-              
-             $('#notdeleteModal').modal('show');
-             document.getElementById("check_box"+"_"+id).checked="true";         
-          
-
-           
-         }
-        
-
-        
-      }
-
-    })
-     
-  
-}
-</script>
-
-
+ @include('Admin::common-file.footer')

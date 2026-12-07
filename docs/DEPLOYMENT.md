@@ -97,6 +97,11 @@ Package: `docs/deploy/build_demo_package_15.py` -> `deploy15_part1.zip` (8 files
 Verified: `/newsletter` 200 (5 issues, title "Newsletter - APCA India", PDF inline), `newsletter.html` 301 → `/newsletter`, 5 Newsletter cards on `/news` link to `/newsletter#…`, sitemap entry.
 **Rollback:** copy files back from the backup, `rm resources/views/aboutus/newsletter.blade.php`, rebuild caches; optional `DELETE FROM tbl_seo WHERE url_slug='newsletter'`.
 
+## Tenth deployment — 2026-12-07 (admin clean-up)
+Package: `docs/deploy/build_demo_package_16.py` -> `deploy16_part1.zip` (19 admin files; manifest check 0 problems; no database change). Backup: `/root/apca_backup_20261207_admin/files/`. Then `view:clear` (no route/config change).
+Verified on the demo: Enquiries / Leads page with filters + counts (18 enquiries, 4 forms), "Welcome, <name>", India logo in the admin header, renamed headings, login tab title "Admin Login - APCA India".
+**Rollback:** copy files back from the backup, `sudo -u www php artisan view:clear`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

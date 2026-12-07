@@ -82,7 +82,7 @@
 
             <li class="{{ request()->is('admin/contactus*') ? 'active' : '' }}">
                 <a href="{{ url('/admin/contactus') }}">
-                    <i class="fa fa-calendar"></i> <span>Appointment Data</span>
+                    <i class="fa fa-envelope"></i> <span>Enquiries / Leads</span>
                 </a>
             </li>
 

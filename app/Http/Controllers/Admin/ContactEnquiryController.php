@@ -7,38 +7,59 @@ use App\Models\Contactus;
 use Illuminate\Http\Request;
 
 /**
- * Admin: contact-us enquiry list + export view. Ported from the only two routed
- * leftover AdminController methods (contactus + contactdownload).
+ * Admin: enquiries / leads (table `contactus`, every site form) — list + Excel export.
+ * Since 2026-12-07: filters (text search, form/page, date range on created_at) shared by
+ * the list and the download; 25 per page; "New" = received in the last 7 days.
+ * Before, the search box called routes that did not exist (admin/contact-us, admin/request-call).
  */
 class ContactEnquiryController extends Controller
 {
+    public const NEW_DAYS = 7;
+
     public function index(Request $request)
     {
-        $cmsurl = $request->segment(5);
+        $filters = $this->filters($request);
+        $bannerifo = $this->query($filters)->orderByDesc('id')->paginate(25)->withQueryString();
 
-        $request->session()->put('search', $request->has('search')
-            ? $request->get('search')
-            : ($request->session()->has('search') ? $request->session()->get('search') : ''));
+        $forms = Contactus::query()->selectRaw('page_name, count(*) as total')
+            ->whereNotNull('page_name')->where('page_name', '<>', '')
+            ->groupBy('page_name')->orderBy('page_name')->get();
+        $newCount = Contactus::where('created_at', '>=', now()->subDays(self::NEW_DAYS))->count();
+        $allCount = Contactus::count();
 
-        $search = $request->session()->get('search');
-
-        $bannerifo = Contactus::orWhere('email', 'like', '%'.$search.'%')
-            ->orWhere('mobile', 'like', '%'.$search.'%')
-            ->where('full_name', 'like', '%'.$cmsurl.'%')
-            ->orderBy('id', 'desc')
-            ->paginate(10);
-
-        if ($request->ajax()) {
-            return view('Admin::ajaxcontact', compact('bannerifo'));
-        }
-
-        return view('Admin::contactus', compact('bannerifo'));
+        return view('Admin::contactus', compact('bannerifo', 'filters', 'forms', 'newCount', 'allCount'));
     }
 
-    public function download()
+    public function download(Request $request)
     {
-        $bannerifo = Contactus::orderBy('id', 'desc')->get();
+        $bannerifo = $this->query($this->filters($request))->orderByDesc('id')->get();
 
         return view('Admin::downloadcontact', compact('bannerifo'));
+    }
+
+    /** Validated filter values; anything malformed is ignored. */
+    private function filters(Request $request): array
+    {
+        $date = fn ($v) => is_string($v) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $v) && strtotime($v) ? $v : '';
+
+        return [
+            'search' => trim((string) $request->query('search', '')),
+            'form' => trim((string) $request->query('form', '')),
+            'from' => $date($request->query('from')),
+            'to' => $date($request->query('to')),
+        ];
+    }
+
+    private function query(array $f)
+    {
+        return Contactus::query()
+            ->when($f['search'] !== '', function ($q) use ($f) {
+                $like = '%'.addcslashes($f['search'], '%_\\').'%';
+                $q->where(fn ($w) => $w->where('full_name', 'like', $like)->orWhere('email', 'like', $like)
+                    ->orWhere('mobile', 'like', $like)->orWhere('questions', 'like', $like));
+            })
+            ->when($f['form'] !== '', fn ($q) => $q->where('page_name', $f['form']))
+            ->when($f['from'] !== '', fn ($q) => $q->where('created_at', '>=', $f['from'].' 00:00:00'))
+            ->when($f['to'] !== '', fn ($q) => $q->where('created_at', '<=', $f['to'].' 23:59:59'));
     }
 }

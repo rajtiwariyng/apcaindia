@@ -1,8 +1,4 @@
-   <script type="text/javascript">
-        $( document ).ready(function() {
-   $(".pagination a").addClass("intro");
-});      
-   </script>
+{{-- Rows of Admin > Enquiries / Leads. Numbering continues across pages; "New" = last ContactEnquiryController::NEW_DAYS days. --}}
 
          <div class="table-responsive">
                     <table class="table">
@@ -18,12 +14,13 @@
                         <th>Created At</th>
                       </thead>
                       <?php 
-                      $i=1;
+                      $i = method_exists($bannerifo, 'firstItem') ? (int) $bannerifo->firstItem() : 1;
+                      $newSince = now()->subDays(\App\Http\Controllers\Admin\ContactEnquiryController::NEW_DAYS);
                       if(count($bannerifo)>0) { ?>
                       @foreach($bannerifo as $dataresult)
                       <tr>
                       <td> {{$i}} </td>
-                      <td>{{ $dataresult->full_name }}</td>
+                      <td>{{ $dataresult->full_name }}@if($dataresult->created_at && $dataresult->created_at >= $newSince)<span class="badge-new">New</span>@endif</td>
                       <td>{{ $dataresult->email }}</td>
                       <td>{{ $dataresult->mobile }}</td>
                       <td>{{ $dataresult->date_time }}</td>
@@ -36,7 +33,7 @@
                       @endforeach
                       <?php } else  { ?>                    
 
-                       <tr><td></td><td></td><td><h5>No record found.</h5></td><td></td></tr>
+                       <tr><td colspan="9" class="text-center"><h5>No enquiries match these filters.</h5></td></tr>
 
                     <?php } ?>
                 </table>
@@ -49,4 +46,4 @@
                     </ul>
                   </nav> 
               </div>
-            <?php session()->forget('search'); ?>
+            

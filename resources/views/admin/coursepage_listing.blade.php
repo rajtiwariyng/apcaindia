@@ -5,7 +5,7 @@
 </style>
 <?php
   $pageurl =  Request::segment(2);
-$pagetitle="Manage coursepage";
+$pagetitle="Manage Course Pages";
  ?>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <div class="content-wrapper moncord-navigator-main-container">

@@ -42,10 +42,10 @@
     <!-- Logo -->
     <a href="{{url('/admin/dashboard')}}" class="logo">
       <!-- mini logo for sidebar mini 50x50 pixels -->
-      <span class="logo-mini"><img src="{{url('/')}}/assets/images/Logo.svg" class="logo-image-mini" alt="logo Image" width="50"></span>
+      <span class="logo-mini"><img src="{{url('/')}}/assets/images/apca-india-white.png" class="logo-image-mini" alt="APCA India" width="50"></span>
       <!-- logo for regular state and mobile devices -->
       <span class="logo-lg">
-        <img src="{{url('/')}}/assets/images/Logo.svg" class="logo-image-mini img-responsive" alt="logo Image" style="height: 50px;">
+        <img src="{{url('/')}}/assets/images/apca-india-white.png" class="logo-image-mini img-responsive" alt="APCA India" style="height: 50px;">
       </span>
     </a>
 
@@ -70,7 +70,7 @@
                 <img src="{{url('/')}}/admin_assets/img/user-profile.png" class="user-image" alt="User Image">
                 
               <!-- hidden-xs hides the username on small devices so only the image appears. -->
-              <span class="hidden-xs">Welcome </span>
+              <span class="hidden-xs">Welcome{{ !empty(session('sessionadmin')['name']) ? ', '.session('sessionadmin')['name'] : '' }}</span>
             </a>
             <ul class="dropdown-menu">
               <!-- The user image in the menu -->

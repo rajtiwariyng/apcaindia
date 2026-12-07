@@ -22,7 +22,7 @@ Pattern for almost every module: `listing/{d?}` (page + `*_ajax` partial), `crea
 | `/admin/blogcategory` | BlogcategoryController | `tbl_blog_category` | — | 6 |
 | `/admin/testimonial` | TestimonialController | `tbl_testimonial` | `testimonial` | 9 |
 | `/admin/gallery` | GalleryController | `tbl_gallery` | `photogallery` | 30 |
-| `/admin/contactus`, `/admin/contact-download` | ContactEnquiryController | `contactus` | — (read + CSV) | 18 |
+| `/admin/contactus`, `/admin/contact-download` ("Enquiries / Leads") | ContactEnquiryController | `contactus` | — (read + Excel export; filters: text, form/page, date range — the export follows the filters, since 2026-12-07) | 18 |
 | `/admin/placementpartners` | PlacementpartnersController | `tbl_placementpartners` | `placementpartners` | 17 |
 | `/admin/supportingbrands` | SupportingbrandsController | `tbl_supportingbrands` | `supportingbrands` | 10 |
 | `/admin/chefeducators` | ChefeducatorsController | `tbl_chefeducators` | `chefeducators` | 51 |
