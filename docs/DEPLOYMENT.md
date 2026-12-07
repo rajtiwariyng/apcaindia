@@ -92,6 +92,11 @@ Package: `docs/deploy/build_demo_package_14.py` -> `deploy14_part1.zip` + `deplo
 
 **Rollback:** copy files back from `/root/apca_backup_20261207_news/files/`, delete the NEW files listed in the manifest (`/root/apca_pkg14/manifest.txt`, marked NEW), `sudo -u www php artisan view:clear && config:cache && route:cache`; DB: restore the dump, or `DROP TABLE tbl_news` (the extra `courses` columns are harmless to the old code).
 
+## Ninth deployment — 2026-12-07 (/newsletter page)
+Package: `docs/deploy/build_demo_package_15.py` -> `deploy15_part1.zip` (8 files; manifest check 0 problems). SQL: `2026-12-07_seo_newsletter.sql` (insert-only, 1 row). Backup of replaced files: `/root/apca_backup_20261207_newsletter/files/`. Then `view:clear`, `config:cache`, `route:cache`.
+Verified: `/newsletter` 200 (5 issues, title "Newsletter - APCA India", PDF inline), `newsletter.html` 301 → `/newsletter`, 5 Newsletter cards on `/news` link to `/newsletter#…`, sitemap entry.
+**Rollback:** copy files back from the backup, `rm resources/views/aboutus/newsletter.blade.php`, rebuild caches; optional `DELETE FROM tbl_seo WHERE url_slug='newsletter'`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

@@ -81,6 +81,7 @@ Route::get('news', [AboutusController::class, 'news']);
 // News (dynamic since 2026-12-07; table tbl_news). The old static /news-details placeholder -> /news.
 Route::permanentRedirect('news-details', '/news');
 Route::get('news/{slug}', [AboutusController::class, 'newsDetails']);
+Route::get('newsletter', [AboutusController::class, 'newsletter']);
 Route::get('message-from-founder', [AboutusController::class, 'messageFromFounder']);
 Route::get('awards-accolades', [AboutusController::class, 'AwardsAccolades']);
 Route::get('admission', [AboutusController::class, 'admission']);

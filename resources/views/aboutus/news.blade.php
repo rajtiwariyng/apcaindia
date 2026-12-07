@@ -1,5 +1,5 @@
 @include("Header::header")
-{{-- Dynamic since 2026-12-07: items from tbl_news (admin > News). Card link: PDF, else external link, else /news/{slug}. --}}
+{{-- Dynamic since 2026-12-07: items from tbl_news (admin > News). Card link: newsletter -> /newsletter#{slug}; else PDF, else external link, else /news/{slug}. --}}
 <section class="blog-banner hero-banner" style="background-image: url('{{ url('/') }}/assets/images/blog/layer_3.jpg')">
       <div class="blue-overlay">
         <img src="{{ url('/') }}/assets/images/apca-pattern.png" alt="">
@@ -36,7 +36,9 @@
           <div class="row g-4" id="blogGrid">
             @foreach($data['news'] as $item)
               @php
-                if ($item->pdf) {
+                if ($item->category === 'Newsletter' && ($item->pdf || $item->external_url)) {
+                    $link = url('newsletter').'#'.$item->slug; $external = false; $label = 'View newsletter';
+                } elseif ($item->pdf) {
                     $link = url('assets/upload/news/pdf/'.rawurlencode($item->pdf)); $external = true; $label = 'View newsletter';
                 } elseif ($item->external_url) {
                     $link = $item->external_url; $external = true;

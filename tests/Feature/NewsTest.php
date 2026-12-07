@@ -119,4 +119,23 @@ class NewsTest extends TestCase
         $this->get('/news-details')->assertRedirect('/news');
         $this->get('/sitemap.xml')->assertOk()->assertSee('/news/'.$slug)->assertDontSee('/news/'.$press->slug);
     }
+
+    public function test_newsletter_page_lists_published_issues_inline(): void
+    {
+        $slug = 'test-newsletter-'.uniqid();
+        $this->insertNews(['title' => 'Test Newsletter', 'slug' => $slug, 'category' => 'Newsletter', 'news_date' => '2031-03-01',
+            'external_url' => 'https://example.com/test-newsletter.pdf']);
+        $hidden = $this->insertNews(['title' => 'Hidden Newsletter', 'slug' => 'hidden-newsletter-'.uniqid(), 'category' => 'Newsletter',
+            'news_date' => '2031-04-01', 'external_url' => 'https://example.com/hidden.pdf', 'status' => 0]);
+
+        $this->get('/newsletter')->assertOk()
+            ->assertSee('March 2031')
+            ->assertSee('id="'.$slug.'"', false)
+            ->assertSee('src="https://example.com/test-newsletter.pdf#', false)
+            ->assertDontSee('April 2031')
+            ->assertDontSee($hidden->slug);
+        $this->get('/news')->assertSee(url('newsletter').'#'.$slug, false);
+        $this->get('/newsletter.html')->assertRedirect('/newsletter');
+        $this->get('/sitemap.xml')->assertSee('/newsletter</loc>', false);
+    }
 }

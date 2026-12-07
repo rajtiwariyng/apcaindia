@@ -44,6 +44,7 @@ Legend — **Type**: **D** = content comes from the database (editable in admin)
 | `/apca-programs` | `aboutus/apca-programs` | ✗ |
 | `/achivements`, `/achivements-gallery` | `aboutus/achivements`, `achivements-gallery` | ✗ |
 | `/news`, `/news/{slug}` (`/news-details` → 301 `/news`) | `aboutus/news`, `news-details` | ✓ (dynamic, `tbl_news`) |
+| `/newsletter` (`newsletter.html` → 301) | `aboutus/newsletter` | ✓ (dynamic: `tbl_news` category Newsletter; one section per issue with the PDF inline, like the live page; on phones only the Open/download button) |
 | `/career` | `aboutus/career` | ✓ |
 | `/career-opportunities` | `aboutus/career-opportunities` | ✗ |
 | `/industrial-visit` | **view `aboutus/industrial-visit` does not exist → 500** (SEO row exists) | ✓ |

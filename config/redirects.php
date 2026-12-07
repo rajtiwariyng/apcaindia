@@ -69,7 +69,7 @@ return [
         'faq.html' => '/faq',
         'message-from-founder.html' => '/message-from-founder',
         'news.html' => '/news',
-        'newsletter.html' => '/news',
+        'newsletter.html' => '/newsletter',
         'online-registration.html' => '/online-registration',
         'pay-now.html' => '/pay-now',
         'policy.html' => '/privacy-policy',

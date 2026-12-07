@@ -29,7 +29,7 @@ Updated 2026-12-07. Git: branch `main` → https://github.com/rajtiwariyng/apcai
 
 ## 🔲 Planned / not started (need owner decisions — don't assume)
 1. **Old-URL redirects for the 69 `.html` pages.** Old site: 315 URLs. Blog redirects are done (local); the `.html` pages still 404 on the new site (29 have a counterpart page, 40 have none). Needs an approved `redirect-map.csv` first.
-2. **Missing pages** (old URLs with no new page): 14 award detail pages (`award_*`, `pastry-queen`, …), 13 student profile pages (`niklesh`, `charles`, …), `events-*` (3), `malaysia`, `phillipines`, `master-class`, `degree-program`, `newsletter`, `recipe-ebooks`, `center`, `intensive-pastry`. Choose per group: redirect to nearest page vs build a real page (content from the old site).
+2. **Missing pages** (old URLs with no new page): 14 award detail pages (`award_*`, `pastry-queen`, …), 13 student profile pages (`niklesh`, `charles`, …), `events-*` (3), `malaysia`, `phillipines`, `master-class`, `degree-program`, `recipe-ebooks`, `center`, `intensive-pastry`. Choose per group: redirect to nearest page vs build a real page (content from the old site).
 3. **SEO wording:** done for the pages (2026-12-07). Still open: 160 blog post descriptions, the 11 unmapped sheet rows → [SEO.md](SEO.md).
 4. **Fix known bugs** (below).
 5. **Sync centre config with live** when intake dates change (`config/centres.php` is static text; Mumbai's degree intake "17th Aug 2026" is already in the past — copied as-is from the live site).

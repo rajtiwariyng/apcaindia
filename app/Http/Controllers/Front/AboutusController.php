@@ -163,6 +163,27 @@ class AboutusController extends Controller
         return view('Aboutus::news', compact('data'));
     }
 
+    public function newsletter(Request $request)
+    {
+        // Newsletter page (2026-12-07), laid out like the live newsletter.html: one section per issue
+        // (newest first) with the PDF shown inline. Items are the "Newsletter" rows of tbl_news.
+        $data = $this->base($request);
+        $data['newsletters'] = DB::table('tbl_news')->where('status', 1)->where('category', 'Newsletter')
+            ->orderByDesc('news_date')->orderByDesc('id')->get()
+            ->map(function ($item) {
+                $item->pdf_url = $item->pdf
+                    ? url('assets/upload/news/pdf/'.rawurlencode($item->pdf))
+                    : (preg_match('#^https?://#i', (string) $item->external_url) ? $item->external_url : null);
+
+                return $item;
+            })
+            ->filter(fn ($item) => $item->pdf_url !== null)->values();
+
+        record_page_view($request);
+
+        return view('Aboutus::newsletter', compact('data'));
+    }
+
     public function newsDetails(Request $request, string $slug)
     {
         $news = DB::table('tbl_news')->where('slug', $slug)->where('status', 1)->first();
