@@ -4,6 +4,7 @@ Newest first. **Update this file with every change** (date, what, files, impact,
 Status of every item: **L** = local only, **D** = also on demo (demo.karmatech.in), **P** = production (nothing is on production yet).
 
 ## 2026-12-07
+- **Admin login logo fixed** [L + demo; demo backup `/root/apca_backup_20261207_loginlogo/`]: `admin/login.blade.php` pointed to `assets/images/logo.webp`, which does not exist (broken image since the initial commit). Now `apca-india-blue.png` (the login box is white), with alt text.
 - **Deployed to demo (deploy14):** News & Events, admin SEO screen, enquiry columns, gallery/about image paths, course menu from the DB and unpublished-course 404. DB backup + file backup in `/root/apca_backup_20261207_news/`; checks listed in DEPLOYMENT.md (eighth deployment).
 - **Courses: unpublished = not found; APCA Programs menu from the admin** [L — needs `database/schema/2026-12-07_courses_menu_columns.sql` on demo/production]
   - `/course/{slug}` now shows only published courses (`status = 1`); a course switched off in Admin > Manage Coursepage returns 404 (before, it stayed visible: e.g. `weeks2-intensive-bakery-program`, `weekend-part-time-pastry-program-old`). Sitemap already listed published courses only.

@@ -130,7 +130,7 @@
   <div class="container">
     <div class="ti-login-flexbox">
       <div class="ti-login-form z-depth-2 mt-2">
-        <div class="logo-admin"><img src="{{url('/')}}/assets/images/logo.webp"></div>
+        <div class="logo-admin"><img src="{{url('/')}}/assets/images/apca-india-blue.png" alt="APCA India"></div>
         <form id="userloginadmin" method="POST" onsubmit="return loginFunction();" >
           {{csrf_field()}}
           <div class="form-group">
