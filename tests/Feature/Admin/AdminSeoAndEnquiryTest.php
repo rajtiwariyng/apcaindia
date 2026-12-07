@@ -132,4 +132,12 @@ class AdminSeoAndEnquiryTest extends TestCase
             ->assertSee($tag.' Recent')->assertDontSee($tag.' Older');
         $this->asAdmin()->get('/admin/contactus?from=not-a-date&search='.$tag)->assertOk()->assertSee($tag.' Older');
     }
+
+    public function test_dashboard_shows_leads_visits_and_content(): void
+    {
+        $this->asAdmin()->get('/admin/dashboard')->assertOk()
+            ->assertSee('New enquiries')->assertSee('Enquiries per week')->assertSee('Latest enquiries')
+            ->assertSee('Top pages')->assertSee('Website content')
+            ->assertDontSee('chart.min.js'); // no external chart library any more
+    }
 }

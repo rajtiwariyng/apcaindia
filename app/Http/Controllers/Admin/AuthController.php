@@ -82,12 +82,33 @@ class AuthController extends Controller
         $alumni = DB::table('tbl_alumni')->where('status', '=', 1)->count();
         $intprogram = DB::table('tbl_intprogram')->where('status', '=', 1)->count();
         $contactus = DB::table('contactus')->count();
+        $newsCount = DB::table('tbl_news')->where('status', '=', 1)->count();
+
+        // Leads (2026-12-07 dashboard): new = same window as the Enquiries page badge.
+        $enquiriesNew = DB::table('contactus')->where('created_at', '>=', now()->subDays(ContactEnquiryController::NEW_DAYS))->count();
+        $enquiriesMonth = DB::table('contactus')->where('created_at', '>=', now()->startOfMonth())->count();
+        $recentEnquiries = DB::table('contactus')->select('full_name', 'program', 'page_name', 'created_at')
+            ->orderByDesc('created_at')->limit(5)->get();
+
+        // Enquiries per week, last 8 weeks (oldest first), for the trend bars.
+        $weekStart = now()->startOfWeek()->subWeeks(7);
+        $perWeek = DB::table('contactus')->where('created_at', '>=', $weekStart)->pluck('created_at')
+            ->groupBy(fn ($d) => (int) floor($weekStart->diffInDays(\Carbon\Carbon::parse($d)) / 7));
+        $enquiryWeeks = collect(range(0, 7))->map(fn ($i) => [
+            'label' => $weekStart->copy()->addWeeks($i)->format('j M'),
+            'count' => isset($perWeek[$i]) ? $perWeek[$i]->count() : 0,
+        ]);
+
+        // Site visits (page_views rows): last 30 days vs the 30 before.
+        $views30 = DB::table('page_views')->where('created_at', '>=', now()->subDays(30))->count();
+        $viewsPrev30 = DB::table('page_views')->whereBetween('created_at', [now()->subDays(60), now()->subDays(30)])->count();
 
         $topPages = DB::table('page_views')
             ->select('url', DB::raw('COUNT(*) as count'))
+            ->where('created_at', '>=', now()->subDays(30))
             ->groupBy('url')
             ->orderByDesc('count')
-            ->limit(10)
+            ->limit(8)
             ->get();
 
         foreach ($topPages as $page) {
@@ -103,7 +124,14 @@ class AuthController extends Controller
             'chefeducators',
             'alumni',
             'intprogram',
-            'topPages'
+            'topPages',
+            'newsCount',
+            'enquiriesNew',
+            'enquiriesMonth',
+            'recentEnquiries',
+            'enquiryWeeks',
+            'views30',
+            'viewsPrev30'
         ));
     }
 

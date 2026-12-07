@@ -1,227 +1,134 @@
 @include('Admin::common-file.header')
 @include('Admin::common-file.sidebar')
-
-<!-- Main page work here -->
-<!-- Content Wrapper. Contains page content -->
+@php
+    // Dashboard (rebuilt 2026-12-07): leads first, visits, quick actions, recent enquiries, top pages, content counts.
+    // Data: Admin\AuthController::dashboard(). No external chart library (the old Chart.js bar chart came from a CDN
+    // and put unrelated counts on one scale).
+    $adminName = session('sessionadmin')['name'] ?? '';
+    $hour = (int) now()->format('G');
+    $greeting = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good evening');
+    $viewsChange = $viewsPrev30 > 0 ? round(($views30 - $viewsPrev30) / $viewsPrev30 * 100) : null;
+    $weekMax = max(1, $enquiryWeeks->max('count'));
+    $pageMax = max(1, optional($topPages->first())->count ?? 1);
+    $content = [
+        ['Blogs', $blogsCount, 'fa-pencil-square-o', '/admin/blog/bloglisting'],
+        ['News & Events', $newsCount, 'fa-newspaper-o', '/admin/news/listing'],
+        ['Testimonials', $testimonial, 'fa-quote-left', '/admin/testimonial/listing'],
+        ['Chef Educators', $chefeducators, 'fa-cutlery', '/admin/chefeducators/listing'],
+        ['Alumni', $alumni, 'fa-graduation-cap', '/admin/alumni/listing'],
+        ['Placement Partners', $placementpartners, 'fa-handshake-o', '/admin/placementpartners/listing'],
+        ['Supporting Brands', $supportingbrands, 'fa-building-o', '/admin/supportingbrands/listing'],
+        ['International Programs', $intprogram, 'fa-globe', '/admin/intprogram/listing'],
+    ];
+@endphp
 <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-        <h1 class="info-box-text">
-            Dashboard
-        </h1>
+    <section class="content-header dash-head">
+        <div>
+            <h1 class="info-box-text">{{ $greeting }}{{ $adminName !== '' ? ', '.$adminName : '' }}</h1>
+            <p class="dash-date">{{ now()->format('l, j F Y') }}</p>
+        </div>
+        <div class="dash-actions">
+            <a href="{{ url('/admin/blog/createnewblog') }}" class="dash-btn"><i class="fa fa-plus"></i> Add Blog</a>
+            <a href="{{ url('/admin/news/create') }}" class="dash-btn"><i class="fa fa-plus"></i> Add News</a>
+            <a href="{{ url('/admin/seo/listing') }}" class="dash-btn dash-btn-ghost"><i class="fa fa-search"></i> SEO</a>
+        </div>
     </section>
-    <!-- Main content -->
-    <section class="content container-fluid">
-        <!-- fix for small devices only -->
-        <div class="clearfix visible-sm-block"></div>
 
-        <div class="col-md-3 col-sm-6 col-xs-12">
-            <a href="{{url('/admin/blog/bloglisting')}}">
-                <div class="info-box">
-                    <span class="info-box-icon bg-blue"><i class="fa fa-newspaper-o"></i></span>
-                    <div class="info-box-content">
-                        <span class="info-box-text">Total Blogs</span>
-                        <span class="info-box-number">{{$blogsCount}}</span>
-                    </div>
-                </div>
+    <section class="content dash">
+        {{-- Key numbers --}}
+        <div class="dash-kpis">
+            <a href="{{ url('/admin/contactus') }}" class="dash-kpi dash-kpi-accent">
+                <span class="dash-kpi-label">New enquiries <small>last {{ \App\Http\Controllers\Admin\ContactEnquiryController::NEW_DAYS }} days</small></span>
+                <span class="dash-kpi-value">{{ number_format($enquiriesNew) }}</span>
+                <span class="dash-kpi-foot">Open Enquiries <i class="fa fa-arrow-right"></i></span>
             </a>
-        </div>
-
-        <div class="col-md-3 col-sm-6 col-xs-12">
-            <a href="{{url('/admin/testimonial/listing')}}">
-                <div class="info-box">
-                    <span class="info-box-icon bg-blue"><i class="fa fa-quote-left"></i></span>
-                    <div class="info-box-content">
-                        <span class="info-box-text">Total Testimonial</span>
-                        <span class="info-box-number">{{$testimonial}}</span>
-                    </div>
-                </div>
+            <a href="{{ url('/admin/contactus') }}?from={{ now()->startOfMonth()->format('Y-m-d') }}" class="dash-kpi">
+                <span class="dash-kpi-label">Enquiries this month</span>
+                <span class="dash-kpi-value">{{ number_format($enquiriesMonth) }}</span>
+                <span class="dash-kpi-foot">{{ now()->format('F Y') }}</span>
             </a>
-        </div>
-
-        <div class="col-md-3 col-sm-6 col-xs-12">
-            <a href="{{url('/admin/contactus')}}">
-                <div class="info-box">
-                    <span class="info-box-icon bg-blue"><i class="fa fa-calendar"></i></span>
-                    <div class="info-box-content">
-                        <span class="info-box-text">Total Appointment</span>
-                        <span class="info-box-number">{{$contactus}}</span>
-                    </div>
-                </div>
+            <a href="{{ url('/admin/contactus') }}" class="dash-kpi">
+                <span class="dash-kpi-label">All enquiries</span>
+                <span class="dash-kpi-value">{{ number_format($contactus) }}</span>
+                <span class="dash-kpi-foot">Every site form</span>
             </a>
+            <div class="dash-kpi">
+                <span class="dash-kpi-label">Site visits <small>last 30 days</small></span>
+                <span class="dash-kpi-value">{{ number_format($views30) }}</span>
+                <span class="dash-kpi-foot">
+                    @if($viewsChange === null) &nbsp;
+                    @elseif($viewsChange >= 0)<span class="dash-up"><i class="fa fa-caret-up"></i> {{ $viewsChange }}%</span> vs previous 30 days
+                    @else<span class="dash-down"><i class="fa fa-caret-down"></i> {{ abs($viewsChange) }}%</span> vs previous 30 days
+                    @endif
+                </span>
+            </div>
         </div>
 
-        <div class="col-md-3 col-sm-6 col-xs-12">
-            <a href="{{url('/admin/placementpartners/listing')}}">
-                <div class="info-box">
-                    <span class="info-box-icon bg-blue"><i class="fa fa-users"></i></span>
-                    <div class="info-box-content">
-                        <span class="info-box-text">Total Placement Partners</span>
-                        <span class="info-box-number">{{$placementpartners}}</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="col-md-3 col-sm-6 col-xs-12">
-            <a href="{{url('/admin/supportingbrands/listing')}}">
-                <div class="info-box">
-                    <span class="info-box-icon bg-blue"><i class="fa fa-building-o"></i></span>
-                    <div class="info-box-content">
-                        <span class="info-box-text">Total Supporting Brands</span>
-                        <span class="info-box-number">{{$supportingbrands}}</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="col-md-3 col-sm-6 col-xs-12">
-            <a href="{{url('/admin/chefeducators/listing')}}">
-                <div class="info-box">
-                    <span class="info-box-icon bg-blue"><i class="fa fa-graduation-cap"></i></span>
-                    <div class="info-box-content">
-                        <span class="info-box-text">Total Chef Educators</span>
-                        <span class="info-box-number">{{$chefeducators}}</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="col-md-3 col-sm-6 col-xs-12">
-            <a href="{{url('/admin/alumni/listing')}}">
-                <div class="info-box">
-                    <span class="info-box-icon bg-blue"><i class="fa fa-graduation-cap"></i></span>
-                    <div class="info-box-content">
-                        <span class="info-box-text">Total Alumni</span>
-                        <span class="info-box-number">{{$alumni}}</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-
-        <div class="col-md-3 col-sm-6 col-xs-12">
-            <a href="{{url('/admin/intprogram/listing')}}">
-                <div class="info-box">
-                    <span class="info-box-icon bg-blue"><i class="fa fa-globe"></i></span>
-                    <div class="info-box-content">
-                        <span class="info-box-text">Total Int Program</span>
-                        <span class="info-box-number">{{$intprogram}}</span>
-                    </div>
-                </div>
-            </a>
-        </div>
-         
-         <div class="col-md-12">
-    <div class="box box-primary">
-        <div class="box-header with-border">
-            <h3 class="box-title">Top 10 Pages by Views</h3>
-        </div>
-        <div class="box-body table-responsive">
-            <table class="table table-bordered table-striped">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Page Name</th>
-                        <th>Visit Count</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach($topPages as $index => $page)
-                    <tr>
-                        <td>{{ $index + 1 }}</td>
-                        <td>
-                          <a href="{{ url($page->url) }}" target="_blank">
-                            {{ $page->friendly_name }}
-                          </a>
-                        </td>
-                        <td>{{ $page->count }}</td>
-                    </tr>
+        <div class="dash-grid">
+            {{-- Enquiries trend --}}
+            <div class="dash-card">
+                <div class="dash-card-head"><h3>Enquiries per week</h3><span>last 8 weeks</span></div>
+                <div class="dash-bars">
+                    @foreach($enquiryWeeks as $w)
+                        <div class="dash-bar" title="{{ $w['count'] }} enquiries, week of {{ $w['label'] }}">
+                            <span class="dash-bar-num">{{ $w['count'] }}</span>
+                            <span class="dash-bar-fill" style="height: {{ max(3, round($w['count'] / $weekMax * 100)) }}%"></span>
+                            <span class="dash-bar-label">{{ $w['label'] }}</span>
+                        </div>
                     @endforeach
-                </tbody>
-            </table>
-            @if($topPages->isEmpty())
-                <p>No page views found.</p>
-            @endif
-        </div>
-    </div>
-</div>
-
-
-
-        <!-- Bar Chart Section -->
-        <div class="col-md-12">
-            <div class="box box-primary">
-                <div class="box-header with-border">
-                    <h3 class="box-title">Overview of Metrics</h3>
                 </div>
-                <div class="box-body">
-                    <canvas id="metricsChart" style="height: 250px;"></canvas>
+            </div>
+
+            {{-- Latest enquiries --}}
+            <div class="dash-card">
+                <div class="dash-card-head"><h3>Latest enquiries</h3><a href="{{ url('/admin/contactus') }}">View all</a></div>
+                @forelse($recentEnquiries as $e)
+                    <div class="dash-row">
+                        <span class="dash-avatar">{{ strtoupper(mb_substr(trim($e->full_name) ?: '?', 0, 1)) }}</span>
+                        <span class="dash-row-main">
+                            <strong>{{ $e->full_name }}</strong>
+                            <small>{{ $e->program ?: $e->page_name }}</small>
+                        </span>
+                        <span class="dash-row-side">{{ \Carbon\Carbon::parse($e->created_at)->diffForHumans(null, true) }} ago</span>
+                    </div>
+                @empty
+                    <p class="dash-empty">No enquiries yet.</p>
+                @endforelse
+            </div>
+        </div>
+
+        <div class="dash-grid">
+            {{-- Top pages --}}
+            <div class="dash-card">
+                <div class="dash-card-head"><h3>Top pages</h3><span>last 30 days</span></div>
+                @forelse($topPages as $page)
+                    <div class="dash-page">
+                        <div class="dash-page-line">
+                            <a href="{{ url($page->url) }}" target="_blank" rel="noopener">{{ $page->friendly_name }}</a>
+                            <span>{{ number_format($page->count) }}</span>
+                        </div>
+                        <div class="dash-page-track"><span style="width: {{ round($page->count / $pageMax * 100) }}%"></span></div>
+                    </div>
+                @empty
+                    <p class="dash-empty">No page views in the last 30 days.</p>
+                @endforelse
+            </div>
+
+            {{-- Content --}}
+            <div class="dash-card">
+                <div class="dash-card-head"><h3>Website content</h3><span>published</span></div>
+                <div class="dash-tiles">
+                    @foreach($content as [$label, $count, $icon, $href])
+                        <a href="{{ url($href) }}" class="dash-tile">
+                            <i class="fa {{ $icon }}"></i>
+                            <span class="dash-tile-num">{{ number_format($count) }}</span>
+                            <span class="dash-tile-label">{{ $label }}</span>
+                        </a>
+                    @endforeach
                 </div>
             </div>
         </div>
     </section>
-    <!-- /.content -->
 </div>
-<!-- /.content-wrapper -->
 
-<!-- Main page work here End-->
 @include('Admin::common-file.footer')
-<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
-<script>
-        var ctx = document.getElementById('metricsChart').getContext('2d');
-        var chart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: ['Blogs', 'Testimonials', 'Appointments', 'Placement Partners', 'Supporting Brands', 'Chef Educators', 'Alumni', 'Int Programs'],
-                datasets: [{
-                    label: 'Counts',
-                    data: [{{ $blogsCount ?? 0 }}, {{ $testimonial ?? 0 }}, {{ $contactus ?? 0 }}, {{ $placementpartners ?? 0 }}, {{ $supportingbrands ?? 0 }}, {{ $chefeducators ?? 0 }}, {{ $alumni ?? 0 }}, {{ $intprogram ?? 0 }}],
-                    backgroundColor: [
-                        '#00a65a', // Green
-                        '#f39c12', // Orange
-                        '#00c0ef', // Blue
-                        '#3c8dbc', // Primary
-                        '#d81b60', // Pink
-                        '#605ca8', // Purple
-                        '#ff851b', // Orange (variant)
-                        '#00a65a'  // Green (variant)
-                    ],
-                    borderColor: [
-                        '#008d4c',
-                        '#e08e0b',
-                        '#00a7d0',
-                        '#2b6ca3',
-                        '#c2185b',
-                        '#524c88',
-                        '#e67600',
-                        '#008d4c'
-                    ],
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Count'
-                        }
-                    },
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Categories'
-                        }
-                    }
-                },
-                plugins: {
-                    legend: {
-                        display: false // Hide legend since we have only one dataset
-                    }
-                }
-            }
-        });
-    </script>

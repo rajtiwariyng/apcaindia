@@ -122,6 +122,11 @@ Package: `docs/deploy/build_demo_package_20.py` -> `deploy20_part1.zip` (53 file
 Verified on the demo: Blogs list titled "Blogs", no breadcrumb, "+ Add Blog", description plain text without "Read more", one scrollbar (wrapper no longer scrolls), 20px gap both sides.
 **Rollback:** copy the files back from the backup, `sudo -u www php artisan view:clear`.
 
+## Fifteenth deployment — 2026-12-07 (admin dashboard redesign)
+Package: `docs/deploy/build_demo_package_21.py` -> `deploy21_part1.zip` (3 files: `Admin/AuthController.php`, `admin/dashboard.blade.php`, `admin_assets/css/custom.css`; manifest check 0 problems; `php -l` clean; no database change). Backup: `/root/apca_backup_20261207_dashboard/files/`. Then `view:clear`.
+Verified on the demo: greeting + quick actions, key numbers (site visits 14,009 in 30 days, +132%), enquiries-per-week bars, latest enquiries, top pages (30 days), content tiles.
+**Rollback:** copy the 3 files back from the backup, `sudo -u www php artisan view:clear`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

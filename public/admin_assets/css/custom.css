@@ -445,3 +445,73 @@ html, body.ILBody { height: auto; min-height: 100%; }
   .ILBody.sidebar-open .main-sidebar { z-index: 1040; box-shadow: 8px 0 24px rgba(12,22,104,.25); }
   .ILBody .main-header { position: relative; z-index: 1050; }   /* logo + ☰ stay above the open menu */
 }
+
+/* Dashboard (2026-12-07) — resources/views/admin/dashboard.blade.php */
+.ILBody .content-header.dash-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.ILBody .dash-date { margin: 4px 0 0; color: #7a8199; font-size: 13px; }
+.dash-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dash-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 16px; border-radius: 8px; background: #111f90; color: #fff !important; font-weight: 600; font-size: 13px; box-shadow: 0 2px 6px rgba(17,31,144,.2); transition: background .15s; }
+.dash-btn:hover { background: #ff671d; }
+.dash-btn-ghost { background: #fff; color: #111f90 !important; border: 1px solid #dfe3ee; box-shadow: none; }
+.dash-btn-ghost:hover { background: #f1f3fa; }
+
+.dash-kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-bottom: 16px; }
+.dash-kpi { display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid #e8ebf3; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(16,24,64,.04); color: #2b2f3a !important; transition: box-shadow .15s, transform .15s; }
+a.dash-kpi:hover { box-shadow: 0 6px 18px rgba(17,31,144,.12); transform: translateY(-1px); }
+.dash-kpi-label { font-size: 13px; font-weight: 600; color: #5a6072; }
+.dash-kpi-label small { font-weight: 400; color: #9aa0b4; }
+.dash-kpi-value { font-size: 32px; font-weight: 700; color: #111f90; line-height: 1.1; }
+.dash-kpi-foot { font-size: 12px; color: #7a8199; }
+.dash-kpi-accent { background: linear-gradient(135deg, #111f90, #0c1668); border-color: transparent; }
+.dash-kpi-accent .dash-kpi-label, .dash-kpi-accent .dash-kpi-label small, .dash-kpi-accent .dash-kpi-foot { color: rgba(255,255,255,.8); }
+.dash-kpi-accent .dash-kpi-value { color: #fff; }
+.dash-kpi-accent .dash-kpi-foot .fa { color: #ff671d; margin-left: 4px; }
+.dash-up { color: #1b8a4b; font-weight: 600; }
+.dash-down { color: #c62828; font-weight: 600; }
+
+.dash-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; margin-bottom: 16px; }
+.dash-card { background: #fff; border: 1px solid #e8ebf3; border-radius: 12px; padding: 18px 20px 20px; box-shadow: 0 1px 2px rgba(16,24,64,.04); min-width: 0; }
+.dash-card-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+.dash-card-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: #111f90; }
+.dash-card-head span { font-size: 12px; color: #9aa0b4; }
+.dash-card-head a { font-size: 13px; font-weight: 600; color: #111f90; }
+.dash-card-head a:hover { color: #ff671d; }
+.dash-empty { color: #9aa0b4; margin: 8px 0 0; }
+
+.dash-bars { display: flex; align-items: flex-end; gap: 10px; height: 200px; padding-top: 8px; }
+.dash-bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
+.dash-bar-num { font-size: 12px; font-weight: 600; color: #5a6072; }
+.dash-bar-fill { width: 100%; max-width: 38px; border-radius: 6px 6px 2px 2px; background: #c9cff0; transition: background .15s; }
+.dash-bar:last-child .dash-bar-fill { background: #ff671d; }
+.dash-bar:hover .dash-bar-fill { background: #111f90; }
+.dash-bar-label { font-size: 11px; color: #9aa0b4; white-space: nowrap; }
+
+.dash-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #f0f2f7; }
+.dash-row:first-of-type { border-top: 0; }
+.dash-avatar { flex: 0 0 36px; height: 36px; border-radius: 50%; background: #eef0fb; color: #111f90; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.dash-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dash-row-main strong { font-size: 14px; color: #2b2f3a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-row-main small { font-size: 12px; color: #7a8199; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-row-side { font-size: 12px; color: #9aa0b4; white-space: nowrap; }
+
+.dash-page { padding: 7px 0; }
+.dash-page-line { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; margin-bottom: 5px; }
+.dash-page-line a { color: #2b2f3a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-page-line a:hover { color: #ff671d; }
+.dash-page-line span { font-weight: 600; color: #111f90; }
+.dash-page-track { height: 6px; background: #f0f2f8; border-radius: 4px; overflow: hidden; }
+.dash-page-track span { display: block; height: 100%; background: linear-gradient(90deg, #111f90, #4a57c8); border-radius: 4px; }
+
+.dash-tiles { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.dash-tile { display: grid; grid-template-columns: 38px 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; padding: 12px 14px; border: 1px solid #eef0f6; border-radius: 10px; color: #2b2f3a !important; transition: border-color .15s, background .15s; }
+.dash-tile:hover { border-color: #c9cff0; background: #fafbff; }
+.dash-tile .fa { grid-row: 1 / span 2; width: 38px; height: 38px; border-radius: 9px; background: #eef0fb; color: #111f90; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.dash-tile:hover .fa { background: #111f90; color: #fff; }
+.dash-tile-num { font-size: 18px; font-weight: 700; color: #111f90; line-height: 1.1; }
+.dash-tile-label { font-size: 12px; color: #7a8199; }
+
+@media (max-width: 1199px) { .dash-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 991px) { .dash-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 479px) { .dash-kpis, .dash-tiles { grid-template-columns: minmax(0,1fr); } .dash-bars { gap: 4px; } .dash-bar-label { font-size: 9px; } }
+.ILBody .content-header.dash-head h1 { text-transform: none; color: #111f90; font-weight: 700; font-size: 24px; margin: 0; letter-spacing: 0; }
+@media (max-width: 767px) { .ILBody .content-header.dash-head h1 { font-size: 20px; } }
