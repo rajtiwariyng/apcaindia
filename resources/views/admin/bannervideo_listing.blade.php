@@ -63,9 +63,6 @@ $pagetitle="Manage Banners / Videos";
                     <span></span>
                  </div>
               
-                <div class="totalCountDocuments">
-                  <p><strong>Total Record</strong> : {{count($bannervideoinfo)}}</p>
-                </div>
               </div>
             </div>
 

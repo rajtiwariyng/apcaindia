@@ -17,7 +17,7 @@
                       </thead>
                       <?php 
 
-                      $i=1;
+                      $i = max(1, (int) $homesliderinfo->firstItem()); // numbering continues across pages
                       $sn=0;
                       if(count($homesliderinfo)>0)
                       { 
@@ -80,9 +80,7 @@
                   </div>             
                <div class="text-center tmsPagination">
                <nav>
-                    <ul class="pagination justify-content-end">   
-                        {{$homesliderinfo->links()}}
-                    </ul>
+                    {{ $homesliderinfo->links() }}
                   </nav>    
                
                 </div>

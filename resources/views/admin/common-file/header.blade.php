@@ -16,7 +16,7 @@
    
     <link rel="stylesheet" href="{{url('/')}}/admin_assets/css/skins/skin-blue.min.css">
 
-     <link rel="stylesheet" href="{{url('/')}}/admin_assets/css/custom.css"> 
+     <link rel="stylesheet" href="{{url('/')}}/admin_assets/css/custom.css?v={{ @filemtime(public_path('admin_assets/css/custom.css')) }}"> 
   
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">

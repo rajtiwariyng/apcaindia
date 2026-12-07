@@ -46,7 +46,36 @@ function is_url(str)
 <!-- Bootstrap 3.3.7 -->
 <script src="{{url('/')}}/admin_assets/bootstrap/dist/js/bootstrap.min.js"></script>
 
-<script src="{{url('/')}}/admin_assets/js/adminlte.min.js"></script>
+{{-- admin_assets/js/adminlte.min.js never existed in this project (404 on local and demo), so the sidebar
+     dropdowns (Home Page, International Page, Academy Resource) and the menu toggle did nothing.
+     2026-12-07: the two AdminLTE behaviours the admin uses, written here instead of loading the missing file. --}}
+<script>
+(function ($) {
+  // Sidebar dropdowns: click a .treeview link to open/close its .treeview-menu (one open at a time).
+  $(document).on('click', '.sidebar-menu li.treeview > a', function (e) {
+    e.preventDefault();
+    var $li = $(this).parent(), $menu = $li.children('.treeview-menu');
+    if ($li.hasClass('menu-open')) {
+      $menu.slideUp(200, function () { $li.removeClass('menu-open'); });
+    } else {
+      $li.siblings('.treeview.menu-open').each(function () {
+        var $o = $(this); $o.children('.treeview-menu').slideUp(200, function () { $o.removeClass('menu-open'); });
+      });
+      $li.addClass('menu-open'); $menu.slideDown(200);
+    }
+  });
+  // An open submenu (inline display:block on its pages) also gets the open-arrow state.
+  $('.sidebar-menu li.treeview').each(function () {
+    if ($(this).children('.treeview-menu').css('display') === 'block') { $(this).addClass('menu-open'); }
+  });
+  // Menu toggle (top-left ☰): collapse to icons on desktop, slide in/out on small screens.
+  $(document).on('click', '[data-toggle="push-menu"]', function (e) {
+    e.preventDefault();
+    if ($(window).width() > 767) { $('body').toggleClass('sidebar-collapse'); }
+    else { $('body').toggleClass('sidebar-open'); }
+  });
+})(jQuery);
+</script>
 
 <script src="{{url('/')}}/admin_assets/ckeditor/ckeditor.js"></script>
     

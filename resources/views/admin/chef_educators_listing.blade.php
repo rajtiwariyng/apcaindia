@@ -63,9 +63,6 @@ $pagetitle="Manage Chef Educators";
                     <span></span>
                  </div>
               
-                <div class="totalCountDocuments">
-                  <p><strong>Total Record</strong> : {{count($bannerifo)}}</p>
-                </div>
               </div>
             </div>
 

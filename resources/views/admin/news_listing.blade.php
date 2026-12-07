@@ -35,9 +35,6 @@
                     <i class="fa fa-refresh fa-spin fa-2x fa-fw"></i><br/>
                     <span></span>
                  </div>
-                <div class="totalCountDocuments">
-                  <p><strong>Total Record</strong> : {{ $bannerifo->total() }}</p>
-                </div>
               </div>
             </div>
           </div>

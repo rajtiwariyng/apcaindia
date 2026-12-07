@@ -15,7 +15,7 @@
                       </thead>
                       <?php 
 
-                      $i=1;
+                      $i = max(1, (int) $bannerifo->firstItem()); // numbering continues across pages
                       $sn=0;
                       if(count($bannerifo)>0)
                       { 
@@ -78,9 +78,7 @@
                   </div>             
                <div class="text-center tmsPagination">
                <nav>
-                    <ul class="pagination justify-content-end">   
-                        {{$bannerifo->links()}}
-                    </ul>
+                    {{ $bannerifo->links() }}
                   </nav>    
                
                 </div>

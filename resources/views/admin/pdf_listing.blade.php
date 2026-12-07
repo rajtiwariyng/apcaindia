@@ -63,9 +63,6 @@ $pagetitle="Manage Program Flyers";
                     <span></span>
                  </div>
               
-                <div class="totalCountDocuments">
-                  <p><strong>Total Record</strong> : {{count($pdfinfo)}}</p>
-                </div>
               </div>
             </div>
 

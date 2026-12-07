@@ -16,7 +16,7 @@
                       </thead>
                       <?php 
 
-                      $i=1;
+                      $i = max(1, (int) $pdfinfo->firstItem()); // numbering continues across pages
                       $sn=0;
                       if(count($pdfinfo)>0)
                       { 
@@ -78,9 +78,7 @@
                   </div>             
                <div class="text-center tmsPagination">
                <nav>
-                    <ul class="pagination justify-content-end">   
-                        {{$pdfinfo->links()}}
-                    </ul>
+                    {{ $pdfinfo->links() }}
                   </nav>    
                
                 </div>

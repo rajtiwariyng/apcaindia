@@ -63,9 +63,6 @@ $pagetitle="Manage Pages";
                     <span></span>
                  </div>
               
-                <div class="totalCountDocuments">
-                  <p><strong>Total Record</strong> : {{count($pagesinfo)}}</p>
-                </div>
               </div>
             </div>
 

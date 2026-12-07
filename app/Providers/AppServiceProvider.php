@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -30,5 +31,9 @@ class AppServiceProvider extends ServiceProvider
         View::addNamespace('Categories', resource_path('views/categories'));
         View::addNamespace('Courses', resource_path('views/courses'));
         View::addNamespace('Contactus', resource_path('views/contactus'));
+
+        // Page links: the admin uses Bootstrap 3 (no Tailwind), so Laravel's default Tailwind links rendered as bare
+        // "« Previous Next »" text. Only the admin lists call links() (the public pages don't), so this is admin-only in effect.
+        Paginator::defaultView('pagination::admin');
     }
 }

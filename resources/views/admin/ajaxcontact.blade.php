@@ -41,9 +41,7 @@
 
                <div class="text-center tmsPagination">
                <nav>
-                  <ul class="pagination justify-content-end"> 
-                    {{$bannerifo->links()}}
-                    </ul>
+                  {{ $bannerifo->links() }}
                   </nav> 
               </div>
             

@@ -16,7 +16,7 @@
                       </thead>
                       <?php 
 
-                      $i=1;
+                      $i = max(1, (int) $bannervideoinfo->firstItem()); // numbering continues across pages
                       $sn=0;
                       if(count($bannervideoinfo)>0)
                       { 
@@ -85,9 +85,7 @@
                   </div>             
                <div class="text-center tmsPagination">
                <nav>
-                    <ul class="pagination justify-content-end">   
-                        {{$bannervideoinfo->links()}}
-                    </ul>
+                    {{ $bannervideoinfo->links() }}
                   </nav>    
                
                 </div>

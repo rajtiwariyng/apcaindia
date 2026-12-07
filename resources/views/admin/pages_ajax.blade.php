@@ -17,7 +17,7 @@
                       </thead>
                       <?php 
 
-                      $i=1;
+                      $i = max(1, (int) $pagesinfo->firstItem()); // numbering continues across pages
                       $sn=0;
                       if(count($pagesinfo)>0)
                       { 
@@ -87,9 +87,7 @@
                   </div>             
                <div class="text-center tmsPagination">
                <nav>
-                    <ul class="pagination justify-content-end">   
-                        {{$pagesinfo->links()}}
-                    </ul>
+                    {{ $pagesinfo->links() }}
                   </nav>    
                
                 </div>

@@ -63,9 +63,6 @@ $pagetitle="Manage Photo Gallery";
                     <span></span>
                  </div>
               
-                <div class="totalCountDocuments">
-                  <p><strong>Total Record</strong> : {{count($galleryinfo)}}</p>
-                </div>
               </div>
             </div>
 

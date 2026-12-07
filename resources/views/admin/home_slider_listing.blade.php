@@ -63,9 +63,6 @@ $pagetitle="Manage Home Slider";
                     <span></span>
                  </div>
               
-                <div class="totalCountDocuments">
-                  <p><strong>Total Record</strong> : {{count($homesliderinfo)}}</p>
-                </div>
               </div>
             </div>
 

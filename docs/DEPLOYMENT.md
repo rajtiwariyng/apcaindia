@@ -102,6 +102,11 @@ Package: `docs/deploy/build_demo_package_16.py` -> `deploy16_part1.zip` (19 admi
 Verified on the demo: Enquiries / Leads page with filters + counts (18 enquiries, 4 forms), "Welcome, <name>", India logo in the admin header, renamed headings, login tab title "Admin Login - APCA India".
 **Rollback:** copy files back from the backup, `sudo -u www php artisan view:clear`.
 
+## Eleventh deployment — 2026-12-07 (admin pager + sidebar dropdowns)
+Package: `docs/deploy/build_demo_package_17.py` -> `deploy17_part1.zip` (49 files; manifest check 0 problems; no database change), then `common-file/header.blade.php` once more (cache-busting `custom.css?v=<filemtime>`, so browsers load the new admin CSS). Backup: `/root/apca_backup_20261207_pager/files/`. Then `view:clear`.
+Verified on the demo: "Home Page" dropdown opens; Chef Educators page 2 shows rows 11–20 and "Showing 11–20 of 51" with numbered buttons; no "Total Record" line left.
+**Rollback:** copy files back from the backup, `rm -r resources/views/vendor/pagination`, `sudo -u www php artisan view:clear`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.
