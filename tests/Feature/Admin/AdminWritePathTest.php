@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
- * End-to-end WRITE-path verification against the real apca_india DB.
+ * End-to-end WRITE-path verification against the real local legacy DB (TEST_MYSQL_DATABASE, default apcaindia_test — a copy, never the dev DB).
  *
  * Everything runs inside a manual transaction that is rolled back in tearDown,
  * so no test data persists. The one filesystem side effect (an uploaded file)
@@ -24,7 +24,7 @@ class AdminWritePathTest extends TestCase
         config([
             'database.default' => 'mysql',
             'database.connections.mysql.host' => '127.0.0.1',
-            'database.connections.mysql.database' => 'apca_india',
+            'database.connections.mysql.database' => env('TEST_MYSQL_DATABASE', 'apcaindia_test'),
             'database.connections.mysql.username' => 'root',
             'database.connections.mysql.password' => '',
         ]);

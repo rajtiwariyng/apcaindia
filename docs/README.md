@@ -21,7 +21,7 @@ Last verified against the code and local database: **2026-11-18**. Everything in
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Run locally, commands, scripts |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Demo server facts, how it was deployed, rollback |
 | [SECURITY.md](SECURITY.md) | Verified security risks |
-| [TESTING.md](TESTING.md) | Test state and why most tests fail locally |
+| [TESTING.md](TESTING.md) | Test database setup (`apcaindia_test`) and current results |
 | [CHANGELOG.md](CHANGELOG.md) | Dated list of changes — **update on every change** |
 | [changes/CR-001.md](changes/CR-001.md) | Detailed change record (blog import, SEO, deploy) |
 

@@ -1,18 +1,20 @@
-# Testing (verified 2026-11-17)
+# Testing (verified 2026-12-07)
 
 ## What exists
-PHPUnit 11. 5 test files, 17 test methods:
-- `tests/Feature/Admin/AdminModulesTest.php` (5), `AdminWritePathTest.php` (4), `BlogAdminTest.php` (3)
-- `tests/Feature/Front/FrontPagesTest.php` (3)
-- `tests/Feature/Front/RedirectsTest.php` (2) — **added 2026-11-18, passes** (2 tests, 58 assertions; needs no database)
-- `tests/Unit/ExampleTest.php` (Laravel default)
-`phpunit.xml` is configured for SQLite `:memory:`, but the feature tests hit MySQL using the legacy production DB name.
+PHPUnit 11. Feature tests in `tests/Feature/Admin/` (`AdminModulesTest`, `AdminWritePathTest`, `BlogAdminTest`) and `tests/Feature/Front/` (`FrontPagesTest`, `RedirectsTest`, `LeadSquaredServiceTest`), plus Laravel's default unit test.
+`phpunit.xml` sets SQLite `:memory:`, but the four legacy-DB test classes switch to MySQL in `setUp()` and use the database named by **`TEST_MYSQL_DATABASE` (default `apcaindia_test`)**.
 
-## Current result
-The 29 database-dependent tests still fail (below); `php artisan test --filter=RedirectsTest` → **2 passed**. Last full run (2026-11-17): **29 failed, 4 passed**. All failures seen were `SQLSTATE[HY000] [1049] Unknown database 'apca_india'` — the tests expect a MySQL database named `apca_india`, which does not exist locally (local DB is `apcaindia`). **Not caused by the blog/SEO/centre-page work** (the same failure existed before). Cause not investigated further.
+## Test database (one-time setup)
+The tests run against a **copy** of the local DB, never the dev DB `apcaindia`, demo or production:
+```bash
+/c/xampp/mysql/bin/mysql -uroot -e "CREATE DATABASE apcaindia_test CHARACTER SET latin1"
+/c/xampp/mysql/bin/mysqldump -uroot --single-transaction apcaindia | /c/xampp/mysql/bin/mysql -uroot apcaindia_test
+```
+Re-copy when the dev schema/data changes. Each test wraps its work in a transaction that is rolled back (all 28 tables are InnoDB, so writes are undone); `AdminWritePathTest` deletes its uploaded file.
 
-## Warning
-`AdminWritePathTest` writes to the database. **Do not create an `apca_india` database or point tests at `apcaindia`/demo/production** to make them pass — create a separate throw-away test database (a copy of the schema) first, or fix the tests to use SQLite/a test DB.
+## Current result (2026-12-07)
+`php artisan test` → **38 passed, 2 skipped, 0 failed** (183 assertions). Skipped: the two live admin-login checks, which need `SMOKE_ADMIN_EMAIL` / `SMOKE_ADMIN_PASSWORD` in the environment (never commit them).
+History: until 2026-12-07 the 29 DB tests failed with `Unknown database 'apca_india'` (name hardcoded in the tests since the initial commit). Fixed by the env-configurable name + test copy above. A one-off run against the dev DB `apcaindia` was done during the fix (backup taken first; exact row counts of all 28 tables identical before/after).
 
 ## Not covered by any test
 Centre pages (`/bangalore`, `/gurgaon`, `/mumbai`, `/delhi`), header meta output, FAQ page, blog search, `/sitemap.xml`, the importers.

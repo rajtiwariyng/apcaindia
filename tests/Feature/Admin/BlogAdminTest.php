@@ -7,7 +7,7 @@ use Tests\TestCase;
 /**
  * Behavior-parity checks for the ported admin Blog module.
  *
- * These run READ-ONLY against the real legacy database (apca_india) — no
+ * These run READ-ONLY against the real legacy database (TEST_MYSQL_DATABASE, default apcaindia_test — a copy, never the dev DB) — no
  * RefreshDatabase, no writes — so they validate the ported Eloquent/view layer
  * against the actual production schema and data.
  */
@@ -22,7 +22,7 @@ class BlogAdminTest extends TestCase
         config([
             'database.default' => 'mysql',
             'database.connections.mysql.host' => '127.0.0.1',
-            'database.connections.mysql.database' => 'apca_india',
+            'database.connections.mysql.database' => env('TEST_MYSQL_DATABASE', 'apcaindia_test'),
             'database.connections.mysql.username' => 'root',
             'database.connections.mysql.password' => '',
         ]);
