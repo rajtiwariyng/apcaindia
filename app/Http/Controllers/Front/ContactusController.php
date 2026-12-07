@@ -40,10 +40,6 @@ class ContactusController extends Controller
                 'program' => 'required|string',
                 'privacy' => 'required',
             ]);
-
-            $formattedDateTime = $request->date_time
-                ? Carbon::createFromFormat('Y-m-d h:i A', $request->date_time)->format('Y-m-d H:i:s')
-                : null;
         } else {
             $validator = Validator::make($request->all(), [
                 'full_name' => 'required|string|max:255',
@@ -53,13 +49,17 @@ class ContactusController extends Controller
                 'program' => 'required|string',
                 'privacy' => 'required',
             ]);
-
-            $formattedDateTime = Carbon::createFromFormat('Y-m-d h:i A', $request->date_time)->format('Y-m-d H:i:s');
         }
 
         if ($validator->fails()) {
             return response()->json(['errors' => $validator->errors()], 422);
         }
+
+        // Parse the date only after validation: parsing an empty/invalid date first threw a 500
+        // instead of returning the field errors to the form.
+        $formattedDateTime = $request->date_time
+            ? Carbon::createFromFormat('Y-m-d h:i A', $request->date_time)->format('Y-m-d H:i:s')
+            : null;
 
         $contact = Contactus::create([
             'full_name' => $request->full_name,

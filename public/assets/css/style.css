@@ -1905,6 +1905,10 @@ h2, .section-title  {
 .modal {
   z-index: 99999;
 }
+/* Date picker (jquery-datetimepicker) defaults to z-index 9999 and opened behind the modals above; `body` prefix beats the library CSS loaded after this file (2026-12-07). */
+body .xdsoft_datetimepicker {
+  z-index: 100000;
+}
 .fancybox__container {
   z-index: 999999;
 }
