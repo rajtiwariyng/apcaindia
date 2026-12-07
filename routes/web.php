@@ -78,7 +78,9 @@ Route::get('privacy-policy', [AboutusController::class, 'privacypolicy']);
 Route::get('terms-and-conditions', [AboutusController::class, 'termsandconditions']);
 Route::get('gallery', [AboutusController::class, 'gallery']);
 Route::get('news', [AboutusController::class, 'news']);
-Route::get('news-details', [AboutusController::class, 'newsDetails']);
+// News (dynamic since 2026-12-07; table tbl_news). The old static /news-details placeholder -> /news.
+Route::permanentRedirect('news-details', '/news');
+Route::get('news/{slug}', [AboutusController::class, 'newsDetails']);
 Route::get('message-from-founder', [AboutusController::class, 'messageFromFounder']);
 Route::get('awards-accolades', [AboutusController::class, 'AwardsAccolades']);
 Route::get('admission', [AboutusController::class, 'admission']);

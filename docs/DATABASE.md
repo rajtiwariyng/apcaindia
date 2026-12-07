@@ -13,13 +13,14 @@ All content tables use `uniqueid` (varchar) + `status` (1 = visible) + `created_
 | `tbl_admin` | 2 | **Unused** (no code references it) | — |
 | `tbl_blog` | 249 | Blog posts — [BLOG.md](BLOG.md) | title, slug, description, image, category(name), status, meta*, img_alt |
 | `tbl_blog_category` | 6 | Blog categories | category_name |
+| `tbl_news` | 55 | News & Events (added 2026-12-07; create + seed SQL in `database/schema/`) — utf8mb4 | uniqueid, slug (unique), category, source, external_url, pdf, news_date, status |
 | `tbl_seo` | 278 | Page titles/descriptions — [SEO.md](SEO.md) | url_slug, page_name, seo_title, seo_desc, seo_keywords |
 | `tbl_faqs` | 40 | FAQs — [FAQ.md](FAQ.md) | question, answer, home |
 | `banner_videos` | 20 | Page banners (image/video); `page` = URL last segment / course slug / `home` | video_path, image, page |
 | `tbl_homeslider` | 30 | Home sliders (`category` = `section 1`/`section 2`/`student`; student rows carry `page` = course slug or `home`) | image, category, page, order_by, caption |
 | `tbl_content` | 1 | Home slider text | title, title2, content, content2 |
 | `tbl_homeprogram` | 10 | Home program cards; also course images on centre pages (matched by `slug`) | slug, image, name, duration, order_by |
-| `courses` | 9 | Course detail pages | slug, title, image, duration, schedule, certification, internship, overview, structure, bonus |
+| `courses` | 9 | Course detail pages + APCA Programs menu | slug, title, image, duration, schedule, certification, internship, overview, structure, bonus, status (0 = page 404), show_in_menu, menu_title, menu_order (added 2026-12-07) |
 | `course_modules` | 55 | Modules of a course (`course_id` = `courses.uniqueid`) | title, content, order |
 | `tbl_pdf` | 14 | Brochures / resources / calendar (`slug` links to a course; `download_count`) | title, slug, pdf_path, page |
 | `tbl_testimonial` | 9 | Testimonials (`home=1` on home) | name, program, description, home |

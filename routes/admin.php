@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\IntprogrampageController;
 use App\Http\Controllers\Admin\IntprogramController;
 use App\Http\Controllers\Admin\StudentsectionController;
 use App\Http\Controllers\Admin\FaqsController;
+use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\Admin\HomeprogramController;
 use App\Http\Controllers\Admin\PagesController;
@@ -112,6 +114,20 @@ Route::middleware('auth.admin')->group(function () {
     Route::post('/admin/faqs/addupdate', [FaqsController::class, 'addupdatefaqs']);
     Route::post('/admin/faqs_status', [FaqsController::class, 'changeStatus']);
     Route::post('/admin/deletefaqs', [FaqsController::class, 'deleteData']);
+
+    // SEO titles / descriptions per page (tbl_seo) — add + edit only
+    Route::get('/admin/seo/listing/{d?}', [SeoController::class, 'listing']);
+    Route::get('/admin/seo/create', [SeoController::class, 'create']);
+    Route::get('/admin/seo/create/{id}', [SeoController::class, 'edit'])->whereNumber('id');
+    Route::post('/admin/seo/addupdate', [SeoController::class, 'addupdate']);
+
+    // News (tbl_news, added 2026-12-07)
+    Route::get('/admin/news/listing/{d?}', [NewsController::class, 'listing']);
+    Route::get('/admin/news/create', [NewsController::class, 'create']);
+    Route::get('/admin/news/create/{uniqueid}', [NewsController::class, 'edit']);
+    Route::post('/admin/news/addupdate', [NewsController::class, 'addupdate']);
+    Route::post('/admin/news_status', [NewsController::class, 'changeStatus']);
+    Route::post('/admin/deletenews', [NewsController::class, 'deleteData']);
 
     // Home programs
     Route::get('/admin/homeprogram/listing/{d?}', [HomeprogramController::class, 'listing']);

@@ -27,18 +27,19 @@ Pattern for almost every module: `listing/{d?}` (page + `*_ajax` partial), `crea
 | `/admin/supportingbrands` | SupportingbrandsController | `tbl_supportingbrands` | `supportingbrands` | 10 |
 | `/admin/chefeducators` | ChefeducatorsController | `tbl_chefeducators` | `chefeducators` | 51 |
 | `/admin/alumni` | AlumniController | `tbl_alumni` | `alumni` | 17 |
-| `/admin/coursepage` | CoursepageController | `courses` | `coursepage` | 9 |
+| `/admin/coursepage` | CoursepageController | `courses` (incl. APCA Programs menu: show_in_menu, menu_title, menu_order — since 2026-12-07) | `coursepage` | 9 |
 | `/admin/coursemodule/…` | CoursemoduleController | `course_modules` | `coursemodule` | 55 |
 | `/admin/pages` | PagesController | `tbl_pages` | `pages` | 6 |
 | `/admin/pdf`, `/admin/intakecalender` | PdfController | `tbl_pdf` | `pdf` (pdf ≤20 MB) | 14 |
 | `/admin/intprogram`, `/admin/intcontent` | IntprogramController | `tbl_intprogram`, `tbl_intcontent` | `intprogram` | 6 / 1 |
 | `/admin/intprogrampage` | IntprogrampageController | `tbl_intprogram_page` (+ writes `tbl_seo`) | `intprogram_page` | 5 |
 | `/admin/faqs` | FaqsController | `tbl_faqs` | — | 40 |
+| `/admin/news` | NewsController | `tbl_news` (+ uploads `assets/upload/news`, `news/pdf`) | — | 55 |
+| `/admin/seo` | SeoController | `tbl_seo` (add + edit only; key = URL's first 1–2 segments, `/` for home) | — | — |
 
 Shared code: `Admin\Concerns\AdminCrudActions` (status toggle by `uniqueid`; delete guarded by table name), `App\Services\ImageUploadService` (extensions + size rules; failures return the legacy messages), `app/helpers.php::random_unique_id()` for new `uniqueid`s.
 
 ## What admin cannot do
-- Edit `tbl_seo` (titles/descriptions) directly — only blog posts and international program pages write their own SEO row.
 - Edit centre pages (`config/centres.php`), static pages, header/footer links, intake dates on centre pages.
 - Manage admin users (no screen; `users` rows are edited in SQL). No roles/permissions.
 

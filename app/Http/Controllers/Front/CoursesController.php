@@ -28,7 +28,8 @@ class CoursesController extends Controller
     public function courseDetails(Request $request, $slug)
     {
         $data['banner'] = DB::table('banner_videos')->where('page', $slug)->where('status', 1)->orderBy('id', 'asc')->first();
-        $course = DB::table('courses')->where('slug', '=', $slug)->first();
+        // Only published courses (status 1); a course switched off in the admin is "not found" (fixed 2026-12-07).
+        $course = DB::table('courses')->where('slug', '=', $slug)->where('status', 1)->first();
         if (! $course) {
             abort(404); // unknown course slug: "not found" instead of a 500 error
         }

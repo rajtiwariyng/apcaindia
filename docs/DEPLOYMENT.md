@@ -83,6 +83,25 @@ Package: `docs/deploy/build_demo_package_13.py` -> `deploy13.zip` (37 files + `m
 ## Production
 Not deployed. Before any production change: backup, dry run of importers, explicit approval. PHP on production was 8.0 per the root `DEPLOYMENT.md` — Laravel 12 needs 8.2+ **(not re-verified)**.
 
+## Eighth deployment — 2026-12-07 (News & Events, admin SEO screen, enquiry columns, gallery paths, course menu)
+Package: `docs/deploy/build_demo_package_14.py` -> `deploy14_part1.zip` + `deploy14_part2.zip` (111 files incl. 74 news images; split because the browser upload limit is 10 MB; manifest checked: 0 mismatches).
+1. DB backup: `/root/apca_backup_20261207_news/db_before_deploy14.sql.gz` (full `mysqldump --single-transaction`).
+2. SQL run in this order: `create_tbl_news.sql`, `seed_tbl_news.sql` (55 rows: 47 In the News, 3 Events, 5 Newsletter), `courses_menu_columns.sql` (5 courses in menu).
+3. Files: replaced files backed up to `/root/apca_backup_20261207_news/files/` (same paths); then `view:clear`, `config:cache`, `route:cache`.
+4. Verified: `/`, `/news`, `/news/graduation-day`, `/gallery` (images load), `/faq`, `/bangalore`, a course page → 200; unpublished course → 404; the 3 old event `.html` URLs → 301 to `/news/...`; `/news-details` → 301 `/news`; menu identical (5 items); admin News/SEO pages require login; 0 log entries after deploy.
+
+**Rollback:** copy files back from `/root/apca_backup_20261207_news/files/`, delete the NEW files listed in the manifest (`/root/apca_pkg14/manifest.txt`, marked NEW), `sudo -u www php artisan view:clear && config:cache && route:cache`; DB: restore the dump, or `DROP TABLE tbl_news` (the extra `courses` columns are harmless to the old code).
+
+## Next deployment (template — kept for reference; deployed as the eighth deployment above)
+Order matters: the code queries `tbl_news`, so create the table first.
+1. Back up the database (`mysqldump`), as in earlier deployments.
+2. `mysql ... < database/schema/2026-12-07_create_tbl_news.sql` (creates the empty table; touches nothing else).
+3. `mysql --default-character-set=utf8mb4 ... < database/schema/2026-12-07_seed_tbl_news.sql` (55 items; `INSERT IGNORE`, safe to re-run).
+3b. `mysql --default-character-set=utf8mb4 ... < database/schema/2026-12-07_courses_menu_columns.sql` (adds 3 menu columns to `courses` and fills them; run ONCE — a second run fails on the ALTER). Without it every page fails, because the header menu reads these columns.
+4. Deploy the code including `public/assets/upload/news/` (74 images, 11 MB) and `config/news.php`; then `config:cache`, `route:cache`, `view:clear` (new routes + config).
+5. Check `/news`, `/news/graduation-day`, `/gallery`, `/admin/news/listing`, `/admin/seo/listing`, `/sitemap.xml`.
+Rollback: restore the replaced files from the backup (the old headers don't read the new `courses` columns, so they can stay); `DROP TABLE tbl_news` only if the News code is rolled back too (it holds nothing else).
+
 ## Deploy checklist (use every time)
 1. Back up the tables/files you will touch. 2. Insert-only SQL with existence guards. 3. Copy changed files; `chown www:www`. 4. `sudo -u www php artisan view:clear`, then `config:cache` + `route:cache` (both are cached on the demo since 2026-12-07; stale caches hide new routes/config). 5. Verify URLs. 6. Log it in [CHANGELOG.md](CHANGELOG.md) and update this file.
 

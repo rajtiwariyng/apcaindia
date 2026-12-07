@@ -21,6 +21,8 @@ header("Pragma: no-cache");
       <th>Phone</th>
       <th>Date Time</th>
       <th>Program</th>
+      <th>Form / Page</th>
+      <th>Question</th>
       <th>Created At</th>
     </thead>
 
@@ -34,12 +36,14 @@ header("Pragma: no-cache");
     <tr>
 
     <td> {{$i}} </td>
-    <td><?php echo $dataresult->full_name;?></td>
-    <td><?php echo $dataresult->email;?></td>
-    <td><?php echo $dataresult->mobile;?></td>
-    <td><?php echo $dataresult->date_time;?></td>
-    <td><?php echo $dataresult->program;?></td>
-    <td><?php echo $dataresult->created_at;?></td>
+    <td>{{ $dataresult->full_name }}</td>
+    <td>{{ $dataresult->email }}</td>
+    <td>{{ $dataresult->mobile }}</td>
+    <td>{{ $dataresult->date_time }}</td>
+    <td>{{ $dataresult->program }}</td>
+    <td>{{ $dataresult->page_name }}</td>
+    <td>{{ $dataresult->questions }}</td>
+    <td>{{ $dataresult->created_at }}</td>
 
     </tr>
 

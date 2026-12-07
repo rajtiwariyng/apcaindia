@@ -105,7 +105,7 @@
       <section class="container my-md-15" id="accommodation">
           <div class="row align-items-center">
               <div class="col-lg-6 p-0">
-                  <img src="public/assets/upload/pages/{{$data['apcaMalaysia3']->image}}" alt="Chef preparing food" class="img-fluid">
+                  <img src="{{ url('assets/upload/pages/'.$data['apcaMalaysia3']->image) }}" alt="Chef preparing food" class="img-fluid">
               </div>
               <div class="col-lg-6 ps-md-10 pt-5 pt-md-0">
                   <h2 class="section-title mb-10 position-relative">Your Career Pathway</h2>
@@ -159,7 +159,7 @@
                 </div>
             </div>
             <div class="col-lg-6 p-0 order-md-2 order-1">
-                <img src="public/assets/upload/pages/{{$data['apcaMalaysia4']->image}}" alt="Chef preparing ingredients" class="img-fluid chef-image w-100">
+                <img src="{{ url('assets/upload/pages/'.$data['apcaMalaysia4']->image) }}" alt="Chef preparing ingredients" class="img-fluid chef-image w-100">
             </div>
         </div>
       </section>

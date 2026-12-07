@@ -152,18 +152,37 @@ class AboutusController extends Controller
 
     public function news(Request $request)
     {
-        // Legacy did NOT log a page view here.
+        // Dynamic since 2026-12-07: published rows of tbl_news, newest date first.
         $data = $this->base($request);
+        $data['news'] = DB::table('tbl_news')->where('status', 1)->orderByDesc('news_date')->orderByDesc('id')->get();
+        $data['newsCategories'] = collect(config('news.categories', []))
+            ->filter(fn ($cat) => $data['news']->contains('category', $cat))->values();
+
+        record_page_view($request);
 
         return view('Aboutus::news', compact('data'));
     }
 
-    public function newsDetails(Request $request)
+    public function newsDetails(Request $request, string $slug)
     {
-        // Legacy did NOT log a page view here.
+        $news = DB::table('tbl_news')->where('slug', $slug)->where('status', 1)->first();
+        if (! $news) {
+            abort(404);
+        }
+        // Press items / newsletters have no page of their own: send visitors to the article or PDF.
+        if ($news->pdf) {
+            return redirect(url('assets/upload/news/pdf/'.rawurlencode($news->pdf)));
+        }
+        if ($news->external_url) {
+            return redirect()->away($news->external_url);
+        }
         $data = $this->base($request);
+        $data['latestNews'] = DB::table('tbl_news')->where('status', 1)->where('id', '<>', $news->id)
+            ->orderByDesc('news_date')->orderByDesc('id')->limit(3)->get();
 
-        return view('Aboutus::news-details', compact('data'));
+        record_page_view($request);
+
+        return view('Aboutus::news-details', compact('news', 'data'));
     }
 
     public function AwardsAccolades(Request $request)

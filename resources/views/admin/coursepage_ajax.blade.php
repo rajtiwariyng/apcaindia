@@ -42,7 +42,7 @@
                  ?>
                       <tr>
                        <td> {{$i}} </td>
-                        <td><?php echo $dataresult->title;?></td>              
+                        <td>{{ $dataresult->title }}<br><small style="color:{{ !empty($dataresult->show_in_menu) ? '#27ae60' : '#999' }}">{{ !empty($dataresult->show_in_menu) ? 'In menu (#'.(int) $dataresult->menu_order.')'.($dataresult->status == 1 ? '' : ', hidden: unpublished') : 'Not in menu' }}</small></td>              
                       <td>
                       {{$duration}}
                     </td>

@@ -16,6 +16,9 @@ Method: crawled all 290 sitemap URLs + 541 internal links/assets they reference;
 - **B4 done on demo:** `APP_URL`, `LOG_LEVEL=error`, `SESSION_SECURE_COOKIE=true`, config + route cache. For production set `APP_URL=https://www.apcaindia.com` at cutover.
 - **B5 done:** the 2 APCA `.env` backups deleted. The other 2 files found (`/root/clicksthatmatter.env.bak*`, 17 Oct) belong to another project — left alone; owner's decision.
 - **S4 done (code part):** demo re-scan of 290 pages → 0 missing/generic titles, 0 missing descriptions, canonical on every page, OG tags on every page, 0 duplicate titles; `<h1>` on 289/290 (only `/news`, the lorem-ipsum page — S2). Shared images have alt text. Not done: alt text inside admin-entered content (uploaded images use their own fields).
+- **S3 partly done (local, 2026-12-07):** `/gallery` photos, 2 `/about-us` images and the `/courses` banner fixed (wrong `/public/` prefix). Admin now has an SEO screen (`/admin/seo`). Other S3 items still open.
+- **S2 `/news` done (local, 2026-12-07):** dynamic News & Events with the 55 items imported from the live site (news, events, newsletter). Admin > News.
+- **S1 done (local, 2026-12-07):** menu built from the database (no more link to the missing chocolate course); unpublished courses return 404; 0 visible dead course links on 51 pages.
 - Open: B2 (analytics IDs), B3 (banner video), S1–S3, S5–S7, client decisions.
 
 ## Blockers (fix before DNS switch)

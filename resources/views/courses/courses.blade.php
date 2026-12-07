@@ -1,5 +1,5 @@
 @include("Header::header")
-<section class="course-banner hero-banner" style="background-image: url('{{ asset("public/assets/images/courses/rectangle_1.png") }}');">
+<section class="course-banner hero-banner" style="background-image: url('{{ asset("assets/images/courses/rectangle_1.png") }}');">
       <div class="blue-overlay">
         <img src="{{url('/')}}/assets/images/apca-pattern.png" alt="">
       </div>

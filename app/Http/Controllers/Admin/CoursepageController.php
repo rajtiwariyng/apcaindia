@@ -56,6 +56,12 @@ class CoursepageController extends Controller
         $bonus = trim((string) $request->input('bonus'));
         $international_internship = trim((string) $request->input('international_internship'));
         $publishingStatus = trim((string) $request->input('publishingStatus'));
+        // APCA Programs menu fields (2026-12-07; columns from database/schema/2026-12-07_courses_menu_columns.sql)
+        $menu = [
+            'show_in_menu' => $request->input('show_in_menu') === '1' ? 1 : 0,
+            'menu_title' => trim((string) $request->input('menu_title')),
+            'menu_order' => max(0, min(999, (int) $request->input('menu_order'))),
+        ];
 
         $slug = str_replace(' ', '-', $slug);
         $slug = preg_replace('/[^A-Za-z0-9\-]/', '', $slug);
@@ -89,7 +95,7 @@ class CoursepageController extends Controller
                     'updated_at' => date('Y-m-d h:i:s'),
                     'ip' => $request->ip(),
                     'status' => $publishingStatus,
-                ]);
+                ] + $menu);
 
                 return response()->json(['status' => '200', 'msg' => 'Course updated successfully.']);
             }
@@ -114,7 +120,7 @@ class CoursepageController extends Controller
                 'created_at' => date('Y-m-d h:i:s'),
                 'ip' => $request->ip(),
                 'status' => $publishingStatus,
-            ]);
+            ] + $menu);
 
             return response()->json(['status' => '200', 'msg' => 'Course created successfully.']);
         } catch (\Exception $e) {

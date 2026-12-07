@@ -173,6 +173,16 @@
                     <i class="fa fa-file"></i> <span>Faqs</span>
                 </a>
             </li>
+            <li class="{{ request()->is('admin/news*') ? 'active' : '' }}">
+                <a href="{{ url('/admin/news/listing') }}">
+                    <i class="fa fa-newspaper-o"></i> <span>News</span>
+                </a>
+            </li>
+            <li class="{{ request()->is('admin/seo*') ? 'active' : '' }}">
+                <a href="{{ url('/admin/seo/listing') }}">
+                    <i class="fa fa-search"></i> <span>SEO (titles &amp; descriptions)</span>
+                </a>
+            </li>
         </ul>
     </section>
 </aside>

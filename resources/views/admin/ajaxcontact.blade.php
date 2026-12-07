@@ -13,6 +13,8 @@
                         <th>Phone</th>
                         <th>Date Time</th>
                         <th>Program</th>
+                        <th>Form / Page</th>
+                        <th>Question</th>
                         <th>Created At</th>
                       </thead>
                       <?php 
@@ -21,12 +23,14 @@
                       @foreach($bannerifo as $dataresult)
                       <tr>
                       <td> {{$i}} </td>
-                      <td><?php echo $dataresult->full_name;?></td>
-                      <td><?php echo $dataresult->email;?></td>
-                      <td><?php echo $dataresult->mobile;?></td>
-                      <td><?php echo $dataresult->date_time;?></td>
-                      <td><?php echo $dataresult->program;?></td>
-                      <td><?php echo $dataresult->created_at;?></td>
+                      <td>{{ $dataresult->full_name }}</td>
+                      <td>{{ $dataresult->email }}</td>
+                      <td>{{ $dataresult->mobile }}</td>
+                      <td>{{ $dataresult->date_time }}</td>
+                      <td>{{ $dataresult->program }}</td>
+                      <td>{{ $dataresult->page_name }}</td>
+                      <td title="{{ $dataresult->questions }}">{{ \Illuminate\Support\Str::limit((string) $dataresult->questions, 80) }}</td>
+                      <td>{{ $dataresult->created_at }}</td>
                       </tr>
                       <?php $i++ ;?>
                       @endforeach

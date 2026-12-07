@@ -5,7 +5,7 @@
 - Page titles are `<h1 class="page-h1 …">` (28 templates converted from `<h2>` on 2026-12-07). CSS `h1:where(.page-h1)` mirrors every existing bare-`h2` rule so the look is unchanged.
 - Table **`tbl_seo`** (latin1): `id, url_slug, page_name, seo_title, seo_desc, seo_keywords, created_at, updated_at`. **278 rows locally.**
 - Each header template (`header/header.blade.php`, `header-home`, `header-fixed`) builds a key from the URL — `/` for home, the first segment (`faq`), or `segment1/segment2` (`blog/<slug>`, `course/<slug>`) — and reads the matching row. It prints `<title>` (falls back to `APCA` when empty) and `<meta name="description">` / `<meta name="keywords">` **only when not empty**. (This output was added 2026-11-17; before that the title was hard-coded and no meta was printed.)
-- **No admin screen edits `tbl_seo`.** Blog posts and International Program pages write their own row on save. Everything else is changed with SQL.
+- **Admin screen `/admin/seo`** (since 2026-12-07) lists, adds and edits `tbl_seo` rows for any page; the URL is stored as the header's lookup key (`/` for home, else the first 1–2 path segments). No delete. Blog posts and International Program pages also write their own row when saved in their editors. Because the table is latin1, characters outside Windows-1252 (₹, emoji, Hindi text) are refused with a clear message; converting the table to utf8mb4 would allow them (schema change: do it only with a DB backup, on local, demo and production).
 - Page-level rows are keyed by the **new** URL (e.g. `faq`, `course/advanced-diploma-in-culinary-arts`).
 
 ## Source of titles/descriptions

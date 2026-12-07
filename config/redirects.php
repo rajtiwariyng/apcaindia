@@ -79,9 +79,9 @@ return [
 
         // Events and galleries
         'events.html' => '/news',
-        'events-graduation-day.html' => '/news',
-        'events-kids-workshop.html' => '/news',
-        'events_ChefChampCompetition.html' => '/news',
+        'events-graduation-day.html' => '/news/graduation-day',
+        'events-kids-workshop.html' => '/news/kids-workshop',
+        'events_ChefChampCompetition.html' => '/news/chef-champ-competition',
         'culinary-gallery.html' => '/gallery',
         'pastry-gallery.html' => '/gallery',
         'videos-gallery.html' => '/gallery',

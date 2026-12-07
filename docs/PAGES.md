@@ -43,7 +43,7 @@ Legend — **Type**: **D** = content comes from the database (editable in admin)
 | `/academic-intake-calendar` | `aboutus/academic-intake-calendar` | ✗ (admin has "Intake Calendar" PDF module; the view reads no data — **(not verified why)**) |
 | `/apca-programs` | `aboutus/apca-programs` | ✗ |
 | `/achivements`, `/achivements-gallery` | `aboutus/achivements`, `achivements-gallery` | ✗ |
-| `/news`, `/news-details` | `aboutus/news`, `news-details` | ✓ / ✗ |
+| `/news`, `/news/{slug}` (`/news-details` → 301 `/news`) | `aboutus/news`, `news-details` | ✓ (dynamic, `tbl_news`) |
 | `/career` | `aboutus/career` | ✓ |
 | `/career-opportunities` | `aboutus/career-opportunities` | ✗ |
 | `/industrial-visit` | **view `aboutus/industrial-visit` does not exist → 500** (SEO row exists) | ✓ |
@@ -96,4 +96,4 @@ Apache's trailing-slash rule (`public/.htaccess`) 301s `/x/` to `/x` first, so o
 | `/categories/*`, `/{currency}/categories/*`, `/footer` | **404** (views/table never existed) |
 | any unknown URL | themed **404** page `errors/404` (site header/footer, links to Home/Courses/Blog/Contact); server errors use the standalone `errors/500` (no database) |
 Verified: all 60 public GET routes (41×200, 18×301 redirects, `/footer` 404) and all 290 sitemap URLs (200), locally and on the demo.
-Content warnings (not fixed — need the owner's text): placeholder "Lorem ipsum" on `/achivements`, `/achivements-gallery`, `/news-details`, `/courses`; Malaysian company named on `/privacy-policy`, `/terms-and-conditions`; "Malaysia" wording on `/about-us`, `/message-from-founder`.
+Content warnings (not fixed — need the owner's text): placeholder "Lorem ipsum" on `/achivements`, `/achivements-gallery`, `/courses`; Malaysian company named on `/privacy-policy`, `/terms-and-conditions`; "Malaysia" wording on `/about-us`, `/message-from-founder`.

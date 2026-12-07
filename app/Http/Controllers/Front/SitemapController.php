@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
  * /sitemap.xml — generated from the live data, so it never goes stale.
  *
  * Lists only URLs that return 200 (verified 2026-11-18). Deliberately NOT listed: /footer, /header, /search-posts,
- * /categories/*, /blog-listing (duplicate of /blog), /news-details (placeholder text), /recipes-and-inspiration
+ * /categories/*, /blog-listing (duplicate of /blog), /news-details (now a redirect to /news), /recipes-and-inspiration
  * (redirects to /recipe-and-inspiration). Hidden content (status != 1) is never listed.
  */
 class SitemapController extends Controller
@@ -45,6 +45,10 @@ class SitemapController extends Controller
         }
         foreach (DB::table('tbl_blog')->where('status', 1)->orderByDesc('id')->get(['slug', 'updated_at', 'created_at']) as $b) {
             $urls[] = [$base.'/blog/'.$b->slug, $b->updated_at ?: $b->created_at, '0.6'];
+        }
+        // News items with their own page (press links / newsletters point elsewhere)
+        foreach (DB::table('tbl_news')->where('status', 1)->whereNull('pdf')->where(fn ($q) => $q->whereNull('external_url')->orWhere('external_url', ''))->get(['slug', 'updated_at']) as $n) {
+            $urls[] = [$base.'/news/'.$n->slug, $n->updated_at, '0.4'];
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n".'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'."\n";

@@ -91,18 +91,7 @@ if (count($seodata) > 0) {
               <div class="sub-menu single-column-menu">
                 <div class="row">
                   <ul>
-                    <li>
-                      <a class="dropdown-item" href="{{url('/')}}/course/advanced-diploma-in-pastry-bakery-arts">Advanced Diploma in Pastry & Bakery Arts</a>
-                    </li>
-                    <li><a class="dropdown-item" href="{{url('/')}}/course/advanced-diploma-in-culinary-arts">Advanced Diploma in Culinary Arts</a></li>
-                    <li><a class="dropdown-item" href="{{url('/')}}/course/bachelor-degree-with-specialization-in-pastry-culinary-arts">Bachelor Degree – Full Time Course</a></li>
-                    <li><a class="dropdown-item" href="{{url('/')}}/course/weekend-part-time-pastry-program">Weekend Part-Time Pastry Program</a></li>
-                    <li><a class="dropdown-item" href="{{url('/')}}/course/weekend-part-time-culinary-program">Weekend Part Time Culinary</a></li>
-                    <!-- <li><a class="dropdown-item" href="{{url('/')}}/course/advanced-diploma-dual-program">Advanced Diploma Dual Program</a></li> -->
-                    <!-- <li><a class="dropdown-item" href="{{url('/')}}/course/days-24-intensive-pastry-program">24 Days Intensive Pastry Program</a></li> -->
-                    <!-- <li><a class="dropdown-item" href="{{url('/')}}/course/weeks2-intensive-chocolate-program">2 Weeks Intensive Chocolate Program</a></li> -->
-                    
-                    <!-- <li><a class="dropdown-item" href="https://www.asiapastryforum.com" target="_blank">Asia Pastry Forum</a></li> -->
+                    @include('Header::partials.programs-menu')
                   </ul>
                 </div>
               </div>
@@ -129,6 +118,7 @@ if (count($seodata) > 0) {
                     <li><a class="dropdown-item" href="{{url('/')}}/awards-accolades">Awards & Accolades</a></li>
                     <li><a class="dropdown-item" href="{{url('/')}}/apca-alumni">APCA Alumni</a></li>
                     <li><a class="dropdown-item" href="{{url('/')}}/gallery">Gallery</a></li>
+                    <li><a class="dropdown-item" href="{{url('/')}}/news">News &amp; Events</a></li>
                   </ul>
                 </div>
               </div>

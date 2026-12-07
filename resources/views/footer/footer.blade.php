@@ -54,6 +54,7 @@
                 <li><a href="{{url('/')}}/chef-educators">Chef Educators</a></li>
                 <li><a href="{{url('/')}}/apca-alumni">APCA Alumni</a></li>
                 <li><a href="{{url('/')}}/gallery">Gallery</a></li>
+                <li><a href="{{url('/')}}/news">News &amp; Events</a></li>
                 <li><a href="{{url('/')}}/blog">Blog</a></li>
               </ul>
             </div>

@@ -38,8 +38,8 @@
         <main class="achivement-gallery pt-md-10">
           @foreach($data['gallery'] as $item)
             <div class="item" data-category="{{ strtolower($item->category) }}">
-                <a href="{{ url('public/assets/upload/photogallery/' . $item->image) }}" data-fancybox="gallery">
-                    <img class="img" src="{{ url('public/assets/upload/photogallery/' . $item->image) }}" alt="{{ $item->title ?? 'Gallery image' }}">
+                <a href="{{ url('assets/upload/photogallery/' . $item->image) }}" data-fancybox="gallery">
+                    <img class="img" src="{{ url('assets/upload/photogallery/' . $item->image) }}" alt="{{ $item->title ?? 'Gallery image' }}">
                 </a>
                 <div class="caption">
                     <p>{{ $item->caption ?? 'No caption provided.' }}</p>

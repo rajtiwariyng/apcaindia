@@ -21,6 +21,9 @@ if(count($data)>0)
  $btnName="Update";
  $pagetitle="Update coursepage";
  $status=$data[0]->status;
+ $show_in_menu=(string) ($data[0]->show_in_menu ?? '0');
+ $menu_title=$data[0]->menu_title ?? '';
+ $menu_order=$data[0]->menu_order ?? 0;
 }
 else
 {
@@ -41,6 +44,9 @@ $btnName="Add";
 $pagetitle="Create coursepage";
 
  $status="";
+ $show_in_menu='0';
+ $menu_title='';
+ $menu_order=0;
 
 }
 
@@ -165,6 +171,24 @@ $pagetitle="Create coursepage";
                           <option value="0" <?php if($status=="0"){echo "selected";} ?> >Unpublished</option>
                     </select>
                 </div> 
+
+                <div class="form-group">
+                    <label for="show_in_menu">Show in "APCA Programs" menu</label>
+                    <select class="form-control" id="show_in_menu" name="show_in_menu">
+                          <option value="0" @selected($show_in_menu !== '1')>No</option>
+                          <option value="1" @selected($show_in_menu === '1')>Yes</option>
+                    </select>
+                    <small style="color:#777">The menu at the top of every page. Only published courses are shown there.</small>
+                </div>
+                <div class="form-group">
+                    <label for="menu_title">Menu name</label>
+                    <input type="text" class="form-control" id="menu_title" name="menu_title" value="{{ $menu_title }}" maxlength="255" placeholder="Short name for the menu; empty = the course title">
+                </div>
+                <div class="form-group">
+                    <label for="menu_order">Menu order</label>
+                    <input type="number" class="form-control" id="menu_order" name="menu_order" value="{{ (int) $menu_order }}" min="0" max="999" step="1">
+                    <small style="color:#777">Lower numbers come first (1 = top).</small>
+                </div>
 
                                
                     <div class="clearfix"></div>
@@ -329,6 +353,9 @@ $pagetitle="Create coursepage";
         form.append('bonus', bonus);      
         form.append('international_internship', international_internship); 
         form.append('publishingStatus', publishingOption);
+        form.append('show_in_menu', $('#show_in_menu').val());
+        form.append('menu_title', $('#menu_title').val());
+        form.append('menu_order', $('#menu_order').val());
         form.append('uniqueid', '{{$uniqueid}}');
 
    $("#pleasewaitimage").css('display','block'); 
