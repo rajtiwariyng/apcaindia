@@ -44,8 +44,21 @@
         ],
         'Settings' => [
             ['SEO (titles & descriptions)', 'fa-search', '/admin/seo/listing', ['admin/seo*']],
+            ['Users', 'fa-user', '/admin/users/listing', ['admin/users*']],
+            ['Roles & permissions', 'fa-lock', '/admin/roles/listing', ['admin/roles*']],
         ],
     ];
+
+    // Roles (2026-12-07): only the modules this admin may open; empty sections disappear.
+    foreach ($sidebarSections as $sectionKey => $sectionItems) {
+        $sidebarSections[$sectionKey] = array_values(array_filter($sectionItems, function ($item) {
+            $perm = \App\Support\AdminAccess::permissionForPath($item[2]);
+            return $perm === null ? \App\Support\AdminAccess::isSuperAdmin() : \App\Support\AdminAccess::can($perm);
+        }));
+        if (! $sidebarSections[$sectionKey]) {
+            unset($sidebarSections[$sectionKey]);
+        }
+    }
 @endphp
 <aside class="main-sidebar">
     <section class="sidebar">

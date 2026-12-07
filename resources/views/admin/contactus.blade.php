@@ -58,7 +58,9 @@
                   @if($query)
                     <a href="{{ url('/admin/contactus') }}" class="btn btn-reset">Reset</a>
                   @endif
+                  @if(\App\Support\AdminAccess::can('enquiries.download'))
                   <a href="{{ url('/admin/contact-download').($query ? '?'.http_build_query($query) : '') }}" class="btn btn-success" style="margin-left:auto"><i class="fa fa-download"></i> Download{{ $query ? ' filtered' : '' }} ({{ $bannerifo->total() }})</a>
+                  @endif
                 </form>
 
                 <p class="enquiry-summary">

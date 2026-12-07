@@ -27,7 +27,7 @@
           </style>
   </head>
 
-<body class="hold-transition skin-blue sidebar-mini ILBody">
+<body class="hold-transition skin-blue sidebar-mini ILBody {{ $adminBodyClass ?? '' }}">
   <span class="text-center margin-ptag margintop">
   <span id="pleasewaitimage">
      <img src="{{url('/')}}/admin_assets/img/loader.svg" />
@@ -59,6 +59,8 @@
       @php
         // Top bar (2026-12-07): website link, enquiries shortcut with the count of new ones, name, visible sign-out.
         $adminName = session('sessionadmin')['name'] ?? '';
+        $adminRole = \App\Support\AdminAccess::installed() ? (\App\Support\AdminAccess::user()->role_name ?? '') : '';
+        $canEnquiries = \App\Support\AdminAccess::can('enquiries.view');
         $newEnquiries = \Illuminate\Support\Facades\DB::table('contactus')
             ->where('created_at', '>=', now()->subDays(\App\Http\Controllers\Admin\ContactEnquiryController::NEW_DAYS))->count();
       @endphp
@@ -69,14 +71,16 @@
               <i class="fa fa-external-link"></i> <span class="hidden-xs">View website</span>
             </a>
           </li>
+          @if($canEnquiries)
           <li>
             <a href="{{ url('/admin/contactus') }}" title="{{ $newEnquiries }} new enquiries in the last {{ \App\Http\Controllers\Admin\ContactEnquiryController::NEW_DAYS }} days">
               <i class="fa fa-envelope-o"></i> <span class="hidden-xs">Enquiries</span>
               @if($newEnquiries > 0)<span class="topbar-badge">{{ $newEnquiries }}</span>@endif
             </a>
           </li>
+          @endif
           <li class="topbar-user hidden-xs">
-            <span><i class="fa fa-user-circle-o"></i> {{ $adminName !== '' ? $adminName : 'Admin' }}</span>
+            <span><i class="fa fa-user-circle-o"></i> {{ $adminName !== '' ? $adminName : 'Admin' }}@if($adminRole !== '')<small class="topbar-role">{{ $adminRole }}</small>@endif</span>
           </li>
           <li>
             <a href="{{ url('/admin/logout') }}" class="topbar-signout" title="Sign out">

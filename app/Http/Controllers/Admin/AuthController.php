@@ -4,15 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Support\AdminAccess;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Admin authentication + dashboard.
  *
  * Behavior ported verbatim from the legacy AdminController / Admin model:
- *  - Credentials are checked against the `users` table using md5() hashing.
- *    (md5 is insecure; replacing it requires a hash migration and is tracked as
- *    separate, confirmed security work — NOT changed here to preserve login.)
+ *  - Credentials are checked against the `users` table. Since 2026-12-07 passwords are
+ *    bcrypt; a legacy md5 hash is accepted once and upgraded to bcrypt on that login.
  *  - On success a `sessionadmin` array (userid/name/email) is stored in session.
  */
 class AuthController extends Controller
@@ -41,18 +42,39 @@ class AuthController extends Controller
             ]);
         }
 
-        $user = DB::table('users')
-            ->where('email', '=', $email)
-            ->where('password', '=', md5($password))
-            ->first();
+        // Passwords (2026-12-07, approved by the owner): new ones are bcrypt; a legacy md5 hash still logs in once
+        // and is replaced by bcrypt right then, so nobody needs a reset.
+        $user = DB::table('users')->where('email', '=', $email)->first();
+        $hash = $user->password ?? '';
+        $isBcrypt = str_starts_with($hash, '$2y$') || str_starts_with($hash, '$2b$');
+        $valid = $user !== null && ($isBcrypt ? Hash::check($password, $hash) : hash_equals($hash, md5($password)));
 
-        if ($user === null) {
+        if (! $valid) {
             return response()->json([
                 'status' => '401',
                 'msg' => 'Sorry! Entered Username or password is incorrect.',
             ]);
         }
 
+        if (AdminAccess::installed() && (int) $user->is_active !== 1) {
+            return response()->json([
+                'status' => '401',
+                'msg' => 'This account is switched off. Please contact the administrator.',
+            ]);
+        }
+
+        $update = [];
+        if (! $isBcrypt) {
+            $update['password'] = Hash::make($password);
+        }
+        if (AdminAccess::installed()) {
+            $update['last_login_at'] = now();
+        }
+        if ($update) {
+            DB::table('users')->where('id', $user->id)->update($update);
+        }
+
+        $request->session()->regenerate();
         $request->session()->put('sessionadmin', [
             'userid' => $user->id,
             'name' => $user->name,

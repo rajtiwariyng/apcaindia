@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminRoleController;
+use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AlumniController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BannervideoController;
@@ -44,7 +46,8 @@ Route::post('/admin/login_check', [AuthController::class, 'loginCheck']);
 Route::get('/admin/logout', [AuthController::class, 'logout']);
 
 // --- Authenticated admin ----------------------------------------------------
-Route::middleware('auth.admin')->group(function () {
+// admin.can = role permission per path (App\Support\AdminAccess::ROUTES); new routes must be added there.
+Route::middleware(['auth.admin', 'admin.can'])->group(function () {
     Route::get('/admin/dashboard', [AuthController::class, 'dashboard']);
 
     // Contact enquiries (list + export)
@@ -222,4 +225,16 @@ Route::middleware('auth.admin')->group(function () {
     Route::get('/admin/intprogrampage/listing/{d?}', [IntprogrampageController::class, 'listing']);
     Route::post('/admin/deleteintprogrampage', [IntprogrampageController::class, 'deleteData']);
     Route::post('/admin/intprogrampage/change_status', [IntprogrampageController::class, 'changeStatus']);
+
+    // Users & roles (2026-12-07): permission users.view / users.edit / users.delete
+    Route::get('/admin/users/listing', [AdminUserController::class, 'index']);
+    Route::get('/admin/users/create', [AdminUserController::class, 'create']);
+    Route::get('/admin/users/create/{id}', [AdminUserController::class, 'edit'])->whereNumber('id');
+    Route::post('/admin/users/save', [AdminUserController::class, 'save']);
+    Route::post('/admin/users/delete', [AdminUserController::class, 'destroy']);
+    Route::get('/admin/roles/listing', [AdminRoleController::class, 'index']);
+    Route::get('/admin/roles/create', [AdminRoleController::class, 'create']);
+    Route::get('/admin/roles/create/{id}', [AdminRoleController::class, 'edit'])->whereNumber('id');
+    Route::post('/admin/roles/save', [AdminRoleController::class, 'save']);
+    Route::post('/admin/roles/delete', [AdminRoleController::class, 'destroy']);
 });

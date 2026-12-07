@@ -127,6 +127,15 @@ Package: `docs/deploy/build_demo_package_21.py` -> `deploy21_part1.zip` (3 files
 Verified on the demo: greeting + quick actions, key numbers (site visits 14,009 in 30 days, +132%), enquiries-per-week bars, latest enquiries, top pages (30 days), content tiles.
 **Rollback:** copy the 3 files back from the backup, `sudo -u www php artisan view:clear`.
 
+## Sixteenth deployment — 2026-12-07 (admin users, roles & permissions; bcrypt passwords; sidebar height)
+Package: `docs/deploy/build_demo_package_22.py` -> `deploy22_part1.zip` (19 files, 11 new; manifest check 0 problems; `php -l` clean on all PHP files).
+1. DB backup: `/root/apca_backup_20261207_roles/db_before_deploy22.sql.gz` (full `mysqldump --single-transaction`).
+2. SQL: `database/schema/2026-12-07_admin_roles.sql` (run from the unpacked package, before the code). Result: 4 roles (permissions 0/27/13/11; Super Admin needs none), both demo users (superadmin, admin) → Super Admin, active.
+3. Files: replaced files backed up to `/root/apca_backup_20261207_roles/files/`; then `view:clear`, `config:cache`, `route:cache` (5 `admin/users` routes listed).
+4. Verified as superadmin: Settings → Users (2 users, Super Admin) and Roles & permissions (4 roles) render; dashboard, blog list, enquiries, SEO, role/user forms, news form, intake calendar, course pages → 200; the sidebar's last item (Roles & permissions) is on screen; public `/`, `/blog`, `/news`, `/faq`, `/contact-us` → 200; no new errors in the log.
+Demo passwords stay md5 until each user's next login, then are upgraded to bcrypt automatically.
+**Rollback:** copy files back from `/root/apca_backup_20261207_roles/files/`, delete the NEW files in `/root/apca_deploy22/manifest.txt`, `view:clear && config:cache && route:cache`. DB: the new tables/columns are harmless to the old code; to remove them restore the dump. Note: passwords already upgraded to bcrypt do not work with the old md5-only code — restore the `users` table from the dump if rolling back the code.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

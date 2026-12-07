@@ -10,6 +10,9 @@
     $viewsChange = $viewsPrev30 > 0 ? round(($views30 - $viewsPrev30) / $viewsPrev30 * 100) : null;
     $weekMax = max(1, $enquiryWeeks->max('count'));
     $pageMax = max(1, optional($topPages->first())->count ?? 1);
+    // Roles: enquiry numbers and names only with enquiries.view; quick actions and tiles per module permission.
+    $canLeads = \App\Support\AdminAccess::can('enquiries.view');
+    $can = fn ($href) => \App\Support\AdminAccess::can(\App\Support\AdminAccess::permissionForPath($href) ?? 'users.edit');
     $content = [
         ['Blogs', $blogsCount, 'fa-pencil-square-o', '/admin/blog/bloglisting'],
         ['News & Events', $newsCount, 'fa-newspaper-o', '/admin/news/listing'],
@@ -28,15 +31,16 @@
             <p class="dash-date">{{ now()->format('l, j F Y') }}</p>
         </div>
         <div class="dash-actions">
-            <a href="{{ url('/admin/blog/createnewblog') }}" class="dash-btn"><i class="fa fa-plus"></i> Add Blog</a>
-            <a href="{{ url('/admin/news/create') }}" class="dash-btn"><i class="fa fa-plus"></i> Add News</a>
-            <a href="{{ url('/admin/seo/listing') }}" class="dash-btn dash-btn-ghost"><i class="fa fa-search"></i> SEO</a>
+            @if($can('/admin/blog/createnewblog'))<a href="{{ url('/admin/blog/createnewblog') }}" class="dash-btn"><i class="fa fa-plus"></i> Add Blog</a>@endif
+            @if($can('/admin/news/create'))<a href="{{ url('/admin/news/create') }}" class="dash-btn"><i class="fa fa-plus"></i> Add News</a>@endif
+            @if($can('/admin/seo/listing'))<a href="{{ url('/admin/seo/listing') }}" class="dash-btn dash-btn-ghost"><i class="fa fa-search"></i> SEO</a>@endif
         </div>
     </section>
 
     <section class="content dash">
         {{-- Key numbers --}}
-        <div class="dash-kpis">
+        <div class="dash-kpis{{ $canLeads ? '' : ' dash-kpis-single' }}">
+            @if($canLeads)
             <a href="{{ url('/admin/contactus') }}" class="dash-kpi dash-kpi-accent">
                 <span class="dash-kpi-label">New enquiries <small>last {{ \App\Http\Controllers\Admin\ContactEnquiryController::NEW_DAYS }} days</small></span>
                 <span class="dash-kpi-value">{{ number_format($enquiriesNew) }}</span>
@@ -52,6 +56,7 @@
                 <span class="dash-kpi-value">{{ number_format($contactus) }}</span>
                 <span class="dash-kpi-foot">Every site form</span>
             </a>
+            @endif
             <div class="dash-kpi">
                 <span class="dash-kpi-label">Site visits <small>last 30 days</small></span>
                 <span class="dash-kpi-value">{{ number_format($views30) }}</span>
@@ -64,6 +69,7 @@
             </div>
         </div>
 
+        @if($canLeads)
         <div class="dash-grid">
             {{-- Enquiries trend --}}
             <div class="dash-card">
@@ -96,6 +102,7 @@
                 @endforelse
             </div>
         </div>
+        @endif
 
         <div class="dash-grid">
             {{-- Top pages --}}
@@ -119,11 +126,12 @@
                 <div class="dash-card-head"><h3>Website content</h3><span>published</span></div>
                 <div class="dash-tiles">
                     @foreach($content as [$label, $count, $icon, $href])
-                        <a href="{{ url($href) }}" class="dash-tile">
+                        @php $tileTag = $can($href) ? 'a' : 'div'; @endphp
+                        <{{ $tileTag }} @if($tileTag === 'a') href="{{ url($href) }}" @endif class="dash-tile">
                             <i class="fa {{ $icon }}"></i>
                             <span class="dash-tile-num">{{ number_format($count) }}</span>
                             <span class="dash-tile-label">{{ $label }}</span>
-                        </a>
+                        </{{ $tileTag }}>
                     @endforeach
                 </div>
             </div>

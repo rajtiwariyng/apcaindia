@@ -28,6 +28,7 @@ php artisan test                   # PHPUnit (tests/Feature/{Admin,Front}); uses
 | `app/Http/Controllers/Admin/` | CMS modules, one controller per content type |
 | `app/Http/Controllers/Admin/Concerns/AdminCrudActions.php` | Shared `changeStatus` / `deleteData` for admin modules (needs `$model`, `$table`) |
 | `app/Http/Middleware/AuthenticateAdmin.php` | Alias `auth.admin`; checks session key `sessionadmin`, else redirects to `/admin-login` |
+| `app/Http/Middleware/AuthorizeAdmin.php` | Alias `admin.can`; role permission per path (`app/Support/AdminAccess.php`), signs out switched-off users |
 | `app/Models/` | Eloquent models mapped to legacy tables |
 | `app/helpers.php` | Global helpers ported from legacy (e.g. `random_unique_id()`, `record_page_view()`) |
 | `resources/views/{home,courses,blog...,admin}` | Blade views; admin views use the `Admin::` namespace |
@@ -36,7 +37,8 @@ php artisan test                   # PHPUnit (tests/Feature/{Admin,Front}); uses
 ## Conventions and gotchas
 
 - Rows are identified by a `uniqueid` column (not just the auto-increment id); status toggles and deletes go through `AdminCrudActions`.
-- Admin login checks the `users` table with **md5** (legacy, insecure). Do not "fix" it ad hoc: changing hashing needs a password migration. Flag it, don't silently change it.
+- Admin login (`users` table): passwords are **bcrypt** since 2026-12-07 (owner-approved); a legacy md5 hash still logs in once and is upgraded to bcrypt on that login. Don't reintroduce md5.
+- Admin roles & permissions (2026-12-07): `App\Support\AdminAccess` maps every admin path to a `module.action` permission; middleware `admin.can` enforces it. **A new admin route must be added to `AdminAccess::ROUTES`** (test `AdminRolesTest` fails otherwise). Schema: `database/schema/2026-12-07_admin_roles.sql`.
 - `CategoriesController` queries a table that isn't in the local dump (`gallary_category` etc. may differ) — check its controller note before debugging 500s there.
 - Preserve legacy behavior when porting: URLs, session keys, and response shapes are relied on by existing JS/views.
 - Uploads go to `storage/app/public` (run `php artisan storage:link` once; already done locally).
