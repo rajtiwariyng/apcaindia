@@ -393,7 +393,7 @@ $image = $data['bannervideos']->image;
                         aria-expanded="false"
                         aria-controls="collapseChandigarh"
                       >
-                        APCA Chandigarh
+                        APCA India, Chandigarh
                       </button>
                     </h2>
                     <div

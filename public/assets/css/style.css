@@ -115,9 +115,13 @@ body {
   border-radius: 0;
   background-color: var(--primary-blue);
   color: #fff;
+  transition: background-color .2s ease, color .2s ease;
 }
-.search-box button:hover {
-  background: var(--primary-blue);
+/* Hover/focus = orange with white text, same as the site's .blue-btn buttons (2026-12-07). */
+.search-box button:hover,
+.search-box button:focus-visible {
+  background: var(--primary-orange);
+  color: #fff;
 }
 .search-box button:hover i,
 .search-box button:focus i {
@@ -136,8 +140,18 @@ body {
   text-transform: uppercase;
 }
 
-.apply-now:hover {
-  background-color: var(--primary-blue);
+.apply-now {
+  transition: background-color .2s ease, color .2s ease;
+}
+.apply-now:hover,
+.apply-now:focus-visible {
+  background-color: var(--primary-orange);
+  color: #fff;
+}
+.search-box button:focus-visible,
+.apply-now:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
 }
 .hero-banner {
   position: relative;
@@ -283,8 +297,11 @@ body {
   top: -2px;
   font-size: 12px;
 }
-.header.fixed-top .apply-now:hover {
-  color: var(--primary-blue);
+/* Sticky header: was blue text on the blue button (text disappeared on hover). */
+.header.fixed-top .apply-now:hover,
+.header.stickyHeader .apply-now:hover {
+  background-color: var(--primary-orange);
+  color: #fff;
 }
 .header.stickyHeader .menu > ul > li > a {
   color: var(--primary-blue);
