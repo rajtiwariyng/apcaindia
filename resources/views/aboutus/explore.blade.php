@@ -31,7 +31,7 @@
         <section class="container mt-12">
             <div class="row">
                 <div class="col-lg-6 text-center">
-                    <h2 class="blue">{{$data['apcaMalaysia']->title}}</h2>
+                    <h1 class="page-h1 blue">{{$data['apcaMalaysia']->title}}</h1>
                 </div>
                 <div class="col-lg-6">
                     {!!$data['apcaMalaysia']->content!!}

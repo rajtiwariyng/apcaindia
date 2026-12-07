@@ -14,7 +14,7 @@
           <div class="row align-items-center min-vh-75">
               <div class="col-lg-6">
                   <div class="content-wrapper" data-aos="fade-right">
-                      <h2 class="faculty-title">Message from director</h2>
+                      <h1 class="page-h1 faculty-title">Message from director</h1>
                       <p class="faculty-subtitle">At Academy of Pastry and Culinary Arts India (APCA)</p>
                   </div>
               </div>

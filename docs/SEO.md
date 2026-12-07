@@ -1,6 +1,8 @@
 # SEO (titles, descriptions, keywords)
 
 ## How it works (verified)
+- **Since 2026-12-07** the `<head>` SEO tags come from one shared partial, `resources/views/header/partials/seo.blade.php` (included by all three headers). It outputs `<title>`, description, keywords, **canonical** (`url()->current()`), **Open Graph** (`og:site_name/type/title/description/url/image`) and `twitter:card`. Fallbacks: blog posts without a `tbl_seo` title/description use `tbl_blog.metatitle`/`metadesc`, then the post title + " | APCA India" / a 155-character excerpt of the post; og:image = the post image, else `assets/images/apca-india-blue.png`; pages with no title anywhere get "APCA India | Academy of Pastry and Culinary Arts" (was "APCA").
+- Page titles are `<h1 class="page-h1 …">` (28 templates converted from `<h2>` on 2026-12-07). CSS `h1:where(.page-h1)` mirrors every existing bare-`h2` rule so the look is unchanged.
 - Table **`tbl_seo`** (latin1): `id, url_slug, page_name, seo_title, seo_desc, seo_keywords, created_at, updated_at`. **278 rows locally.**
 - Each header template (`header/header.blade.php`, `header-home`, `header-fixed`) builds a key from the URL — `/` for home, the first segment (`faq`), or `segment1/segment2` (`blog/<slug>`, `course/<slug>`) — and reads the matching row. It prints `<title>` (falls back to `APCA` when empty) and `<meta name="description">` / `<meta name="keywords">` **only when not empty**. (This output was added 2026-11-17; before that the title was hard-coded and no meta was printed.)
 - **No admin screen edits `tbl_seo`.** Blog posts and International Program pages write their own row on save. Everything else is changed with SQL.

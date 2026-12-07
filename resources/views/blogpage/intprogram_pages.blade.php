@@ -23,7 +23,7 @@
         <div class="row g-4 pb-10 px-lg-10">
           <div class="col-md-12">
             <div class="highlight-card">
-              <h2 class="orange ">{{$blog->title}}</h2>
+              <h1 class="page-h1 orange ">{{$blog->title}}</h1>
               {!!$blog->description!!}
               
             </div>

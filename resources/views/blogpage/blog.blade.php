@@ -7,7 +7,7 @@
           <div class="row align-items-center min-vh-75">
               <div class="col-lg-6">
                   <div class="content-wrapper" data-aos="fade-right">
-                      <h2 class="faculty-title">BLOGS</h2>
+                      <h1 class="page-h1 faculty-title">BLOGS</h1>
                       <p class="faculty-subtitle">Discover and master the art of modern cooking—explore expert tips, recipes, and culinary inspiration on our blog! </p>
                   </div>
               </div>

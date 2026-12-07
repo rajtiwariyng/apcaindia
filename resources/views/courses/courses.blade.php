@@ -7,7 +7,7 @@
           <div class="row align-items-center min-vh-75">
               <div class="col-lg-7">
                   <div class="content-wrapper" data-aos="fade-right">
-                      <h2 class="faculty-title">Culinary Arts</h2>
+                      <h1 class="page-h1 faculty-title">Culinary Arts</h1>
                       <p class="faculty-subtitle">Learn from a highly experienced culinary team, in state-of-the-art facilities at India, Malaysia,</p>
                       <div class="arts-items">
                         <div class="item">

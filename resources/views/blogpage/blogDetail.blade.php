@@ -22,7 +22,7 @@
       <div class="container">
         <div class="row">
           <div class="col-md-8">
-            <h2 class="blog-detail-title">{{ucfirst($blog->title)}} </h2>
+            <h1 class="page-h1 blog-detail-title">{{ucfirst($blog->title)}} </h1>
             <div class="d-flex gap-5 align-items-center">
               <div class="author-box">
                 <ul>
@@ -55,7 +55,7 @@
               @foreach ($data['LatestBlogs'] as $blog)
                 <div class="blog-card">
                   <div class="blog-image">
-                    <img src="{{ url('/') }}/assets/upload/blog/{{ $blog->image }}" alt="Blog Image" class="img-fluid">
+                    <img src="{{ url('/') }}/assets/upload/blog/{{ $blog->image }}" alt="{{ trim((string) $blog->img_alt) !== '' ? $blog->img_alt : $blog->title }}" class="img-fluid">
                     <div class="blog-overlay">
                       <button class="btn btn-light btn-sm">
                         <i class="fa-regular fa-heart"></i>

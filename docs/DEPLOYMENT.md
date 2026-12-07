@@ -70,11 +70,21 @@ sudo -u www php artisan view:clear
 ```
 (Restoring `tables.sql` also removes the imported posts. Downloaded blog images can stay.)
 
+## Seventh deployment — 2026-12-07 (go-live audit fixes: redirects, server settings, SEO)
+Package: `docs/deploy/build_demo_package_13.py` -> `deploy13.zip` (37 files + `manifest.txt` with each file's committed CR-stripped md5; the install loop aborts if any file differs). Smaller one-file deploys earlier the same day (deploy9–12: campus list, header hover, form validation, date picker) are recorded in CHANGELOG.md.
+1. Backups: `/root/apca_backup_20261207_seo/` (the 36 replaced files, same paths). New file: `resources/views/header/partials/seo.blade.php`.
+2. **Server `.env` (demo):** `APP_URL` `http://localhost` → `https://demo.karmatech.in`, `LOG_LEVEL` `debug` → `error`, `SESSION_SECURE_COOKIE` empty → `true` (no `.env` copy made; old values are listed here for rollback).
+3. **`config:cache` and `route:cache` are now ON** on the demo. ⚠ After ANY later change to `.env`, `config/*` or `routes/*`, run `sudo -u www php artisan config:cache && sudo -u www php artisan route:cache` (or `optimize:clear`), otherwise the old values/routes stay in effect.
+4. Deleted `/root/apca_backup_20261207_crm2/env.bak` and `/root/apca_backup_20261207_golive/env.bak` (contained keys). Not touched: `/root/clicksthatmatter.env.bak*` (another project on the same server).
+5. Verified: all 315 URLs of the live www.apcaindia.com sitemap → 200 on the demo (69 `.html` now 301 to their new page); page titles render identically (computed styles compared against the old markup at 1536px and 390px); 0 log errors after deploy.
+
+**Rollback:** copy files back from `/root/apca_backup_20261207_seo/`, `rm resources/views/header/partials/seo.blade.php`, restore the three `.env` values above, then `sudo -u www php artisan optimize:clear`.
+
 ## Production
 Not deployed. Before any production change: backup, dry run of importers, explicit approval. PHP on production was 8.0 per the root `DEPLOYMENT.md` — Laravel 12 needs 8.2+ **(not re-verified)**.
 
 ## Deploy checklist (use every time)
-1. Back up the tables/files you will touch. 2. Insert-only SQL with existence guards. 3. Copy changed files; `chown www:www`. 4. `sudo -u www php artisan view:clear` (and `config:clear` if `.env`/config changed). 5. Verify URLs. 6. Log it in [CHANGELOG.md](CHANGELOG.md) and update this file.
+1. Back up the tables/files you will touch. 2. Insert-only SQL with existence guards. 3. Copy changed files; `chown www:www`. 4. `sudo -u www php artisan view:clear`, then `config:cache` + `route:cache` (both are cached on the demo since 2026-12-07; stale caches hide new routes/config). 5. Verify URLs. 6. Log it in [CHANGELOG.md](CHANGELOG.md) and update this file.
 
 ## Rollback — second deployment
 ```bash

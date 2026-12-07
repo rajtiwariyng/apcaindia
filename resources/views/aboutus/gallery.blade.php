@@ -13,7 +13,7 @@
           <div class="row align-items-center min-vh-75">
               <div class="col-lg-6">
                   <div class="content-wrapper" data-aos="fade-right">
-                      <h2 class="faculty-title">Candid Moments of chefs in action</h2>
+                      <h1 class="page-h1 faculty-title">Candid Moments of chefs in action</h1>
                       <p class="faculty-subtitle">Capture candid shots of chefs during service, showcasing their skills and passion in the kitchen.</p>
                   </div>
               </div>

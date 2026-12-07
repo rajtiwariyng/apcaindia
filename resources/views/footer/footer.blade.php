@@ -29,17 +29,17 @@
             <p class="addr" style="margin-top:-10px">Plot No. 37, Phase IV, <br> Udyog Vihar, Sector 18, <br>Gurugram, Haryana 122001</p>
             <div class="social-links pt-12">
                 <a target="_blank" href="https://www.instagram.com/apca_india/" class="social-link"
-                  ><img src="{{url('/')}}/assets/images/insta.svg" alt=""></a>
+                  ><img src="{{url('/')}}/assets/images/insta.svg" alt="Instagram"></a>
                 <!-- <a target="_blank" href="https://www.tiktok.com/@apca_malaysia" class="social-link"
                   ><img src="{{url('/')}}/assets/images/tiktok.svg" alt=""></a>
                 <a target="_blank" href="https://www.xiaohongshu.com/user/profile/637a2f48000000001f019927?xsec_token=YBhDjV6dz-KUkJdsHZw61RzFa3dUnmhD9cP_K9sONmiiU=&xsec_source=app_share&xhsshare=CopyLink&appuid=637a2f48000000001f019927&apptime=1744466382&share_id=500a95bb997a4f178187cace9618b6f9" class="social-link"
                   ><img src="{{url('/')}}/assets/images/hongshu.svg" alt=""></a> -->
                 <a target="_blank" href="https://www.facebook.com/apca.india" class="social-link"
-                  ><img src="{{url('/')}}/assets/images/fb.svg" alt=""></a>
+                  ><img src="{{url('/')}}/assets/images/fb.svg" alt="Facebook"></a>
                 <!-- <a target="_blank" href="https://www.linkedin.com/company/apca-schools-of-pastry-culinary/ " class="social-link"
                   ><img src="{{url('/')}}/assets/images/linkedin.svg" alt=""></a> -->
                   <a target="_blank" href="https://studio.youtube.com/channel/apcaindia" class="social-link"
-                  ><img src="{{url('/')}}/assets/images/yt.svg" alt=""></a>  
+                  ><img src="{{url('/')}}/assets/images/yt.svg" alt="YouTube"></a>  
               </div>
           </div>
 
@@ -99,7 +99,7 @@
           </div>
         </div>
         <a href="https://wa.me/917208644195" class="watsapp-footer">
-          <img src="{{url('/')}}/assets/images/wspimg.png" alt="">
+          <img src="{{url('/')}}/assets/images/wspimg.png" alt="Chat with APCA India on WhatsApp">
         </a>
         <a href="#" class="d-md-none bg-white text-blue p-5 enquire-now-footer rounded-pill" data-bs-toggle="modal" data-bs-target="#enquireModal">
           ENQUIRE NOW

@@ -7,8 +7,8 @@
     <section class="py-15">
       <div class="container px-10">
         <div class="info-achivement">
-          <h2 class="orange">India Pastry Cup 2023: A Journey Through Culinary
-            Artistry and Innovation in the World of Pastry</h2>
+          <h1 class="page-h1 orange">India Pastry Cup 2023: A Journey Through Culinary
+            Artistry and Innovation in the World of Pastry</h1>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Repellendus dolorum ipsum modi a? Porro, dolores possimus. Maiores mollitia repellat exercitationem quas dolorum odit, praesentium culpa ipsam optio ipsa adipisci quae ullam quidem ipsum veniam. Ad possimus laudantium dolorum dicta quasi impedit, harum illum magnam quas rerum provident. Quaerat eaque blanditiis quam obcaecati vero. </p>
         </div>
         <main class="achivement-gallery pt-md-10">

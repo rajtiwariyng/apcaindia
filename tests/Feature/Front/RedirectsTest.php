@@ -25,4 +25,30 @@ class RedirectsTest extends TestCase
             $this->get($url)->assertStatus(301)->assertRedirect('/blog');
         }
     }
+
+    public function test_old_static_html_pages_redirect_permanently(): void
+    {
+        $map = config('redirects.html_pages');
+        $this->assertCount(69, $map); // every *.html URL in the live sitemap (2026-12-07)
+
+        foreach ($map as $old => $target) {
+            $this->get('/'.$old)->assertStatus(301)->assertRedirect($target);
+        }
+    }
+
+    public function test_html_redirect_targets_exist(): void
+    {
+        $this->useLocalMysqlDatabase();
+        \Illuminate\Support\Facades\DB::connection('mysql')->beginTransaction(); // pages record views
+
+        try {
+            foreach (array_unique(config('redirects.html_pages')) as $target) {
+                if (str_starts_with($target, '/')) {
+                    $this->get($target)->assertOk();
+                }
+            }
+        } finally {
+            \Illuminate\Support\Facades\DB::connection('mysql')->rollBack();
+        }
+    }
 }

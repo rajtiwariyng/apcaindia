@@ -3,7 +3,7 @@
     <!-- Hero Section -->
     <section class="instructors-section py-lg-15 py-10 mt-15" >
       <div class="container">
-        <h2 class="section-title">Privacy Policy</h2>
+        <h1 class="page-h1 section-title">Privacy Policy</h1>
         <div class="col-md-8">
         <div class="last-updated">
             Last updated: 22 April 2025

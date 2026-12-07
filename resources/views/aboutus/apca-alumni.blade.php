@@ -13,7 +13,7 @@
           <div class="row align-items-center min-vh-75">
               <div class="col-lg-6">
                   <div class="content-wrapper" data-aos="fade-right">
-                      <h2 class="faculty-title">Alumni</h2>
+                      <h1 class="page-h1 faculty-title">Alumni</h1>
                       <p class="faculty-subtitle">APCA India: Cultivating Talents and Celebrating Success</p>
                   </div>
               </div>

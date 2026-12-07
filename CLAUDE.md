@@ -9,7 +9,7 @@ Laravel 12 (PHP 8.2+) marketing/CMS site for APCA (culinary academy). It is a re
 ```bash
 php artisan serve --port=8000      # http://localhost:8000
 php artisan config:clear           # after editing .env
-php artisan test                   # PHPUnit (tests/Feature/{Admin,Front}); needs the apcaindia_test copy, see docs/TESTING.md
+php artisan test                   # PHPUnit (tests/Feature/{Admin,Front}); uses the local DB from .env, see docs/TESTING.md
 ```
 
 - DB: local MySQL (XAMPP) database `apcaindia`, user `root`, no password. Seed data lives in `apcaindia.sql` (project root).

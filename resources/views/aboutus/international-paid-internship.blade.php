@@ -13,8 +13,8 @@
           <div class="row min-vh-75">
               <div class="col-lg-6">
                   <div class="content-wrapper" data-aos="fade-right">
-                      <h2 class="faculty-title top-banner-title blue fs-2 fw-medium">International Paid Internship
-                      Opportunities</h2>
+                      <h1 class="page-h1 faculty-title top-banner-title blue fs-2 fw-medium">International Paid Internship
+                      Opportunities</h1>
                   </div>
               </div>
           </div>

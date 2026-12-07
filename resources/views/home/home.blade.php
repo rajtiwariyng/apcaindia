@@ -63,7 +63,7 @@ $image = $data['bannervideos']->image;
           <!-- Content Column -->
           <div class="col-lg-6 ">
             <div class="hero-content p-lg-10 p-5">
-              <h2 class="orange" data-aos="fade-up">{!!$data['slidercontent']->title!!}</h2>
+              <h1 class="page-h1 orange" data-aos="fade-up">{!!$data['slidercontent']->title!!}</h1>
               {!! $data['slidercontent']->content!!}
               <!-- <p class="pt-lg-8 py-4 pb-lg-4  desc-text" >
                 At Academy of Pastry and Culinary Arts Malaysia (APCA), we

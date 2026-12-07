@@ -14,7 +14,7 @@
                 <div class="row align-items-center min-vh-75">
                     <div class="col-lg-6">
                         <div class="content-wrapper" data-aos="fade-right">
-                            <h2 class="faculty-title">Contact Us</h2>
+                            <h1 class="page-h1 faculty-title">Contact Us</h1>
                             <p class="faculty-subtitle">Learn from a highly experienced culinary team, in state-of-the-art facilities at India</p>
                         </div>
                     </div>

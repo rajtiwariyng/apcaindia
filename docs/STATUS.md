@@ -47,7 +47,7 @@ Updated 2026-12-07. Git: branch `main` → https://github.com/rajtiwariyng/apcai
 | 5 | Hidden blog posts open by URL (no status check) | blogDetails | open |
 | 6 | Home page loads latest blogs but shows none | `home/home.blade.php` | open |
 | 7 | International program SEO rows under the wrong key | tbl_seo | **Fixed 2026-12-07** (rows added under `international-paid-internship/<slug>`; old rows left untouched) |
-| 8 | Tests can't run locally (DB `apca_india` missing) | tests/ | **fixed 2026-12-07** — tests use `apcaindia_test` (see TESTING.md) |
+| 8 | Tests can't run locally (DB `apca_india` missing) | tests/ | **fixed 2026-12-07** — tests use the local DB from `.env` (see TESTING.md) |
 | 9 | Admin image upload rejects WebP | ImageUploadService | open |
 | 10 | `/industrial-visit`, `/recipes-and-inspiration` → 500 | AboutusController | **Fixed 2026-12-07** (page built; duplicate URL redirects) |
 | 11 | Debug mode on the demo showed full stack traces | demo `.env` | **Fixed 2026-12-07** (`APP_DEBUG=false`) |

@@ -31,4 +31,92 @@ return [
 
     'blog_list_prefixes' => ['category', 'author', 'page', 'tag'],
 
+    /*
+    | html_pages: the 69 *.html URLs in the live site's sitemap (www.apcaindia.com, checked
+    | 2026-12-07) => closest page on the new site. Targets chosen from each old page's title;
+    | pages with no direct equivalent go to the nearest listing page. See docs/GOLIVE_AUDIT.md.
+    */
+    'html_pages' => [
+        // Campuses
+        'bangalore.html' => '/bangalore',
+        'gurgaon.html' => '/gurgaon',
+        'mumbai.html' => '/mumbai',
+        'delhi.html' => '/delhi',
+        'center.html' => '/contact-us',               // "Our Centres" (campus list is on Contact Us)
+        'malaysia.html' => 'https://www.apcamalaysia.com',
+        'phillipines.html' => 'https://apcaphilippines.com',
+
+        // Courses
+        'culinary-full-time.html' => '/course/advanced-diploma-in-culinary-arts',
+        'culinary-course.html' => '/course/advanced-diploma-in-culinary-arts',
+        'pastry-full-time.html' => '/course/advanced-diploma-in-pastry-bakery-arts',
+        'pastry-course.html' => '/course/advanced-diploma-in-pastry-bakery-arts',
+        'bachelor-degree.html' => '/course/bachelor-degree-with-specialization-in-pastry-culinary-arts',
+        'degree-program.html' => '/course/bachelor-degree-with-specialization-in-pastry-culinary-arts',
+        'part-time.html' => '/course/weekend-part-time-pastry-program',     // Certification in Baking & Confectionery
+        'culinary-part-time.html' => '/course/weekend-part-time-culinary-program',
+        '12-wk-intensive-course.html' => '/course/12-weeks-intensive-course',
+        'eggless.html' => '/course/eggless-6-week-certificate',
+        'intensive-pastry.html' => '/courses',          // 6-week intensive pastry: no longer offered
+        'master-class.html' => '/courses',              // 2023 master class
+
+        // About / info pages
+        'chefs.html' => '/chef-educators',
+        'alumni.html' => '/apca-alumni',
+        'accomodation.html' => '/accomodation',
+        'career.html' => '/career',
+        'contact-us.html' => '/contact-us',
+        'faq.html' => '/faq',
+        'message-from-founder.html' => '/message-from-founder',
+        'news.html' => '/news',
+        'newsletter.html' => '/news',
+        'online-registration.html' => '/online-registration',
+        'pay-now.html' => '/pay-now',
+        'policy.html' => '/privacy-policy',
+        'terms.html' => '/terms-and-conditions',
+        'recipe-ebooks.html' => '/recipe-and-inspiration',
+        'pastry-culinary-institute.html' => '/industrial-visit',   // "Industrial Visit & Educational Tour"
+
+        // Events and galleries
+        'events.html' => '/news',
+        'events-graduation-day.html' => '/news',
+        'events-kids-workshop.html' => '/news',
+        'events_ChefChampCompetition.html' => '/news',
+        'culinary-gallery.html' => '/gallery',
+        'pastry-gallery.html' => '/gallery',
+        'videos-gallery.html' => '/gallery',
+
+        // Awards and competitions
+        'award.html' => '/awards-accolades',
+        'award-gold-medal-junior-pastry.html' => '/awards-accolades',
+        'award-gold-medal-pastry-singapore.html' => '/awards-accolades',
+        'award-gold-medal-pastry.html' => '/awards-accolades',
+        'award_bestteamspirit.html' => '/awards-accolades',
+        'award_mondialdeart.html' => '/awards-accolades',
+        'award_mostpromisingtalent.html' => '/awards-accolades',
+        'asian-pastry.html' => '/awards-accolades',
+        'callebaut.html' => '/awards-accolades',
+        'india-pastry-cup-17.html' => '/awards-accolades',
+        'indiapastrycup.html' => '/awards-accolades',
+        'junior-pastry-cup.html' => '/awards-accolades',
+        'junior-world.html' => '/awards-accolades',
+        'pastry-queen.html' => '/awards-accolades',
+        'worldpastrycup.html' => '/awards-accolades',
+
+        // Chef profiles (all listed on Chef Educators; Rubani/Shivani are no longer listed)
+        'anirudh.html' => '/chef-educators',
+        'charles.html' => '/chef-educators',
+        'himanshu.html' => '/chef-educators',
+        'khushi.html' => '/chef-educators',
+        'latika.html' => '/chef-educators',
+        'niklesh.html' => '/chef-educators',
+        'nishant.html' => '/chef-educators',
+        'pratyey.html' => '/chef-educators',
+        'rubani.html' => '/chef-educators',
+        'sakshi.html' => '/chef-educators',
+        'sehaj.html' => '/chef-educators',
+        'shivani.html' => '/chef-educators',
+        'yashraj.html' => '/chef-educators',
+    ],
+
 ];

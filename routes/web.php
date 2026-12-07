@@ -46,6 +46,10 @@ foreach (config('redirects.blog_list_prefixes', []) as $prefix) {
     Route::get('blog/'.$prefix.'/{any}', fn () => redirect('/blog', 301))->where('any', '.*');
 }
 Route::get('blog/{slug}', [BlogpageController::class, 'blogDetails']);
+// Old static-site *.html pages -> new pages (301). Config: config/redirects.php ('html_pages').
+foreach (config('redirects.html_pages', []) as $oldPage => $target) {
+    Route::permanentRedirect($oldPage, $target);
+}
 Route::get('international-paid-internship/{slug}', [BlogpageController::class, 'intprogrampageDetails']);
 
 // Courses

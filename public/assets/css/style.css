@@ -72,6 +72,17 @@ body {
   color: var(--white);
   background: var(--primary-orange);
 }
+/* Page titles changed from <h2> to <h1 class="page-h1"> for SEO (2026-12-07). Same size as Bootstrap h2;
+   h1:where(.page-h1) has the same specificity as a bare "h2", so every existing h2 rule below (listed
+   together with it) resolves exactly as before. */
+h1:where(.page-h1) {
+  font-size: calc(1.325rem + .9vw);
+}
+@media (min-width: 1200px) {
+  h1:where(.page-h1) {
+    font-size: 2rem;
+  }
+}
 .header.fixed-top,
 .header.stickyHeader {
   z-index: 99999;
@@ -1168,7 +1179,7 @@ body {
   align-items: center;
   justify-content: center;
 }
-.highlight-card h2 {
+.highlight-card h2, .highlight-card h1:where(.page-h1) {
   margin-bottom: 1.5rem;
 }
 .highlight-card {
@@ -1636,7 +1647,7 @@ body {
   z-index: 2;
   padding: 2rem 0;
 }
-.content-wrapper h2 {
+.content-wrapper h2, .content-wrapper h1:where(.page-h1) {
   text-transform: uppercase;
 }
 
@@ -1832,7 +1843,7 @@ body {
   left: 0;
   bottom: -10px;
 }
-h2, .section-title  {
+h2, h1:where(.page-h1), .section-title  {
   position: relative;
 }
 .student-name {

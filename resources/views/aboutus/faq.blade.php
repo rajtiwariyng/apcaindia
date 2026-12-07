@@ -13,7 +13,7 @@
           <div class="row align-items-md-center min-vh-75">
               <div class="col-lg-6">
                   <div class="content-wrapper" data-aos="fade-right">
-                      <h2 class="faculty-title top-banner-title">Curious Minds: Faq's</h2>
+                      <h1 class="page-h1 faculty-title top-banner-title">Curious Minds: Faq's</h1>
                       <p class="faculty-subtitle top-banner-subtitle">Each month we receive hundred of inquiries and a wide range of questions. </p>
                   </div>
               </div>

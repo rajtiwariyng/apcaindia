@@ -16,7 +16,7 @@
               <div class="col-lg-9">
                   <div class="content-wrapper" data-aos="fade-right">
                       <div class="banner-title-container">
-                        <h2 class="faculty-title">{{$course->title }}</h2>
+                        <h1 class="page-h1 faculty-title">{{$course->title }}</h1>
                       </div>
                       <div class="arts-items pt-10">
                           @if(!empty($course->duration))

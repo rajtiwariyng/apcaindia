@@ -14,7 +14,7 @@
         <div class="row align-items-center min-vh-75">
             <div class="col-lg-6">
                 <div class="content-wrapper" data-aos="fade-right">
-                    <h2 class="faculty-title text-uppercase">MEET our Chefs Team</h2>
+                    <h1 class="page-h1 faculty-title text-uppercase">MEET our Chefs Team</h1>
                     <p class="faculty-subtitle">Learn from a highly experienced culinary team, in state-of-the-art facilities at India,</p>
                 </div>
             </div>
@@ -59,7 +59,7 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
-                            <img src="{{ url('/') }}/assets/images/faculty/close.png" alt="" />
+                            <img src="{{ url('/') }}/assets/images/faculty/close.png" alt="Close" />
                         </button>
                     </div>
                     <div class="modal-body">

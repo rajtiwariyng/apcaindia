@@ -31,9 +31,7 @@ if (count($seodata) > 0) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ $seo_title !== '' ? $seo_title : 'APCA' }}</title>
-    @if($seo_desc !== '')<meta name="description" content="{{ $seo_desc }}">@endif
-    @if($seo_keywords !== '')<meta name="keywords" content="{{ $seo_keywords }}">@endif
+    @include('Header::partials.seo')
     <link rel="icon" type="image/png" href="{{url('/')}}/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{{url('/')}}/assets/css/bootstrap.min.css"/>
@@ -52,8 +50,8 @@ if (count($seodata) > 0) {
     <header class="header stickyHeader">
       <div class="header-item item-left">
         <div class="logo">
-          <a href="{{url('/')}}"><img src="{{url('/')}}/assets/images/apca-india-white.png" class="d-lg-block d-none" alt="" /></a>
-          <a href="{{url('/')}}"><img src="{{url('/')}}/assets/images/apca-india-blue.png" class="d-lg-none d-block blue-logo" alt="" /></a>
+          <a href="{{url('/')}}"><img src="{{url('/')}}/assets/images/apca-india-white.png" class="d-lg-block d-none" alt="APCA India" /></a>
+          <a href="{{url('/')}}"><img src="{{url('/')}}/assets/images/apca-india-blue.png" class="d-lg-none d-block blue-logo" alt="APCA India" /></a>
         </div>
         <div class="d-flex">
           <div>
