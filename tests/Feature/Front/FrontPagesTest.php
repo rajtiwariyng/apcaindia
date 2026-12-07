@@ -7,7 +7,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /**
- * Smoke test for the public (front-end) pages against the real local legacy DB (TEST_MYSQL_DATABASE, default apcaindia_test — a copy, never the dev DB).
+ * Smoke test for the public (front-end) pages against the real local legacy DB (DB_* from .env, or TEST_MYSQL_DATABASE).
  *
  * A manual transaction (begun AFTER the mysql connection is configured) wraps
  * each test and is rolled back in tearDown, so the page_views inserts the front
@@ -19,13 +19,7 @@ class FrontPagesTest extends TestCase
     {
         parent::setUp();
 
-        config([
-            'database.default' => 'mysql',
-            'database.connections.mysql.host' => '127.0.0.1',
-            'database.connections.mysql.database' => env('TEST_MYSQL_DATABASE', 'apcaindia_test'),
-            'database.connections.mysql.username' => 'root',
-            'database.connections.mysql.password' => '',
-        ]);
+        $this->useLocalMysqlDatabase();
 
         DB::connection('mysql')->beginTransaction();
     }

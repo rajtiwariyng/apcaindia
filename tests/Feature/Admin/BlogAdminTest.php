@@ -7,7 +7,7 @@ use Tests\TestCase;
 /**
  * Behavior-parity checks for the ported admin Blog module.
  *
- * These run READ-ONLY against the real legacy database (TEST_MYSQL_DATABASE, default apcaindia_test — a copy, never the dev DB) — no
+ * These run READ-ONLY against the real legacy database (DB_* from .env, or TEST_MYSQL_DATABASE) — no
  * RefreshDatabase, no writes — so they validate the ported Eloquent/view layer
  * against the actual production schema and data.
  */
@@ -19,13 +19,7 @@ class BlogAdminTest extends TestCase
 
         // phpunit.xml pins the suite to in-memory sqlite; point these specific
         // tests back at the live MySQL schema (read-only).
-        config([
-            'database.default' => 'mysql',
-            'database.connections.mysql.host' => '127.0.0.1',
-            'database.connections.mysql.database' => env('TEST_MYSQL_DATABASE', 'apcaindia_test'),
-            'database.connections.mysql.username' => 'root',
-            'database.connections.mysql.password' => '',
-        ]);
+        $this->useLocalMysqlDatabase();
     }
 
     public function test_listing_redirects_to_login_when_unauthenticated(): void
