@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAccountController;
 use App\Http\Controllers\Admin\AdminRoleController;
 use App\Http\Controllers\Admin\AdminUserController;
 use App\Http\Controllers\Admin\AlumniController;
@@ -225,6 +226,10 @@ Route::middleware(['auth.admin', 'admin.can'])->group(function () {
     Route::get('/admin/intprogrampage/listing/{d?}', [IntprogrampageController::class, 'listing']);
     Route::post('/admin/deleteintprogrampage', [IntprogrampageController::class, 'deleteData']);
     Route::post('/admin/intprogrampage/change_status', [IntprogrampageController::class, 'changeStatus']);
+
+    // My account (2026-12-07): any signed-in admin, own name / e-mail / password
+    Route::get('/admin/account', [AdminAccountController::class, 'show']);
+    Route::post('/admin/account/save', [AdminAccountController::class, 'save']);
 
     // Users & roles (2026-12-07): permission users.view / users.edit / users.delete
     Route::get('/admin/users/listing', [AdminUserController::class, 'index']);

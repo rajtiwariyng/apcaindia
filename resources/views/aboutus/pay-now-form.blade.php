@@ -1,6 +1,7 @@
 
 <form id="ajaxForm">
     @csrf
+    @include('Footer::form-trap')
     <div class="row g-4 mb-4">
         <div class="col-md-4">
             <input type="text" name="full_name" class="form-control custom-input" placeholder="Full Name">

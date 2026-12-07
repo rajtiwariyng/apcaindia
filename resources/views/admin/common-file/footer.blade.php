@@ -41,8 +41,7 @@ function is_url(str)
 
 <!-- REQUIRED JS SCRIPTS -->
 
-<!-- jQuery 3 -->
-<script src="{{url('/')}}/admin_assets/jquery/dist/jquery.min.js"></script>
+<!-- jQuery 3: loaded once in header.blade.php <head> (2026-12-07; pages used to load it twice) -->
 <!-- Bootstrap 3.3.7 -->
 <script src="{{url('/')}}/admin_assets/bootstrap/dist/js/bootstrap.min.js"></script>
 

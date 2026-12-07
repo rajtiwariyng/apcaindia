@@ -26,11 +26,11 @@ Route::get('sitemap.xml', [SitemapController::class, 'index']);
 // Header / footer partial endpoints + newsletter subscribe
 Route::get('header', [HeaderController::class, 'welcome']);
 Route::get('footer', [FooterController::class, 'welcome']);
-Route::post('/subscribe', [FooterController::class, 'subscribe'])->name('subscribe');
+Route::post('/subscribe', [FooterController::class, 'subscribe'])->middleware('form.protect')->name('subscribe');
 
 // Contact us
 Route::get('contact-us', [ContactusController::class, 'contactus']);
-Route::post('/contact-us/store', [ContactusController::class, 'submitForm'])->name('submit.form');
+Route::post('/contact-us/store', [ContactusController::class, 'submitForm'])->middleware('form.protect')->name('submit.form');
 
 // Blog
 Route::get('blog', [BlogpageController::class, 'blog']);

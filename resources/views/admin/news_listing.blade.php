@@ -1,7 +1,6 @@
 @include('Admin::common-file.header')
 @include('Admin::common-file.sidebar')
 @php $pagetitle = 'News & Events'; @endphp
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 <div class="content-wrapper moncord-navigator-main-container">
  <section class="content-header">
       <h1 class="info-box-text">{{ $pagetitle }}

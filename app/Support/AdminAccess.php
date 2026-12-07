@@ -46,6 +46,7 @@ class AdminAccess
      */
     private const ROUTES = [
         '#^dashboard$#' => '*',
+        '#^account(/save)?$#' => '*',
         '#^contact-download#' => 'enquiries:download',
         '#^contactus#' => 'enquiries',
         '#^(users|roles)(/|$)#' => 'users',

@@ -58,7 +58,7 @@ class AdminUserController extends Controller
         $id = (int) $request->input('id');
         $name = trim((string) $request->input('name'));
         $email = strtolower(trim((string) $request->input('email')));
-        $password = (string) $request->input('password');
+        $password = trim((string) $request->input('password')); // login trims too
         $roleId = (int) $request->input('role_id');
         $active = $request->input('is_active', '1') === '1' ? 1 : 0;
         $meId = (int) (session('sessionadmin')['userid'] ?? 0);

@@ -10,6 +10,8 @@
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
     <link rel="stylesheet" href="{{url('/')}}/admin_assets/bootstrap/dist/css/bootstrap.min.css">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- jQuery once, in <head>, so inline page scripts can use it anywhere (2026-12-07: replaces 22 CDN copies + a second local copy in the footer) --}}
+    <script src="{{url('/')}}/admin_assets/jquery/dist/jquery.min.js"></script>
     <link rel="stylesheet" href="{{url('/')}}/admin_assets/font-awesome/css/font-awesome.min.css">   
     
     <link rel="stylesheet" href="{{url('/')}}/admin_assets/css/AdminLTE.min.css">
@@ -79,8 +81,8 @@
             </a>
           </li>
           @endif
-          <li class="topbar-user hidden-xs">
-            <span><i class="fa fa-user-circle-o"></i> {{ $adminName !== '' ? $adminName : 'Admin' }}@if($adminRole !== '')<small class="topbar-role">{{ $adminRole }}</small>@endif</span>
+          <li class="topbar-user">
+            <a href="{{ url('/admin/account') }}" title="My account: name, e-mail, password"><i class="fa fa-user-circle-o"></i> <span class="hidden-xs">{{ $adminName !== '' ? $adminName : 'Admin' }}@if($adminRole !== '')<small class="topbar-role">{{ $adminRole }}</small>@endif</span></a>
           </li>
           <li>
             <a href="{{ url('/admin/logout') }}" class="topbar-signout" title="Sign out">

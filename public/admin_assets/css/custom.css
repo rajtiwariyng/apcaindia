@@ -545,3 +545,8 @@ a.dash-kpi:hover { box-shadow: 0 6px 18px rgba(17,31,144,.12); transform: transl
 /* Desktop sidebar starts under the 50px top bar: its height (and min-height) must end at the screen bottom, otherwise the
    last items (Settings → Users / Roles) sit below the screen and cannot be scrolled to */
 @media (min-width: 768px) { .ILBody .main-sidebar { height: calc(100vh - 50px) !important; min-height: 0 !important; } } /* AdminLTE sets min-height:100% = full screen */
+/* Sidebar: a long label ends with "…" instead of running past the edge (full name in the link's title) */
+.ILBody .admin-sidebar > li > a { display: flex; align-items: center; }
+.ILBody .admin-sidebar > li > a > span:not(.pull-right-container) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ILBody .admin-sidebar > li > a > .pull-right-container { margin-left: auto; }
+.admin-topbar .topbar-user > a { border-left: 1px solid #e3e6ef; color: #444 !important; }

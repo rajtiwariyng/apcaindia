@@ -124,7 +124,7 @@ class AdminWritePathTest extends TestCase
     /** Image upload path through ImageUploadService. */
     public function test_testimonial_image_upload_stores_file(): void
     {
-        $file = UploadedFile::fake()->create('smoke-upload.jpg', 50, 'image/jpeg');
+        $file = UploadedFile::fake()->image('smoke-upload.jpg', 200, 150); // a real image: non-images are refused since 2026-12-07
 
         $this->asAdmin()->post('/admin/testimonial/addupdatetestimonial', [
             'name' => 'SMOKE_UPLOAD',

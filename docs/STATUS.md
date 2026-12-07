@@ -29,14 +29,14 @@ Updated 2026-12-07. Git: branch `main` → https://github.com/rajtiwariyng/apcai
 | **"Apply Now"** | A modal already exists (header **Apply** button and the new city-page buttons open `#exampleModal`, posting to `contact-us/store`). Static pages `/online-registration`, `/admission`, `/program-application` also exist. **No separate `/apply-now` page** — decide whether one is wanted. |
 
 ## 🔲 Planned / not started (need owner decisions — don't assume)
-1. **Old-URL redirects for the 69 `.html` pages.** Old site: 315 URLs. Blog redirects are done (local); the `.html` pages still 404 on the new site (29 have a counterpart page, 40 have none). Needs an approved `redirect-map.csv` first.
-2. **Missing pages** (old URLs with no new page): 14 award detail pages (`award_*`, `pastry-queen`, …), 13 student profile pages (`niklesh`, `charles`, …), `events-*` (3), `malaysia`, `phillipines`, `master-class`, `degree-program`, `recipe-ebooks`, `center`, `intensive-pastry`. Choose per group: redirect to nearest page vs build a real page (content from the old site).
+1. ~~Old-URL redirects for the 69 `.html` pages~~ **Done** (commit 1a3a4c7, `config/redirects.php` `html_pages`, local + demo; re-checked 2026-12-07: old pages 301 to the nearest new page, unknown `.html` → 404). Pages without their own new page go to the nearest listing (awards → `/awards-accolades`, chef profiles → `/chef-educators`); building separate pages for them is still an option.
+2. **Missing pages** (old URLs with no new page; all already 301 to the nearest page, see item 1): 14 award detail pages (`award_*`, `pastry-queen`, …), 13 chef profile pages (`niklesh`, `charles`, … — they are chef educators, not students), `events-*` (3), `malaysia`, `phillipines`, `master-class`, `degree-program`, `recipe-ebooks`, `center`, `intensive-pastry`. Choose per group: redirect to nearest page vs build a real page (content from the old site).
 3. **SEO wording:** done for the pages (2026-12-07). Still open: 160 blog post descriptions, the 11 unmapped sheet rows → [SEO.md](SEO.md).
 4. **Fix known bugs** (below).
 5. **Sync centre config with live** when intake dates change (`config/centres.php` is static text; Mumbai's degree intake "17th Aug 2026" is already in the past — copied as-is from the live site).
 6. **Production deployment** (PHP 8.2+, DB updates, `.env` with `APP_ENV=production`/`APP_DEBUG=false`, videos on server); **tests** that run locally ([TESTING.md](TESTING.md)).
 7. **Content problems found 2026-12-07 (must fix before go-live, need owner text):** placeholder "Lorem ipsum" text on `/achivements`, `/achivements-gallery`, `/news-details` and the static `/courses` page; `/about-us` and `/message-from-founder` contain "APCA Malaysia" wording (admin `tbl_pages` content); `/privacy-policy` still cites the Malaysian "Personal Data Protection Act 2010" (Indian law reference to be confirmed by the client). Company name/address on privacy + terms fixed 2026-12-07.
-8. **Form spam protection** (rate limit / CAPTCHA) — every form now also creates a LeadSquared lead.
+8. ~~Form spam protection~~ **Done 2026-12-07 (local + demo deploy23):** hidden trap field + 3-second check + 10 posts / 10 min per IP on `contact-us/store` and `subscribe` (`ProtectPublicForm`). No CAPTCHA.
 
 ## 🐞 Known bugs (verified)
 | # | Bug | Where | State |

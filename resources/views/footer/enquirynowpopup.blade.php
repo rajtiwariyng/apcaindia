@@ -16,6 +16,7 @@
       <div class="modal-body">
         <form id="enquireForm" novalidate>
           @csrf
+          @include('Footer::form-trap')
           <input type="hidden" name="page_name" value="Enquire Now">
           <div class="row g-4 mb-4">
               <div class="col-md-6">

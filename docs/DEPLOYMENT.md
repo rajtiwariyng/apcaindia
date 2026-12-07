@@ -136,6 +136,14 @@ Package: `docs/deploy/build_demo_package_22.py` -> `deploy22_part1.zip` (19 file
 Demo passwords stay md5 until each user's next login, then are upgraded to bcrypt automatically.
 **Rollback:** copy files back from `/root/apca_backup_20261207_roles/files/`, delete the NEW files in `/root/apca_deploy22/manifest.txt`, `view:clear && config:cache && route:cache`. DB: the new tables/columns are harmless to the old code; to remove them restore the dump. Note: passwords already upgraded to bcrypt do not work with the old md5-only code — restore the `users` table from the dump if rolling back the code.
 
+## Seventeenth deployment — 2026-12-07 (login limit, My account, idle sign-out, login page + India photo, jQuery once, upload checks, form spam protection, SEO label)
+Package: `docs/deploy/build_demo_package_23.py` -> `deploy23_part1.zip` (46 files, 6 new incl. `public/bg-login-india.jpg`; manifest check 0 problems; `php -l` clean). No database change.
+Demo cache checked first: `CACHE_STORE=file` works (needed by the login / form rate limits).
+Backup of replaced files: `/root/apca_backup_20261207_security/files/`. Then `view:clear`, `config:cache`, `route:cache` (2 `admin/account` routes).
+Verified: My account renders; dashboard, blog list/create (CKEditor 2), enquiries, users, SEO: jQuery 3.2.1 loaded once, Bootstrap modal present; sidebar "SEO"; login page shows the APCA India photo; `/` and `/bangalore` carry the form trap (2 forms each); `/faq.html` still redirects; no new log errors.
+Note: the aaPanel "Confirm Upload" button moves with the window height; check the dialog before confirming (a first attempt did not upload).
+**Rollback:** copy files back from the backup, delete the NEW files in `/root/apca_deploy23/manifest.txt`, `view:clear && config:cache && route:cache`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Support\AdminAccess;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 
 /**
  * Admin authentication + dashboard.
@@ -18,6 +19,12 @@ use Illuminate\Support\Facades\Hash;
  */
 class AuthController extends Controller
 {
+    public const MAX_TRIES_EMAIL = 5;
+
+    public const MAX_TRIES_IP = 20;
+
+    public const LOCK_SECONDS = 900;
+
     public function login()
     {
         return view('Admin::login');
@@ -42,6 +49,20 @@ class AuthController extends Controller
             ]);
         }
 
+        // Brute-force limit (2026-12-07): 5 wrong passwords per e-mail + IP, 20 per IP (any e-mail), then a 15-minute wait.
+        $emailKey = 'admin-login:'.strtolower($email).'|'.$request->ip();
+        $ipKey = 'admin-login-ip:'.$request->ip();
+        foreach ([$emailKey => self::MAX_TRIES_EMAIL, $ipKey => self::MAX_TRIES_IP] as $key => $max) {
+            if (RateLimiter::tooManyAttempts($key, $max)) {
+                $minutes = max(1, (int) ceil(RateLimiter::availableIn($key) / 60));
+
+                return response()->json([
+                    'status' => '401',
+                    'msg' => 'Too many wrong attempts. Please try again in '.$minutes.' minute'.($minutes > 1 ? 's' : '').'.',
+                ]);
+            }
+        }
+
         // Passwords (2026-12-07, approved by the owner): new ones are bcrypt; a legacy md5 hash still logs in once
         // and is replaced by bcrypt right then, so nobody needs a reset.
         $user = DB::table('users')->where('email', '=', $email)->first();
@@ -50,6 +71,9 @@ class AuthController extends Controller
         $valid = $user !== null && ($isBcrypt ? Hash::check($password, $hash) : hash_equals($hash, md5($password)));
 
         if (! $valid) {
+            RateLimiter::hit($emailKey, self::LOCK_SECONDS);
+            RateLimiter::hit($ipKey, self::LOCK_SECONDS);
+
             return response()->json([
                 'status' => '401',
                 'msg' => 'Sorry! Entered Username or password is incorrect.',
@@ -74,7 +98,9 @@ class AuthController extends Controller
             DB::table('users')->where('id', $user->id)->update($update);
         }
 
+        RateLimiter::clear($emailKey);
         $request->session()->regenerate();
+        $request->session()->put('admin_last_seen', time());
         $request->session()->put('sessionadmin', [
             'userid' => $user->id,
             'name' => $user->name,

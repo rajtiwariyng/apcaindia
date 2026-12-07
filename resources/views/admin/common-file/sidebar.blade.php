@@ -43,7 +43,7 @@
             ['Program Pages', 'fa-files-o', '/admin/intprogrampage/listing', ['admin/intprogrampage*']],
         ],
         'Settings' => [
-            ['SEO (titles & descriptions)', 'fa-search', '/admin/seo/listing', ['admin/seo*']],
+            ['SEO', 'fa-search', '/admin/seo/listing', ['admin/seo*']],
             ['Users', 'fa-user', '/admin/users/listing', ['admin/users*']],
             ['Roles & permissions', 'fa-lock', '/admin/roles/listing', ['admin/roles*']],
         ],

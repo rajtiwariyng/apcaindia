@@ -120,10 +120,25 @@
   .mt-2{
     margin-top: 10%;
   }
+  /* 2026-12-07: the photo always covers the whole screen (it was 1420px wide with no size, so wide screens showed
+     white strips and short/narrow screens cut it); the card is centred and the page scrolls only if it is taller. */
+  html, body.login-admin { min-height: 100%; }
   .login-admin{
-    background-repeat: no-repeat;
-    background-position: center;
-     background-image: url("{{url('/')}}/bg-login.jpg"); 
+    /* APCA India graduation photo (was bg-login.jpg: an APCA Malaysia chef), with a light navy tint so the card stands out */
+    background: linear-gradient(rgba(12,22,104,.35), rgba(12,22,104,.35)), #0c1668 url("{{url('/')}}/bg-login-india.jpg") no-repeat center center;
+    background-size: cover;
+    min-height: 100vh;
+  }
+  .ti-login-flexbox { height: auto; min-height: 100vh; padding: 24px 0; }
+  .ti-login-flexbox .ti-login-form.mt-2 { margin-top: 0; }
+  .logo-admin { margin: 0 0 28px; }
+  .logo-admin img { width: 50%; max-width: 200px; }
+  .pw-wrap { position: relative; display: block; }
+  .pw-wrap .form-control { padding-right: 44px !important; }
+  .pw-toggle { position: absolute; top: 0; right: 0; width: 44px; height: 45px; border: 0; background: none; color: #6b6f80; cursor: pointer; }
+  .pw-toggle:hover, .pw-toggle:focus { color: #111f90; outline: none; }
+  @media (max-width: 480px) {
+    .ti-login-flexbox .ti-login-form { padding: 24px 20px; }
   }
 </style>
 <body class="login-admin">
@@ -137,7 +152,7 @@
           <div class="form-group">
             <label for="">Email Address<span>*</span></label>
             <label for="" class="email">
-            <input  type="text" class="form-control" maxlength="100" id="email" name="email" placeholder="Enter user name">
+            <input  type="email" class="form-control" maxlength="100" id="email" name="email" placeholder="Enter your email" autocomplete="username" autofocus>
 
              </label>
           </div>
@@ -145,12 +160,15 @@
             <label for="">Password<span>*</span></label>
             <label for="" class="passowrd">
       
-              <input  type="password" class="form-control" name="password" id="password" placeholder="Enter password" maxlength="100">
+              <span class="pw-wrap">
+                <input  type="password" class="form-control" name="password" id="password" placeholder="Enter password" maxlength="100" autocomplete="current-password">
+                <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password" title="Show password"><i class="fa fa-eye"></i></button>
+              </span>
             </label>
           
           </div>
           <div class="form-group">
-          <div id="loginerror" style="color:#ff0000;text-align: center;"></div>
+          <div id="loginerror" style="color:#ff0000;text-align: center;">@if(request()->query('expired'))<span style="color:#8a5a00">You were signed out after {{ \App\Http\Middleware\AuthenticateAdmin::IDLE_MINUTES / 60 }} hours without activity. Please log in again.</span>@endif</div>
             <label for="" class="ti-signin">
             <div class="request-btn hvr-sweep-to-right"><button type="submit">LOG IN</button></div>
              <!--  <a href="influencers-profile.html" class="hvr-sweep-to-right">Sign in</a>  -->
@@ -170,7 +188,7 @@
             var email =document.getElementById("email").value.trim();
             var strUserEml=email.toLowerCase();
             var password =document.getElementById("password").value.trim();
-            var filter=/^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/;
+            var filter=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/; // 2026-12-07: the old pattern rejected valid addresses (e.g. long domain endings); the server checks again
             var PswFilter = /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[^\w\s]).{8,}$/;
 
             if(email=="")
@@ -245,15 +263,26 @@
                   else {
         
                   }
-              }
-        
-        
+              },
+                  // 2026-12-07: a page left open too long (expired security token) or a server error used to spin forever
+                  error: function (xhr) {
+                    $('#loginerror').css('color','red');
+                    document.getElementById("loginerror").innerHTML = xhr.status == 419
+                      ? 'This page has expired. Please <a href="" onclick="location.reload();return false;">reload it</a> and log in again.'
+                      : 'Something went wrong. Please try again.';
+                  }
             });
             
            
           return false;
         }
-          
+        // Show / hide password (2026-12-07)
+        $('#pwToggle').on('click', function () {
+          var $p = $('#password'), show = $p.attr('type') === 'password';
+          $p.attr('type', show ? 'text' : 'password');
+          $(this).attr({'aria-label': show ? 'Hide password' : 'Show password', title: show ? 'Hide password' : 'Show password'})
+            .find('i').toggleClass('fa-eye', !show).toggleClass('fa-eye-slash', show);
+        });
           </script>
 
 </body>

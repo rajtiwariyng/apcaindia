@@ -27,3 +27,7 @@ Never weaken a control to make a feature work; never put keys/passwords in docs,
 - **#6 fixed on the demo:** `.env` now `APP_ENV=production`, `APP_DEBUG=false` — verified error pages show no stack trace (0 trace markers; before: 279 on one page). Production must use the same values.
 - **#7 fixed:** unknown blog/course/international slugs now return 404 (themed page), not 500.
 - **#9 (hidden blog posts by URL)** and the others are still open.
+- **#1 fixed (2026-12-07, owner-approved):** bcrypt passwords; a legacy md5 hash logs in once and is re-hashed. Local + demo.
+- **#2 fixed for the admin (2026-12-07, local + demo):** login locked 15 min after 5 wrong passwords per e-mail + IP (20 per IP). Admin is signed out after 2 h without activity. Every admin URL is permission-checked per role.
+- **#3 fixed (2026-12-07, local + demo):** public forms: hidden trap field, 3-second minimum, 10 posts / 10 min per IP (`ProtectPublicForm`). No CAPTCHA.
+- **#5 partly fixed (2026-12-07, local + demo):** images must really be JPG/PNG (`getimagesize`), PDFs must start with `%PDF`; stored names are URL-safe; wide photos are re-encoded (which also drops anything hidden in them). Still open: blocking PHP execution in `public/assets/upload/` (server config, not verified).
