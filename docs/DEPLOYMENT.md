@@ -38,6 +38,13 @@ Package: `docs/deploy/build_demo_package_3.py` -> `deploy3.zip` (14 KB, **code o
 3. `php -l` OK on all 6; `sudo -u www php artisan route:clear`, `config:clear`, `view:clear`; `deploy3.zip` removed.
 4. **Verified over HTTP:** `/`, `/delhi`, `/bangalore`, `/gurgaon`, `/mumbai`, `/faq`, `/blog` -> 200 with expected titles; `/delhi` shows the live content, intakes, gallery and APPLY NOW; the 13 old blog slugs and `/blog/category|author|page|tag/…` -> **301** to the right targets; old trailing-slash URLs take **2 hops** on Apache (slash, then redirect) and end at 200; `/sitemap.xml` -> 200 `application/xml`, **289 URLs, all 289 return 200 on the demo**.
 
+## Fourth deployment — 2026-12-07 (LeadSquared CRM)
+Package: `docs/deploy/build_demo_package_4.py` -> `deploy4.zip` (5 KB, code only; **no keys inside** — the owner put the `LEADSQUARED_*` values in the server `.env` himself).
+1. **Checks + backups first:** server `.env` has `LEADSQUARED_ACCESS_KEY` / `LEADSQUARED_SECRET_KEY` set (only lengths were printed), host `https://api-in21.leadsquared.com/v2/`, optional field mappings empty. Controllers backed up to `/root/apca_backup_20261207_crm/files/…`; their CR-stripped md5 matched the git baseline (`ContactusController` 0041e01c, `FooterController` d0a0e16c); the 2 new files did not exist.
+2. **Files copied** (owner `www`): `app/Services/LeadSquaredService.php` (new), `config/leadsquared.php` (new), `app/Http/Controllers/Front/ContactusController.php`, `app/Http/Controllers/Front/FooterController.php`. `php -l` OK; `config:clear` + `route:clear` as `www`; the service reports `isConfigured() = yes`; `deploy4.zip` removed.
+3. **End-to-end test (with the owner's OK):** one Apply Now submission named "TEST Claude - please delete" (`test-claude-lsq@example.com`) → HTTP 200 thank-you → saved as `contactus` id **24** → log `[LeadSquared] lead captured`, LeadSquared lead id `0b194f31-8833-4adf-843e-9d936834d4e6`, `created: true`. **Delete this test lead in LeadSquared and row 24 in admin when convenient.**
+4. Observation: the demo logs as `local.INFO`, i.e. the demo `.env` has `APP_ENV=local` (see SECURITY.md #6 — check `APP_DEBUG` there).
+
 ## State of the demo vs local (2026-11-18)
 The demo matches the local code and data except: the empty `blog/dummy-page` SEO row (still on demo) and `docs/` (not deployed). Production: untouched.
 
@@ -72,3 +79,12 @@ cp -r /root/apca_backup_20261118_3/files/* .                       # restore the
 rm -f app/Http/Controllers/Front/SitemapController.php config/redirects.php
 sudo -u www php artisan route:clear; sudo -u www php artisan config:clear; sudo -u www php artisan view:clear
 ```
+
+## Rollback — fourth deployment (LeadSquared)
+```bash
+cd /www/wwwroot/demo.karmatech.in
+cp -r /root/apca_backup_20261207_crm/files/* .        # restore the 2 original controllers
+rm -f app/Services/LeadSquaredService.php config/leadsquared.php
+sudo -u www php artisan config:clear; sudo -u www php artisan route:clear
+```
+(Or keep the code and empty `LEADSQUARED_ACCESS_KEY` in `.env` + `config:clear` — the site then saves to the DB only.)

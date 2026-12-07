@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Subscriber;
+use App\Services\LeadSquaredService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -54,6 +55,12 @@ class FooterController extends Controller
         ]);
 
         if ($saved) {
+            // CRM: newsletter sign-up saved above; also send it to LeadSquared after the response.
+            $lead = ['email' => trim($request->email), 'page_name' => 'Newsletter'];
+            dispatch(function () use ($lead, $saved) {
+                app(LeadSquaredService::class)->pushLead($lead, 'subscribed_user#'.$saved->id);
+            })->afterResponse();
+
             return response()->json([
                 'status' => '200',
                 'msg' => 'Thank You ! You have subscribed successfully for latest updates.',

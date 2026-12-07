@@ -3,6 +3,10 @@
 Newest first. **Update this file with every change** (date, what, files, impact, where applied: local / demo / production). Detailed records for big changes: [changes/CR-001.md](changes/CR-001.md).
 Status of every item: **L** = local only, **D** = also on demo (demo.karmatech.in), **P** = production (nothing is on production yet).
 
+## 2026-12-07
+- **LeadSquared CRM integration:** every site form (`/contact-us/store` — Apply Now, appointment, campus tour, enquiry, pay-now, contact — and the newsletter `/subscribe`) is still saved to the database first and is now also sent to LeadSquared (Lead Capture API) after the response; a CRM failure never loses the lead (logged only). New: `app/Services/LeadSquaredService.php`, `config/leadsquared.php`, `tests/Feature/Front/LeadSquaredServiceTest.php`, `docs/CRM.md`; changed: `ContactusController@submitForm`, `FooterController@subscribe`, `.env.example` (+ empty `LEADSQUARED_*` keys). **Inactive until the owner fills `LEADSQUARED_ACCESS_KEY` / `LEADSQUARED_SECRET_KEY` in `.env`.** The Zoho "Enquire Now" popup is not included (it posts to Zoho). [L, D]
+- **Demo deployment #4 (LeadSquared):** 4 files deployed (backups `/root/apca_backup_20261207_crm/`); owner-filled keys in the server `.env`; end-to-end test: contactus #24 → LeadSquared lead created. Optional field mapping still empty (name/email/phone only). [D]
+
 ## 2026-11-18
 - **Demo deployment #3:** Delhi page, blog redirects and sitemap deployed to https://demo.karmatech.in (code only; backups in `/root/apca_backup_20261118_3/`); all 289 sitemap URLs verified 200 on the demo. Package builder: `docs/deploy/build_demo_package_3.py`. Details: [DEPLOYMENT.md](DEPLOYMENT.md). [D]
 - **Commit + push:** Delhi/redirects/sitemap code, test, deploy-3 builder and doc updates committed and pushed to GitHub `main` (repo-local identity, no AI attribution). [L, D]

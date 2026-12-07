@@ -16,6 +16,7 @@ Last verified against the code and local database: **2026-11-18**. Everything in
 | [BLOG.md](BLOG.md) | Blog data, admin flow, front behaviour, WordPress import, known issues |
 | [FAQ.md](FAQ.md) | FAQ data, where FAQs show, live-site comparison (27 missing) |
 | [SEO.md](SEO.md) | How titles/descriptions work (`tbl_seo`), which pages have them |
+| [CRM.md](CRM.md) | LeadSquared integration: which forms go to the DB and CRM, `.env` keys, field mapping |
 | [DATABASE.md](DATABASE.md) | Tables, row counts, what each drives, charset notes |
 | [DEVELOPMENT.md](DEVELOPMENT.md) | Run locally, commands, scripts |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Demo server facts, how it was deployed, rollback |

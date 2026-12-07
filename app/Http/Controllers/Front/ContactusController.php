@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Front;
 
 use App\Http\Controllers\Controller;
 use App\Models\Contactus;
+use App\Services\LeadSquaredService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -60,7 +61,7 @@ class ContactusController extends Controller
             return response()->json(['errors' => $validator->errors()], 422);
         }
 
-        Contactus::create([
+        $contact = Contactus::create([
             'full_name' => $request->full_name,
             'email' => $request->email,
             'date_time' => $formattedDateTime,
@@ -70,6 +71,21 @@ class ContactusController extends Controller
             'page_name' => $request->page_name,
             'privacy' => $request->has('privacy') ? 1 : 0,
         ]);
+
+        // CRM: the lead is already saved above; send it to LeadSquared after the response so the
+        // visitor never waits and a CRM failure can never lose the lead (see config/leadsquared.php).
+        $lead = [
+            'full_name' => $request->full_name,
+            'email' => $request->email,
+            'mobile' => $request->mobile,
+            'program' => $request->program,
+            'date_time' => $formattedDateTime,
+            'questions' => $request->questions,
+            'page_name' => $request->page_name,
+        ];
+        dispatch(function () use ($lead, $contact) {
+            app(LeadSquaredService::class)->pushLead($lead, 'contactus#'.$contact->id);
+        })->afterResponse();
 
         return response()->json(['success' => 'Thank you. We’ve received your message and will reach out to you soon.'], 200);
     }
