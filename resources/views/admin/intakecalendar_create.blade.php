@@ -10,7 +10,7 @@ if (count($data) > 0) {
     $pageSlug = $data[0]->page ?? '';
     $created_at = $data[0]->created_at;
     $btnName = "Update";
-    $pagetitle = "Update Intake Calendar";
+    $pagetitle = "Edit Intake Calendar";
     $status = $data[0]->status;
 } else {
     $uniqueid = Request::segment(4);

@@ -423,3 +423,12 @@ a:hover > .admin-action-delete, a:focus > .admin-action-delete { background: #c6
 }
 /* Top bar stays visible while scrolling (it used to scroll away and leave a blank strip above the fixed sidebar) */
 @media (min-width: 768px) { .ILBody .main-header { position: sticky; top: 0; z-index: 1030; } }
+
+/* Forms (2026-12-07): two columns on wide screens; editors, text areas, uploads and anything that is not a field group stay full width */
+@media (min-width: 1100px) {
+  .ILBody .content .box.box-info { max-width: 1120px; }
+  .ILBody .content .box.box-info form:has(> .form-group) { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 24px; align-items: start; }
+  .ILBody .content .box.box-info form:has(> .form-group) > * { grid-column: 1 / -1; }
+  .ILBody .content .box.box-info form:has(> .form-group) > .form-group:not(:has(textarea, .cke, input[type=file], img, .checkbox, input[type=checkbox], input[type=radio])) { grid-column: auto; }
+}
+.ILBody .content .box .help-block, .ILBody .content .box small.text-muted, .ILBody .content .box .form-group > p { font-size: 12px; color: #7a8199; margin-top: 6px; }

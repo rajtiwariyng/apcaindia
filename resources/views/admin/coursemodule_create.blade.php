@@ -13,7 +13,7 @@ if(count($data)>0)
  $created_at=$data[0]->created_at;
 
  $btnName="Update";
- $pagetitle="Update course module";
+ $pagetitle="Edit Course Module";
  $status=$data[0]->status;
 }
 else
@@ -26,7 +26,7 @@ $uniqueid =  "";//Request::segment(3);
  $order='';
  $created_at='';
 $btnName="Add";
-$pagetitle="Create course module";
+$pagetitle="Add Course Module";
 
  $status="";
 

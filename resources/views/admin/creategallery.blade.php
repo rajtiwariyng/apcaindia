@@ -14,7 +14,7 @@ if(count($data)>0)
  $created_at=$data[0]->created_at;
 
  $btnName="Update";
- $pagetitle="Update Event Gallery";
+ $pagetitle="Edit Gallery Photo";
  $status=$data[0]->status;
 }
 else
@@ -27,7 +27,7 @@ $caption='';
 $image='';
 $created_at='';
 $btnName="Add";
-$pagetitle="Create Event Gallery";
+$pagetitle="Add Gallery Photo";
 
 $status="";
 }

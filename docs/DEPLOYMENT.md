@@ -112,6 +112,11 @@ Package: `docs/deploy/build_demo_package_18.py` -> `deploy18_part1.zip` (52 file
 Verified on the demo: dashboard cards, Chef Educators list (navy sidebar, orange active item, icon buttons, + Add button), News form (panel, Back/Add bar), Libre Franklin font, top bar stays on scroll.
 **Rollback:** copy the files back from the backup, `sudo -u www php artisan view:clear`.
 
+## Thirteenth deployment — 2026-12-07 (admin forms: titles, breadcrumb, two columns)
+Package: `docs/deploy/build_demo_package_19.py` -> `deploy19_part1.zip` (26 files; manifest check 0 problems; no database change). Backup: `/root/apca_backup_20261207_forms/files/`. Then `view:clear`.
+Verified on the demo: Add Blog and Add Home Program show the new title, breadcrumb and two-column layout.
+**Rollback:** copy the files back from the backup, `sudo -u www php artisan view:clear`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

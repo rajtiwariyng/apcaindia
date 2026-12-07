@@ -13,7 +13,7 @@ if(count($data)>0) {
     $status     = $data[0]->status;
 
     $btnName    = "Update";
-    $pagetitle  = "Update student section";
+    $pagetitle  = "Edit Student Section Item";
 } else {
     $uniqueid   = Request::segment(4);
     $category   = '';
@@ -25,7 +25,7 @@ if(count($data)>0) {
     $status     = '';
 
     $btnName    = "Add";
-    $pagetitle  = "Create student section";
+    $pagetitle  = "Add Student Section Item";
 }
 ?>
 

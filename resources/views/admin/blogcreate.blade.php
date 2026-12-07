@@ -20,7 +20,7 @@ if(count($data)>0)
  $metaDesc=$data[0]->metadesc;
 ////metatitle metakeywords metadesc  
  $btnName="Update";
- $pagetitle="Update blog information";
+ $pagetitle="Edit Blog";
  $status=$data[0]->status;
 }
 else
@@ -36,7 +36,7 @@ $category='';
 
 $created_at='';
 $btnName="Add";
-$pagetitle="Create blog information";
+$pagetitle="Add Blog";
 
  $metaTitle="";
  $metaKeywords="";

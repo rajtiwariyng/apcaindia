@@ -19,7 +19,7 @@ if(count($data)>0)
  $created_at=$data[0]->created_at;
 
  $btnName="Update";
- $pagetitle="Update coursepage";
+ $pagetitle="Edit Course Page";
  $status=$data[0]->status;
  $show_in_menu=(string) ($data[0]->show_in_menu ?? '0');
  $menu_title=$data[0]->menu_title ?? '';
@@ -41,7 +41,7 @@ $uniqueid =  "";//Request::segment(3);
  $international_internship='';
  $created_at='';
 $btnName="Add";
-$pagetitle="Create coursepage";
+$pagetitle="Add Course Page";
 
  $status="";
  $show_in_menu='0';

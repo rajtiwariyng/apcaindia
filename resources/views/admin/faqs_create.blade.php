@@ -12,7 +12,7 @@ if(count($data)>0)
  $created_at=$data[0]->created_at;
 
  $btnName="Update";
- $pagetitle="Update Faqs";
+ $pagetitle="Edit FAQ";
  $status=$data[0]->status;
 }
 else
@@ -23,7 +23,7 @@ $answer='';
 $home='';
 $created_at='';
 $btnName="Add";
-$pagetitle="Create Faqs";
+$pagetitle="Add FAQ";
 $status="";
 }
 ?>

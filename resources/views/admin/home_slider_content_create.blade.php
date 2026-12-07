@@ -13,7 +13,7 @@ if(count($data)>0) {
     $status     = $data[0]->status;
 
     $btnName    = "Update";
-    $pagetitle  = "Update Home Slider";
+    $pagetitle  = "Edit Slider Content";
 } else {
     $uniqueid   = Request::segment(4);
     $title      = '';
@@ -25,7 +25,7 @@ if(count($data)>0) {
     $status     = '';
 
     $btnName    = "Add";
-    $pagetitle  = "Create Home Slider";
+    $pagetitle  = "Add Slider Content";
 }
 
 ?>

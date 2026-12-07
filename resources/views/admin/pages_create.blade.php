@@ -11,7 +11,7 @@ if (count($data) > 0) {
     $content  = $data[0]->content ?? '';
     $created_at = $data[0]->created_at;
     $btnName = "Update";
-    $pagetitle = "Update Page";
+    $pagetitle = "Edit Page";
     $status = $data[0]->status;
 } else {
     $uniqueid = Request::segment(4);
@@ -22,7 +22,7 @@ if (count($data) > 0) {
     $pages='';
     $created_at = '';
     $btnName = "Add";
-    $pagetitle = "Create Page";
+    $pagetitle = "Add Page";
     $status = "";
 }
 ?>

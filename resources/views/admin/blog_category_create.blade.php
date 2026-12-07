@@ -15,7 +15,7 @@ if(count($data)>0)
  $created_at=$data[0]->created_at;
 
  $btnName="Update";
- $pagetitle="Update blog_category";
+ $pagetitle="Edit Blog Category";
  $status=$data[0]->status;
 }
 else
@@ -26,7 +26,7 @@ $category_name ='';
 
 $created_at='';
 $btnName="Add";
-$pagetitle="Create blog_category";
+$pagetitle="Add Blog Category";
 
 $status="";
 }

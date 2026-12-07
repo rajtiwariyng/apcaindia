@@ -15,7 +15,7 @@ if(count($data)>0)
  $created_at=$data[0]->created_at;
 
  $btnName="Update";
- $pagetitle="Update Placement Partners";
+ $pagetitle="Edit Placement Partner";
  $status=$data[0]->status;
 }
 else
@@ -28,7 +28,7 @@ $name='';
 $image='';
 $created_at='';
 $btnName="Add";
-$pagetitle="Create Placement Partners";
+$pagetitle="Add Placement Partner";
 
 $status="";
 }

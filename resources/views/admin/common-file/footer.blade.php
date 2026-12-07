@@ -73,6 +73,16 @@ function is_url(str)
   if ($active.length && $active.position().top > $side.height() - 80) {
     $side.scrollTop($active.position().top - $side.height() / 2);
   }
+  // Add/edit forms have no breadcrumb in their views: build "Dashboard > <module> > <page title>" from the active sidebar item.
+  var $hdr = $('.content-wrapper > .content-header');
+  if ($hdr.length && !$hdr.find('.breadcrumb').length && $active.length) {
+    var $link = $active.children('a'), title = $.trim($hdr.find('h1').first().text());
+    var $bc = $('<ol class="breadcrumb"></ol>')
+      .append($('<li></li>').append($('<a></a>').attr('href', '{{ url('/admin/dashboard') }}').html('<i class="fa fa-dashboard"></i> Dashboard')))
+      .append($('<li></li>').append($('<a></a>').attr('href', $link.attr('href')).text($.trim($link.find('span').first().text()))));
+    if (title && title !== $.trim($link.find('span').first().text())) { $bc.append($('<li class="active"></li>').text(title)); }
+    $hdr.append($bc);
+  }
   // Menu toggle (top-left ☰): collapse to icons on desktop, slide in/out on small screens.
   $(document).on('click', '[data-toggle="push-menu"]', function (e) {
     e.preventDefault();

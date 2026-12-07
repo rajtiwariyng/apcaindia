@@ -10,7 +10,7 @@ if(count($data)>0)
  $image=$data[0]->image_name;
  $img_alt=$data[0]->alt_tag;  
  $btnName="Update";
- $pagetitle="Update Category information";
+ $pagetitle="Edit Category";
  $status=$data[0]->status;
 }
 else
@@ -22,7 +22,7 @@ $img_alt='';
 
 $created_at='';
 $btnName="Add";
-$pagetitle="Create category information";
+$pagetitle="Add Category";
 $status="";
 }
 

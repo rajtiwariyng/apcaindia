@@ -11,7 +11,7 @@ if (count($data) > 0) {
     $url = $data[0]->url ?? '';
     $created_at = $data[0]->created_at;
     $btnName = "Update";
-    $pagetitle = "Update International Page Content";
+    $pagetitle = "Edit International Page Content";
 } else {
     $uniqueid = Request::segment(4);
     $content ='';

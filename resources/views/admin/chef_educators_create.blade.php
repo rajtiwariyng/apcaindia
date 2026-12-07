@@ -16,7 +16,7 @@ if(count($data)>0)
  $created_at=$data[0]->created_at;
 
  $btnName="Update";
- $pagetitle="Update Chef Educator";
+ $pagetitle="Edit Chef Educator";
  $status=$data[0]->status;
 }
 else
@@ -31,7 +31,7 @@ $name='';
 $image='';
 $created_at='';
 $btnName="Add";
-$pagetitle="Create Chef Educator";
+$pagetitle="Add Chef Educator";
 
 $status="";
 }

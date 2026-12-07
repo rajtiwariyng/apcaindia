@@ -9,7 +9,7 @@ if (count($data) > 0) {
     $pageSlug = $data[0]->page ?? '';
     $created_at = $data[0]->created_at;
     $btnName = "Update";
-    $pagetitle = "Update Program Flyer";
+    $pagetitle = "Edit Program Flyer";
     $status = $data[0]->status;
 } else {
     $uniqueid = Request::segment(4);
