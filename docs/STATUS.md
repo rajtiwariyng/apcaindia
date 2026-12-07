@@ -20,7 +20,7 @@ Updated 2026-11-18. Git: branch `main` → https://github.com/rajtiwariyng/apcai
 ## 🟡 Started / paused
 | Item | State |
 |---|---|
-| **LeadSquared CRM** (2026-12-07) | All site forms save to the DB **and** push to LeadSquared after the response → [CRM.md](CRM.md). **Live on the demo** (keys in server `.env`; verified with a test lead). Still open: map optional fields (program, date, questions, form, source) via `LEADSQUARED_FIELD_*`; delete the test lead (contactus #24); the Zoho "Enquire Now" popup is not covered. |
+| **LeadSquared CRM** (2026-12-07) | All site forms save to the DB **and** push to LeadSquared after the response → [CRM.md](CRM.md). **Live on the demo** (keys in server `.env`; verified with a test lead). Program, preferred date, questions and form name are mapped and verified (lead 407307). Still open: choose the Lead Source for website leads (no "Website" option exists); delete the test lead (contactus #24–25); the Zoho "Enquire Now" popup is not covered. |
 | **"Apply Now"** | A modal already exists (header **Apply** button and the new city-page buttons open `#exampleModal`, posting to `contact-us/store`). Static pages `/online-registration`, `/admission`, `/program-application` also exist. **No separate `/apply-now` page** — decide whether one is wanted. |
 
 ## 🔲 Planned / not started (need owner decisions — don't assume)
@@ -50,4 +50,4 @@ Updated 2026-11-18. Git: branch `main` → https://github.com/rajtiwariyng/apcai
 18 unreferenced views listed in [PAGES.md](PAGES.md); empty/unused tables `tbl_admin`, `tbl_manage_banner`; unused upload folders `cakefondant`, `chefs`, `homebanner`, `news`.
 
 ## Uncommitted work
-The LeadSquared integration (2026-12-07: service, config, 2 controllers, test, `docs/CRM.md`, deploy-4 builder, doc updates) is **on the demo but not committed**. Anything newer is in [CHANGELOG.md](CHANGELOG.md). Commit/push/deploy only on explicit request (see `AGENTS.md`).
+The LeadSquared integration (2026-12-07: service, config, 2 controllers, test, `docs/CRM.md`, deploy-4 builder, doc updates) is committed and pushed; the 2026-12-07 field-mapping change (service + test + docs) is **on the demo but not committed**. Anything newer is in [CHANGELOG.md](CHANGELOG.md). Commit/push/deploy only on explicit request (see `AGENTS.md`).

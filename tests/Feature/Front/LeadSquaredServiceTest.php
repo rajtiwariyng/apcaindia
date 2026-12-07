@@ -86,6 +86,22 @@ class LeadSquaredServiceTest extends TestCase
         });
     }
 
+    public function test_values_mapped_to_the_same_field_are_combined_with_labels(): void
+    {
+        $this->configure(['program' => 'mx_Program', 'date_time' => 'Notes', 'questions' => 'Notes', 'page_name' => 'mx_Landing_Page']);
+        Http::fake(['*' => Http::response(['Status' => 'Success', 'Message' => ['Id' => 'abc']])]);
+
+        app(LeadSquaredService::class)->pushLead($this->lead);
+
+        Http::assertSent(function (Request $request) {
+            $body = collect($request->data())->pluck('Value', 'Attribute')->all();
+
+            return ($body['mx_Program'] ?? null) === 'Advanced Diploma in Culinary Arts'
+                && ($body['mx_Landing_Page'] ?? null) === 'Apply Now'
+                && ($body['Notes'] ?? null) === "Preferred date & time: 2026-12-10 11:00:00\nQuestions: Fees?";
+        });
+    }
+
     public function test_crm_errors_never_throw(): void
     {
         $this->configure();

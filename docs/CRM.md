@@ -25,6 +25,24 @@ Optional — sent only when `.env` names the LeadSquared field (schema name from
 | Which form / page | `LEADSQUARED_FIELD_FORM` | `mx_Form_Name` |
 | Lead source | `LEADSQUARED_FIELD_SOURCE` + `LEADSQUARED_SOURCE_VALUE` | `Source` = `Website` (value must be allowed in LeadSquared) |
 
+## Mapping in use (verified in the LeadSquared account, 2026-12-07)
+Checked in LeadSquared → Settings → Leads → Lead Fields (65 custom + 49 system fields read). Only **Text** fields were used, so any website value is accepted:
+
+| Website value | LeadSquared field (display / schema) | `.env` |
+|---|---|---|
+| Name | First Name `FirstName` / Last Name `LastName` | — (always) |
+| Email | Email `EmailAddress` | — (always; also the de-duplication key) |
+| Mobile | Phone Number `Phone` | — (always) |
+| Program | Program `mx_Program` (Text) | `LEADSQUARED_FIELD_PROGRAM=mx_Program` |
+| Preferred date & time | Notes `Notes` (system, Text) | `LEADSQUARED_FIELD_DATETIME=Notes` |
+| Questions | Notes `Notes` (same field) | `LEADSQUARED_FIELD_QUESTIONS=Notes` |
+| Form / page name | Landing Page `mx_Landing_Page` (Text) | `LEADSQUARED_FIELD_FORM=mx_Landing_Page` |
+| Lead source | **not set** — Lead Source (`Source`) is a dropdown and has **no "Website" option** | `LEADSQUARED_FIELD_SOURCE=` (empty) |
+
+When two values map to the same field they are combined as labelled lines, e.g. Notes = `Preferred date & time: 2026-12-10 11:00:00` / `Questions: …`.
+Not used on purpose: `mx_Course`, `mx_Course_Interested_In` (dropdowns — the website's program names would have to match their options exactly), `mx_Next_Call_Date_and_Time` (a sales follow-up field), `mx_Description` (Notes chosen instead).
+**Open decision (owner):** which Lead Source website leads should get. Either pick an existing option (e.g. "Direct Traffic", "Organic Search") or add "Website" in LeadSquared → Settings → Leads → Lead Sources; then set `LEADSQUARED_FIELD_SOURCE=Source` and `LEADSQUARED_SOURCE_VALUE=<that option>` and run `config:clear`.
+
 ## Setup (owner fills the values — keys are never committed or pasted in chat)
 1. LeadSquared → My Account → Settings → **API and Webhooks**: copy the API host, Access Key and Secret Key.
 2. In `.env` (local) and in the demo/production server's `.env`:
@@ -45,7 +63,7 @@ Until the keys are filled the site behaves exactly as before (database only) and
 - Tests: `tests/Feature/Front/LeadSquaredServiceTest.php` (HTTP faked; no DB, no real CRM).
 
 ## Status (2026-12-07)
-- **Demo:** active. Test lead created: contactus #24 → LeadSquared lead `0b194f31-8833-4adf-843e-9d936834d4e6` (name "TEST Claude - please delete") — delete it in LeadSquared and in admin.
-- **Optional fields are not mapped yet** on the demo (`LEADSQUARED_FIELD_*` empty): LeadSquared currently receives FirstName, LastName, EmailAddress, Phone only. Program / preferred date / questions / form name / source need the LeadSquared field names in the server `.env`, then `sudo -u www php artisan config:clear`.
+- **Demo:** active. Test lead created: contactus #24 and #25 → one LeadSquared lead, Lead Number 407307, "TEST Claude - please delete" (`test-claude-lsq@example.com`) — delete it in LeadSquared and rows 24–25 in admin.
+- **Field mapping set** on the demo and locally (table above). Verified 2026-12-07: a second test submission updated the same test lead (no duplicate) and LeadSquared shows Program = the course, Notes = preferred date + questions, Landing Page = "Apply Now", Lead Origin = API. Lead Source still unset (owner decision).
 - Local `.env` also has keys: a form submitted on localhost now creates a real lead too.
 - Production: not deployed.

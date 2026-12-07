@@ -45,6 +45,12 @@ Package: `docs/deploy/build_demo_package_4.py` -> `deploy4.zip` (5 KB, code only
 3. **End-to-end test (with the owner's OK):** one Apply Now submission named "TEST Claude - please delete" (`test-claude-lsq@example.com`) → HTTP 200 thank-you → saved as `contactus` id **24** → log `[LeadSquared] lead captured`, LeadSquared lead id `0b194f31-8833-4adf-843e-9d936834d4e6`, `created: true`. **Delete this test lead in LeadSquared and row 24 in admin when convenient.**
 4. Observation: the demo logs as `local.INFO`, i.e. the demo `.env` has `APP_ENV=local` (see SECURITY.md #6 — check `APP_DEBUG` there).
 
+## Fifth deployment — 2026-12-07 (LeadSquared field mapping)
+1. Backups: `/root/apca_backup_20261207_crm2/LeadSquaredService.php` and `/root/apca_backup_20261207_crm2/env.bak` (chmod 600 — contains the keys; delete when no longer needed). The live service matched the committed version (md5 fdf8f79b).
+2. Installed the updated `app/Services/LeadSquaredService.php` (several values may share one LeadSquared field → labelled lines); `php -l` OK.
+3. Server `.env`: only the field-name lines changed — `LEADSQUARED_FIELD_PROGRAM=mx_Program`, `..._DATETIME=Notes`, `..._QUESTIONS=Notes`, `..._FORM=mx_Landing_Page` (keys untouched); `config:clear` as `www`.
+4. Verified: a second test submission (contactus #25) → `[LeadSquared] lead captured`, `created: false` (existing test lead updated, no duplicate); in LeadSquared the lead (Lead Number 407307) shows Program, Notes (date + questions) and Landing Page as expected.
+
 ## State of the demo vs local (2026-11-18)
 The demo matches the local code and data except: the empty `blog/dummy-page` SEO row (still on demo) and `docs/` (not deployed). Production: untouched.
 
@@ -88,3 +94,11 @@ rm -f app/Services/LeadSquaredService.php config/leadsquared.php
 sudo -u www php artisan config:clear; sudo -u www php artisan route:clear
 ```
 (Or keep the code and empty `LEADSQUARED_ACCESS_KEY` in `.env` + `config:clear` — the site then saves to the DB only.)
+
+## Rollback — fifth deployment
+```bash
+cd /www/wwwroot/demo.karmatech.in
+cp /root/apca_backup_20261207_crm2/LeadSquaredService.php app/Services/
+# and/or empty the LEADSQUARED_FIELD_* lines in .env (or restore /root/apca_backup_20261207_crm2/env.bak)
+sudo -u www php artisan config:clear
+```

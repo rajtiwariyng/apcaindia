@@ -41,12 +41,21 @@ class LeadSquaredService
             'Phone' => trim((string) ($lead['mobile'] ?? '')),
         ];
 
+        // Optional values. Several website values may share one LeadSquared field (e.g. the preferred
+        // date and the questions both mapped to "Notes"): they are then combined as labelled lines.
+        $labels = ['program' => 'Program', 'date_time' => 'Preferred date & time', 'questions' => 'Questions', 'page_name' => 'Form'];
         $fields = (array) config('leadsquared.fields', []);
-        foreach (['program', 'date_time', 'questions', 'page_name'] as $key) {
+        $grouped = [];
+        foreach ($labels as $key => $label) {
             $schema = $fields[$key] ?? null;
             if (filled($schema) && filled($lead[$key] ?? null)) {
-                $attributes[$schema] = (string) $lead[$key];
+                $grouped[$schema][] = [$label, trim((string) $lead[$key])];
             }
+        }
+        foreach ($grouped as $schema => $values) {
+            $attributes[$schema] = count($values) === 1
+                ? $values[0][1]
+                : implode("\n", array_map(fn ($v) => $v[0].': '.$v[1], $values));
         }
         if (filled($fields['source'] ?? null) && filled(config('leadsquared.source_value'))) {
             $attributes[$fields['source']] = (string) config('leadsquared.source_value');
