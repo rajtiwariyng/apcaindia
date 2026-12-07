@@ -27,8 +27,8 @@
                         <td>
                           <div class="editDlt">
                             <a href="{{ url('/admin/news/create/'.$row->uniqueid) }}" title="Edit details">
-                            <img src="{{ url('/') }}/admin_assets/img/Vedit.png" alt="Edit"></a>
-                            <a href="javascript:void(0)" onclick="deletefunction('{{ $row->uniqueid }}')"><img src="{{ url('/') }}/admin_assets/img/delete.png" alt="Delete" title="Delete"></a>
+                            <i class="fa fa-pencil admin-action admin-action-edit" title="Edit"></i><span class="sr-only">Edit</span></a>
+                            <a href="javascript:void(0)" onclick="deletefunction('{{ $row->uniqueid }}')"><i class="fa fa-trash-o admin-action admin-action-delete" title="Delete"></i><span class="sr-only">Delete</span></a>
                           </div>
                         </td>
                         <td>

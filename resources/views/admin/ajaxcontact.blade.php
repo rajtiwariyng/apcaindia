@@ -1,7 +1,7 @@
 {{-- Rows of Admin > Enquiries / Leads. Numbering continues across pages; "New" = last ContactEnquiryController::NEW_DAYS days. --}}
 
          <div class="table-responsive">
-                    <table class="table">
+                    <table class="table enquiry-table">
                       <thead>
                         <th>S.N.</th>
                         <th>Name</th>

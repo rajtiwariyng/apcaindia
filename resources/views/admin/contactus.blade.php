@@ -9,10 +9,14 @@
   .enquiry-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 18px; }
   .enquiry-filters .form-group { margin: 0; }
   .enquiry-filters label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #555; }
-  .enquiry-filters .form-control { height: 36px; min-width: 150px; }
-  .enquiry-filters .enquiry-search { min-width: 240px; }
-  .enquiry-filters .btn { height: 36px; }
-  .enquiry-filters .btn-reset { background: #fff; border: 1px solid #999; color: #333; }
+  .ILBody .content .enquiry-filters .form-control { height: 40px; min-width: 140px; }
+  .ILBody .content .enquiry-filters .enquiry-search { min-width: 230px; }
+  .ILBody .content .enquiry-filters select.form-control { width: 230px; }
+  .ILBody .content-wrapper .enquiry-filters .btn { height: 40px; display: inline-flex; align-items: center; gap: 6px; }
+  .ILBody .content-wrapper .enquiry-filters .btn-reset { background: #fff; border: 1px solid #dfe3ee; color: #5a6072; }
+  /* 9 columns: tighter cells and dates on one line */
+  .ILBody .content .enquiry-table > thead > tr > th, .ILBody .content .enquiry-table > tbody > tr > td { padding: 11px 10px; font-size: 13px; }
+  .ILBody .content .enquiry-table td:nth-child(5), .ILBody .content .enquiry-table td:last-child { white-space: nowrap; color: #5a6072; }
   .enquiry-summary { margin-bottom: 12px; color: #555; }
   .enquiry-summary .label { font-size: 12px; }
   .badge-new { background: #ff671d; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 10px; margin-left: 6px; }
@@ -23,7 +27,7 @@
       <small>All site forms</small>
     </h1>
     <ol class="breadcrumb">
-      <li><a href="{{ url('/admin/dashboard') }}"><i class="fa fa-dashboard"></i>Admin</a></li>
+      <li><a href="{{ url('/admin/dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
       <li class="active">{{ $pagetitle }}</li>
     </ol>
   </section>

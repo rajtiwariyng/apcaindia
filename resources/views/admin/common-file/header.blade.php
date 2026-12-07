@@ -19,7 +19,7 @@
      <link rel="stylesheet" href="{{url('/')}}/admin_assets/css/custom.css?v={{ @filemtime(public_path('admin_assets/css/custom.css')) }}"> 
   
     <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+          href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
           <style type="text/css">
             .ILBody .main-header .logo .logo-lg img{
               width: auto !important;
@@ -56,39 +56,33 @@
         <span class="sr-only">Toggle navigation</span>
       </a>
       <!-- Navbar Right Menu -->
+      @php
+        // Top bar (2026-12-07): website link, enquiries shortcut with the count of new ones, name, visible sign-out.
+        $adminName = session('sessionadmin')['name'] ?? '';
+        $newEnquiries = \Illuminate\Support\Facades\DB::table('contactus')
+            ->where('created_at', '>=', now()->subDays(\App\Http\Controllers\Admin\ContactEnquiryController::NEW_DAYS))->count();
+      @endphp
       <div class="navbar-custom-menu">
-        <ul class="nav navbar-nav">
-         
-          <!-- User Account Menu -->
-  
-          <li class="dropdown user user-menu">
-            <!-- Menu Toggle Button -->
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-              <!-- The user image in the navbar-->           
-             
-            
-                <img src="{{url('/')}}/admin_assets/img/user-profile.png" class="user-image" alt="User Image">
-                
-              <!-- hidden-xs hides the username on small devices so only the image appears. -->
-              <span class="hidden-xs">Welcome{{ !empty(session('sessionadmin')['name']) ? ', '.session('sessionadmin')['name'] : '' }}</span>
+        <ul class="nav navbar-nav admin-topbar">
+          <li>
+            <a href="{{ url('/') }}" target="_blank" rel="noopener" title="Open the website in a new tab">
+              <i class="fa fa-external-link"></i> <span class="hidden-xs">View website</span>
             </a>
-            <ul class="dropdown-menu">
-              <!-- The user image in the menu -->
-             
-              <!-- Menu Footer-->
-              <li class="user-footer">
-                <div class="pull-right">
-                  <a href="{{url('/admin/logout')}}" class="btn btn-default btn-flat">Sign out</a>
-                </div>
-              </li>
-              <!-- <li class="user-footer">
-                  <div class="pull-right">
-                    <a href="{{url('/iladmin/edit_profile')}}" class="btn btn-default btn-flat">Edit Profile</a>
-                  </div>
-                </li> -->
-            </ul>
           </li>
-        
+          <li>
+            <a href="{{ url('/admin/contactus') }}" title="{{ $newEnquiries }} new enquiries in the last {{ \App\Http\Controllers\Admin\ContactEnquiryController::NEW_DAYS }} days">
+              <i class="fa fa-envelope-o"></i> <span class="hidden-xs">Enquiries</span>
+              @if($newEnquiries > 0)<span class="topbar-badge">{{ $newEnquiries }}</span>@endif
+            </a>
+          </li>
+          <li class="topbar-user hidden-xs">
+            <span><i class="fa fa-user-circle-o"></i> {{ $adminName !== '' ? $adminName : 'Admin' }}</span>
+          </li>
+          <li>
+            <a href="{{ url('/admin/logout') }}" class="topbar-signout" title="Sign out">
+              <i class="fa fa-sign-out"></i> <span class="hidden-xs">Sign out</span>
+            </a>
+          </li>
         </ul>
       </div>
     </nav>

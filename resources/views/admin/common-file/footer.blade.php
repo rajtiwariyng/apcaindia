@@ -68,6 +68,11 @@ function is_url(str)
   $('.sidebar-menu li.treeview').each(function () {
     if ($(this).children('.treeview-menu').css('display') === 'block') { $(this).addClass('menu-open'); }
   });
+  // The sidebar scrolls on its own: bring the current page's item into view.
+  var $active = $('.admin-sidebar > li.active').first(), $side = $('.main-sidebar');
+  if ($active.length && $active.position().top > $side.height() - 80) {
+    $side.scrollTop($active.position().top - $side.height() / 2);
+  }
   // Menu toggle (top-left ☰): collapse to icons on desktop, slide in/out on small screens.
   $(document).on('click', '[data-toggle="push-menu"]', function (e) {
     e.preventDefault();

@@ -253,3 +253,173 @@ width: 400px
 .admin-pager .pagination > .active > span,
 .admin-pager .pagination > .active > span:hover { background: #111f90; border-color: #111f90; color: #fff; }
 .admin-pager .pagination > .disabled > span { color: #aaa; background: #f6f6f6; border-color: #e4e4e4; cursor: default; }
+
+/* Top bar + page title row (2026-12-07). Overrides the black skin navbar with a light bar in APCA colours. */
+.ILBody.skin-blue .main-header .navbar { background: #fff; border-bottom: 1px solid #e3e6ef; box-shadow: 0 1px 3px rgba(17,31,144,.06); }
+.ILBody.skin-blue .main-header .navbar .sidebar-toggle { color: #111f90; }
+.ILBody.skin-blue .main-header .navbar .sidebar-toggle:hover { background: #f1f3fa; color: #ff671d; }
+.admin-topbar > li > a { color: #111f90 !important; font-weight: 600; font-size: 14px; padding-top: 15px; padding-bottom: 15px; position: relative; }
+.admin-topbar > li > a:hover, .admin-topbar > li > a:focus { background: #f1f3fa !important; color: #ff671d !important; }
+.admin-topbar > li > a .fa { margin-right: 4px; }
+.admin-topbar .topbar-badge { display: inline-block; min-width: 20px; padding: 1px 6px; margin-left: 4px; border-radius: 10px; background: #ff671d; color: #fff; font-size: 11px; line-height: 16px; text-align: center; }
+.admin-topbar .topbar-user > span { display: block; padding: 15px 14px; color: #444; font-size: 14px; border-left: 1px solid #e3e6ef; }
+.admin-topbar .topbar-user .fa { color: #111f90; margin-right: 4px; }
+.admin-topbar .topbar-signout { border-left: 1px solid #e3e6ef; }
+
+.content-wrapper > .content-header { background: #fff; padding: 18px 20px 16px; border-bottom: 1px solid #e3e6ef; margin-bottom: 4px; }
+.content-wrapper > .content-header > h1 { text-transform: none; color: #111f90; font-weight: 600; font-size: 24px; letter-spacing: 0; margin: 0; }
+.content-wrapper > .content-header > h1 > small { text-transform: none; color: #777; font-size: 14px; font-weight: 400; padding-left: 8px; }
+.content-wrapper > .content-header > .breadcrumb { top: 22px; right: 20px; font-size: 13px; background: transparent; }
+.content-wrapper > .content-header > .breadcrumb > li > a { color: #111f90; }
+.content-wrapper > .content-header > .breadcrumb > li > a:hover { color: #ff671d; }
+.content-wrapper > .content-header > .breadcrumb > .active { color: #777; }
+@media (max-width: 767px) {
+  .content-wrapper > .content-header > h1 { font-size: 20px; }
+  .content-wrapper > .content-header > .breadcrumb { position: static; padding: 6px 0 0; margin: 0; }
+}
+
+/* Sidebar (2026-12-07): grouped sections; resources/views/admin/common-file/sidebar.blade.php */
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li.header { background: transparent; color: #8793a3; font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; padding: 16px 18px 6px; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li > a { padding: 9px 15px 9px 15px; font-size: 14px; color: #c9d1d9; border-left: 3px solid transparent; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li > a > .fa { width: 20px; margin-right: 8px; text-align: center; font-size: 15px; color: #9aa7b4; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li > a:hover { background: rgba(255,255,255,.06); color: #fff; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li > a:hover > .fa { color: #fff; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li.active > a { background: rgba(255,255,255,.10); color: #fff; font-weight: 600; border-left-color: #ff671d; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li.active > a > .fa { color: #ff671d; }
+.admin-sidebar .sidebar-badge { display: inline-block; min-width: 20px; padding: 1px 6px; border-radius: 10px; background: #ff671d; color: #fff; font-size: 11px; line-height: 16px; text-align: center; font-weight: 600; }
+.admin-sidebar .pull-right-container { position: absolute; right: 12px; top: 50%; margin-top: -9px; }
+.sidebar-mini.sidebar-collapse .admin-sidebar .sidebar-badge { display: none; }
+/* The grouped menu is taller than short pages and was clipped: on desktop it stays in place and scrolls on its own. */
+@media (min-width: 768px) {
+  .ILBody .main-sidebar { position: fixed; top: 50px; padding-top: 0; bottom: 0; height: auto; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: #4a5560 transparent; }
+  .ILBody .main-sidebar .sidebar { padding-bottom: 24px; }
+  .sidebar-mini.sidebar-collapse .main-sidebar { overflow: visible; }
+}
+
+/* Font, colours, icons (2026-12-07): same font as the public site (Libre Franklin), APCA navy sidebar, icon action buttons. */
+body.ILBody, .ILBody h1, .ILBody h2, .ILBody h3, .ILBody h4, .ILBody h5, .ILBody h6,
+.ILBody .main-header .navbar, .ILBody .btn, .ILBody input, .ILBody select, .ILBody textarea, .ILBody table { font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; }
+body.ILBody { color: #2b2f3a; font-size: 14px; }
+.ILBody .content-wrapper { background: #f4f6fb; }
+
+/* Sidebar + logo area: APCA navy instead of black / dark grey */
+.ILBody.skin-blue .main-header .logo, .ILBody.skin-blue .main-header .logo:hover { background: #0c1668; border-bottom: 1px solid rgba(255,255,255,.08); }
+.ILBody.skin-blue .main-sidebar, .ILBody.skin-blue .left-side, .ILBody.skin-blue .wrapper { background: #0c1668; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li.header { color: #8f9ad6; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li > a { color: #dfe3f6; font-weight: 500; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li > a > .fa { color: #a9b3e8; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li > a:hover { background: rgba(255,255,255,.08); color: #fff; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li.active > a { background: #ff671d; color: #fff; border-left-color: #ff671d; border-radius: 0 22px 22px 0; margin-right: 10px; }
+.ILBody.skin-blue .sidebar-menu.admin-sidebar > li.active > a > .fa { color: #fff; }
+.admin-sidebar > li.active .sidebar-badge { background: #fff; color: #ff671d; }
+@media (min-width: 768px) { .ILBody .main-sidebar { scrollbar-color: #3a4590 transparent; } }
+
+/* Edit / delete in the lists: icon buttons (were small PNG images) */
+.admin-action { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; font-size: 15px; margin: 0 2px; transition: background .15s, color .15s; }
+.admin-action-edit { background: #eef0fb; color: #111f90; }
+a:hover > .admin-action-edit, a:focus > .admin-action-edit { background: #111f90; color: #fff; }
+.admin-action-delete { background: #fdeeee; color: #c62828; }
+a:hover > .admin-action-delete, a:focus > .admin-action-delete { background: #c62828; color: #fff; }
+
+/* Primary text colour for headings and table headers */
+.ILBody .table > thead > tr > th { color: #111f90; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; }
+.ILBody td:has(.admin-action), .ILBody .editDlt:has(.admin-action) { white-space: nowrap; }
+
+/* Dashboard cards and links in APCA colours (were light blue boxes with red text) */
+.ILBody .info-box { border-radius: 10px; box-shadow: 0 1px 3px rgba(17,31,144,.08); overflow: hidden; transition: box-shadow .15s, transform .15s; }
+.ILBody a:hover > .info-box { box-shadow: 0 4px 14px rgba(17,31,144,.15); transform: translateY(-1px); }
+.ILBody .info-box-icon.bg-blue { background: #eef0fb !important; color: #111f90 !important; font-size: 34px; }
+.ILBody a:hover > .info-box .info-box-icon.bg-blue { background: #111f90 !important; color: #fff !important; }
+.ILBody .info-box .info-box-text { color: #5a6072; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+.ILBody .info-box .info-box-number { color: #111f90; font-size: 24px; font-weight: 700; }
+.ILBody .content-wrapper .table a { color: #111f90; }
+.ILBody .content-wrapper .table a:hover { color: #ff671d; }
+
+/* ===== Premium pass (2026-12-07): spacing, panels, forms, buttons, tables — one layer for every admin page ===== */
+.ILBody .content-wrapper > br { display: none; }                 /* <br><br> spacers under every form title */
+.ILBody .content-wrapper > .text-bold:empty { display: none; }
+.ILBody .content-wrapper > .content { padding: 20px 24px 32px; }
+.ILBody .content-wrapper > .content-header { padding: 20px 24px 18px; }
+.ILBody .content-wrapper > .content-header > .breadcrumb { right: 24px; }
+
+/* Panels: lists (.documentsBox) and forms (.box) */
+.ILBody .Documents .Start_Transaction_container .documentsBox,
+.ILBody .content .box { background: #fff; border: 1px solid #e8ebf3; border-top: 1px solid #e8ebf3; border-radius: 12px; box-shadow: 0 1px 2px rgba(16,24,64,.04), 0 6px 20px rgba(16,24,64,.04); padding: 24px; margin-bottom: 24px; }
+.ILBody .Documents .Start_Transaction_container { margin: 0 15px; }
+.ILBody .moncord-navigator-container .row { margin: 0; }
+.ILBody .content .row > .col-md-12 { padding-left: 0; padding-right: 0; }
+.ILBody .content .row > .col-md-1:empty { display: none; }
+
+/* List toolbar: search + primary "Add" button */
+.ILBody .documentsBoxTopFlex { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.ILBody .Documents .documentsBox .documentsBoxTopFlex .searchBox input,
+.ILBody .Documents .documentsBox .documentsBoxTopFlex .searchBox input.form-control { height: 40px; border: 1px solid #dfe3ee; border-radius: 8px; padding: 8px 40px 8px 14px; font-size: 14px; background: #fafbfe; transition: border-color .15s, box-shadow .15s, background .15s; }
+.ILBody .Documents .documentsBox .documentsBoxTopFlex .searchBox input:focus { background: #fff; border-color: #111f90; box-shadow: 0 0 0 3px rgba(17,31,144,.12); outline: 0; }
+.ILBody .Documents .documentsBox .documentsBoxTopFlex .searchBox button { color: #7a8199; }
+.ILBody .Documents .Start_Transaction_container .documentsBox .documentsBoxTopFlex div.btn { background: #111f90; border: 0; color: #fff; border-radius: 8px; padding: 10px 20px; font-size: 13px; font-weight: 600; letter-spacing: .03em; margin: 0; box-shadow: 0 2px 6px rgba(17,31,144,.25); }
+.ILBody .Documents .Start_Transaction_container .documentsBox .documentsBoxTopFlex div.btn::before { content: "\f067"; font-family: FontAwesome; margin-right: 8px; font-size: 12px; }
+.ILBody .Documents .Start_Transaction_container .documentsBox .documentsBoxTopFlex div.btn:hover { background: #ff671d; color: #fff; box-shadow: 0 4px 12px rgba(255,103,29,.3); }
+
+/* Tables */
+.ILBody .documentTable, .ILBody .content .table { border: 1px solid #eceff6; border-radius: 10px; border-collapse: separate; border-spacing: 0; overflow: hidden; margin-top: 0; }
+.ILBody .content .table > thead > tr > th { background: #f5f7fd; border-bottom: 1px solid #e6e9f3; padding: 12px 14px; vertical-align: middle; white-space: nowrap; }
+.ILBody .content .table > tbody > tr > td { padding: 14px; border-top: 1px solid #eef0f6; vertical-align: middle; font-size: 14px; color: #2b2f3a; }
+.ILBody .content .table > tbody > tr:first-child > td { border-top: 0; }
+.ILBody .content .table > tbody > tr:hover > td { background: #fafbff; }
+.ILBody .content .table-striped > tbody > tr:nth-of-type(odd) { background: transparent; }
+.ILBody .content .table td img:not(.admin-keep-size) { max-height: 64px; max-width: 120px; width: auto; height: auto; object-fit: cover; border-radius: 8px; border: 1px solid #eceff6; }
+.ILBody .content .table td a[href]:not(:has(.admin-action)) { font-weight: 500; }
+.ILBody .content .table td a[style*="red"], .ILBody .content .table td .readmore { color: #ff671d !important; }
+
+/* Forms */
+.ILBody .content .box .form-group { margin-bottom: 20px; }
+.ILBody .content .box label { font-size: 13px; font-weight: 600; color: #2b2f3a; margin-bottom: 7px; }
+.ILBody .content .box .astric, .ILBody .content .box label span[style*="red"] { color: #e04f1a; }
+.ILBody .content .form-control { height: 42px; border: 1px solid #dfe3ee; border-radius: 8px; box-shadow: none; padding: 9px 14px; font-size: 14px; color: #2b2f3a; transition: border-color .15s, box-shadow .15s; }
+.ILBody .content textarea.form-control { height: auto; min-height: 110px; }
+.ILBody .content select.form-control { padding-right: 30px; }
+.ILBody .content .form-control:focus { border-color: #111f90; box-shadow: 0 0 0 3px rgba(17,31,144,.12); outline: 0; }
+.ILBody .content .form-control::placeholder { color: #a3a9bb; }
+.ILBody .content input[type=file] { font-size: 13px; color: #5a6072; padding: 8px; border: 1px dashed #c9cfe0; border-radius: 8px; background: #fafbfe; width: 100%; max-width: 460px; }
+.ILBody .content input[type=file]::file-selector-button { border: 0; border-radius: 6px; background: #eef0fb; color: #111f90; font-weight: 600; padding: 7px 14px; margin-right: 12px; cursor: pointer; }
+.ILBody .content input[type=file]::file-selector-button:hover { background: #111f90; color: #fff; }
+.ILBody .content .maxheightclass, .ILBody .content #edit_image img { max-height: 160px; width: auto; margin-top: 10px; border-radius: 8px; border: 1px solid #eceff6; }
+.ILBody .cke_chrome { border: 1px solid #dfe3ee !important; border-radius: 8px; overflow: hidden; box-shadow: none !important; }
+
+/* Form actions: Back (ghost) + Save (primary), bottom bar */
+.ILBody .al-product-btn { display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #eef0f6; margin: 28px -24px -24px; padding: 16px 24px; background: #fafbfe; border-radius: 0 0 12px 12px; }
+.ILBody .al-product-btn input.al-attribute { min-width: 110px; height: 42px; border-radius: 8px; font-size: 14px; font-weight: 600; letter-spacing: .02em; margin: 0; padding: 0 22px; border: 1px solid #111f90; background: #111f90; color: #fff; box-shadow: 0 2px 6px rgba(17,31,144,.2); transition: background .15s, border-color .15s; float: none; }
+.ILBody .al-product-btn input.al-attribute:hover { background: #ff671d; border-color: #ff671d; color: #fff; }
+.ILBody .al-product-btn input.al-attribute[value="Back"] { background: #fff; color: #111f90; border-color: #dfe3ee; box-shadow: none; }
+.ILBody .al-product-btn input.al-attribute[value="Back"]:hover { background: #f1f3fa; border-color: #111f90; color: #111f90; }
+
+/* Generic buttons inside content (filters, modals) */
+.ILBody .content-wrapper .btn { border-radius: 8px; font-weight: 600; padding: 9px 18px; transition: background .15s, box-shadow .15s; }
+.ILBody .content-wrapper .btn-primary, .ILBody .content-wrapper .btn-info { background: #111f90; color: #fff; }
+.ILBody .content-wrapper .btn-primary:hover, .ILBody .content-wrapper .btn-info:hover { background: #ff671d; }
+.ILBody .content-wrapper .btn-success { background: #fff; color: #111f90; border: 1px solid #dfe3ee; }
+.ILBody .content-wrapper .btn-success:hover { background: #f1f3fa; color: #111f90; border-color: #111f90; }
+.ILBody .content-wrapper .btn-danger { background: #c62828; color: #fff; }
+.ILBody .content-wrapper .btn-danger:hover { background: #a61f1f; }
+
+/* Modal (delete confirmation) */
+.ILBody .modal-content { border: 0; border-radius: 14px; box-shadow: 0 20px 50px rgba(16,24,64,.25); }
+.ILBody .modal-body { padding: 28px 28px 12px; font-size: 15px; color: #2b2f3a; }
+.ILBody .modal-footer { border-top: 0; padding: 12px 28px 24px; }
+
+/* Footer */
+.ILBody .main-footer { background: #fff; border-top: 1px solid #e8ebf3; color: #7a8199; font-size: 13px; padding: 14px 24px; }
+.ILBody .main-footer a { color: #111f90; }
+/* Forms: a focused width on wide screens instead of fields stretched across 1300px+ */
+.ILBody .content .box.box-info { max-width: 1040px; }
+@media (max-width: 767px) {
+  .ILBody .content-wrapper > .content { padding: 12px 10px 24px; }
+  .ILBody .content-wrapper > .content-header { padding: 14px 14px 12px; }
+  .ILBody .Documents .Start_Transaction_container { margin: 0; }
+  .ILBody .Documents .Start_Transaction_container .documentsBox, .ILBody .content .box { padding: 16px; border-radius: 10px; overflow-x: auto; }
+  .ILBody .al-product-btn { margin: 22px -16px -16px; padding: 12px 16px; }
+  .ILBody .documentsBoxTopFlex .searchBox { width: 100%; }
+  .ILBody .documentsBoxTopFlex .searchBox input { width: 100% !important; }
+}
+/* Top bar stays visible while scrolling (it used to scroll away and leave a blank strip above the fixed sidebar) */
+@media (min-width: 768px) { .ILBody .main-header { position: sticky; top: 0; z-index: 1030; } }

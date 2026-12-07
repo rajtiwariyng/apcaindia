@@ -21,8 +21,9 @@
 
 
   <!-- Google Font -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,300italic,400italic,600italic">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
 <style type="text/css">
+  body, h1, h2, h3, h4, h5, h6, .btn, input { font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; }
   .z-depth-2{
     background: #fff;
         -webkit-box-shadow: 0 4px 5px 0 rgb(0 0 0 / 14%), 0 1px 10px 0 rgb(0 0 0 / 12%), 0 2px 4px -1px rgb(0 0 0 / 30%);

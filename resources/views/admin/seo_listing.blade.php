@@ -5,10 +5,9 @@
 <div class="content-wrapper moncord-navigator-main-container">
  <section class="content-header">
       <h1 class="info-box-text">{{ $pagetitle }}
-        <small>Control panel</small>
       </h1>
       <ol class="breadcrumb">
-        <li><a href="{{ url('/admin/dashboard') }}"><i class="fa fa-dashboard"></i>Admin</a></li>
+        <li><a href="{{ url('/admin/dashboard') }}"><i class="fa fa-dashboard"></i> Dashboard</a></li>
         <li class="active">{{ $pagetitle }}</li>
       </ol>
     </section>

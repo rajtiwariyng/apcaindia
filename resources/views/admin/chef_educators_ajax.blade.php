@@ -48,9 +48,9 @@
                          <td>                        
                         <div class="editDlt">                       
                           <a href="{{url('/')}}/admin/chefeducators/create/<?php echo $dataresult->uniqueid;?>" title="Edit details">
-                          <img src="{{url('/')}}/admin_assets/img/Vedit.png" alt=""></a>
+                          <i class="fa fa-pencil admin-action admin-action-edit" title="Edit"></i><span class="sr-only">Edit</span></a>
 
-                          <a href="javascript:void(0)" onclick="deletefunction('<?php echo $dataresult->uniqueid;?>')"><img src="{{url('/')}}/admin_assets/img/delete.png" alt="" title="Delete"></a>
+                          <a href="javascript:void(0)" onclick="deletefunction('<?php echo $dataresult->uniqueid;?>')"><i class="fa fa-trash-o admin-action admin-action-delete" title="Delete"></i><span class="sr-only">Delete</span></a>
                           </div>
                         </td>
                         <td>

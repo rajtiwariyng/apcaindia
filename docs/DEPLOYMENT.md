@@ -107,6 +107,11 @@ Package: `docs/deploy/build_demo_package_17.py` -> `deploy17_part1.zip` (49 file
 Verified on the demo: "Home Page" dropdown opens; Chef Educators page 2 shows rows 11–20 and "Showing 11–20 of 51" with numbered buttons; no "Total Record" line left.
 **Rollback:** copy files back from the backup, `rm -r resources/views/vendor/pagination`, `sudo -u www php artisan view:clear`.
 
+## Twelfth deployment — 2026-12-07 (admin design: top bar, grouped sidebar, font/colours/icons, premium pass)
+Package: `docs/deploy/build_demo_package_18.py` -> `deploy18_part1.zip` (52 files; manifest check 0 problems; no database change), then `public/admin_assets/css/custom.css` once more (sticky top bar). Backup: `/root/apca_backup_20261207_design/files/` (the first custom.css from deploy18 as `custom.css.deploy18`). Then `view:clear`.
+Verified on the demo: dashboard cards, Chef Educators list (navy sidebar, orange active item, icon buttons, + Add button), News form (panel, Back/Add bar), Libre Franklin font, top bar stays on scroll.
+**Rollback:** copy the files back from the backup, `sudo -u www php artisan view:clear`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

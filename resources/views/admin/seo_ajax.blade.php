@@ -32,7 +32,7 @@
                         <td>
                           <div class="editDlt">
                             <a href="{{ url('/admin/seo/create/'.$row->id) }}" title="Edit">
-                            <img src="{{ url('/') }}/admin_assets/img/Vedit.png" alt="Edit"></a>
+                            <i class="fa fa-pencil admin-action admin-action-edit" title="Edit"></i><span class="sr-only">Edit</span></a>
                           </div>
                         </td>
                       </tr>
