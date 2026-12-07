@@ -42,7 +42,7 @@ Package: `docs/deploy/build_demo_package_3.py` -> `deploy3.zip` (14 KB, **code o
 Package: `docs/deploy/build_demo_package_4.py` -> `deploy4.zip` (5 KB, code only; **no keys inside** — the owner put the `LEADSQUARED_*` values in the server `.env` himself).
 1. **Checks + backups first:** server `.env` has `LEADSQUARED_ACCESS_KEY` / `LEADSQUARED_SECRET_KEY` set (only lengths were printed), host `https://api-in21.leadsquared.com/v2/`, optional field mappings empty. Controllers backed up to `/root/apca_backup_20261207_crm/files/…`; their CR-stripped md5 matched the git baseline (`ContactusController` 0041e01c, `FooterController` d0a0e16c); the 2 new files did not exist.
 2. **Files copied** (owner `www`): `app/Services/LeadSquaredService.php` (new), `config/leadsquared.php` (new), `app/Http/Controllers/Front/ContactusController.php`, `app/Http/Controllers/Front/FooterController.php`. `php -l` OK; `config:clear` + `route:clear` as `www`; the service reports `isConfigured() = yes`; `deploy4.zip` removed.
-3. **End-to-end test (with the owner's OK):** one Apply Now submission named "TEST Claude - please delete" (`test-claude-lsq@example.com`) → HTTP 200 thank-you → saved as `contactus` id **24** → log `[LeadSquared] lead captured`, LeadSquared lead id `0b194f31-8833-4adf-843e-9d936834d4e6`, `created: true`. **Delete this test lead in LeadSquared and row 24 in admin when convenient.**
+3. **End-to-end test (with the owner's OK):** one test Apply Now submission → HTTP 200 thank-you → saved as `contactus` id **24** → log `[LeadSquared] lead captured`, LeadSquared lead id `0b194f31-8833-4adf-843e-9d936834d4e6`, `created: true`. (Test rows #24–25 and the test lead were deleted on 2026-12-07.)
 4. Observation: the demo logs as `local.INFO`, i.e. the demo `.env` has `APP_ENV=local` (see SECURITY.md #6 — check `APP_DEBUG` there).
 
 ## Fifth deployment — 2026-12-07 (LeadSquared field mapping)
@@ -50,6 +50,13 @@ Package: `docs/deploy/build_demo_package_4.py` -> `deploy4.zip` (5 KB, code only
 2. Installed the updated `app/Services/LeadSquaredService.php` (several values may share one LeadSquared field → labelled lines); `php -l` OK.
 3. Server `.env`: only the field-name lines changed — `LEADSQUARED_FIELD_PROGRAM=mx_Program`, `..._DATETIME=Notes`, `..._QUESTIONS=Notes`, `..._FORM=mx_Landing_Page` (keys untouched); `config:clear` as `www`.
 4. Verified: a second test submission (contactus #25) → `[LeadSquared] lead captured`, `created: false` (existing test lead updated, no duplicate); in LeadSquared the lead (Lead Number 407307) shows Program, Notes (date + questions) and Landing Page as expected.
+
+## Sixth deployment — 2026-12-07 (go-live blockers 1+2, Industrial Visit, missing titles)
+Package: `docs/deploy/build_demo_package_6.py` -> `deploy6.zip` (5.1 MB: 9 code files, 26 photos, `apply_seo_missing_pages.sql`).
+1. **Backups first:** `/root/apca_backup_20261207_golive/` — `files/…` (6 replaced files; CR-stripped md5 matched the git baseline: routes 2248bef4, Blogpage 3bdcaf97, Courses c87dbe82, Categories a6ece563, Footer 80229448, Sitemap 242da99a), `tbl_seo.sql` (279 rows), `env.bak` (chmod 600; contains keys — delete when done).
+2. Files copied (owner `www`), `php -l` OK; SEO SQL applied (tbl_seo 279 → 302).
+3. **`.env`: `APP_ENV=local` → `production`, `APP_DEBUG=true` → `false`**; `config:clear`, `route:clear`, `view:clear` as `www`; zip removed.
+4. Verified over HTTP: fixed routes return 200/301/404 as intended; error pages contain no stack trace; blog search returns results; new titles render; **all 290 sitemap URLs → 200**.
 
 ## State of the demo vs local (2026-11-18)
 The demo matches the local code and data except: the empty `blog/dummy-page` SEO row (still on demo) and `docs/` (not deployed). Production: untouched.
@@ -101,4 +108,14 @@ cd /www/wwwroot/demo.karmatech.in
 cp /root/apca_backup_20261207_crm2/LeadSquaredService.php app/Services/
 # and/or empty the LEADSQUARED_FIELD_* lines in .env (or restore /root/apca_backup_20261207_crm2/env.bak)
 sudo -u www php artisan config:clear
+```
+
+## Rollback — sixth deployment
+```bash
+cd /www/wwwroot/demo.karmatech.in; export MYSQL_PWD=<from .env>
+cp -r /root/apca_backup_20261207_golive/files/* .
+rm -rf resources/views/errors resources/views/aboutus/industrial-visit.blade.php
+mysql -h127.0.0.1 -u<user> sql_demo_karmatech_in < /root/apca_backup_20261207_golive/tbl_seo.sql   # back to 279 rows
+# debug back on only if needed for troubleshooting (never on production): APP_DEBUG=true in .env
+sudo -u www php artisan config:clear; sudo -u www php artisan route:clear; sudo -u www php artisan view:clear
 ```

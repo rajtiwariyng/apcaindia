@@ -1,6 +1,6 @@
 # Status — what is built, what is pending (read this first)
 
-Updated 2026-11-18. Git: branch `main` → https://github.com/rajtiwariyng/apcaindia.git. Videos (`*.mp4/*.mov/*.avi`) are **not in git** (GitHub 100 MB limit) — they exist only on disk/servers.
+Updated 2026-12-07. Git: branch `main` → https://github.com/rajtiwariyng/apcaindia.git. Videos (`*.mp4/*.mov/*.avi`) are **not in git** (GitHub 100 MB limit) — they exist only on disk/servers.
 
 ## ✅ Built and working (local)
 - **FAQ page:** 40 FAQs — the 27 missing live-site FAQs were imported as plain text on 2026-11-18 → [FAQ.md](FAQ.md). Local **and demo**.
@@ -12,6 +12,10 @@ Updated 2026-11-18. Git: branch `main` → https://github.com/rajtiwariyng/apcai
 - **Centre pages Bangalore / Gurgaon / Mumbai / Delhi** rebuilt in the new theme from the live site's content (`config/centres.php`, shared partial): intro (+video on Bangalore), detail sections, achievements, real course cards (images from Home Program), upcoming intakes, centre photo gallery, Apply Now button → modal (local only).
 - **Demo server** (https://demo.karmatech.in) is up to date with local (blog import, SEO rows, header meta, logos, FAQs, centre pages, footer) → [DEPLOYMENT.md](DEPLOYMENT.md). Production: untouched.
 - Docs (this folder).
+- **Go-live blockers 1 + 2 fixed (2026-12-07, local + demo):** demo `.env` now `APP_ENV=production` / `APP_DEBUG=false` (no stack traces on error pages); themed **404 page** and standalone **500 page** (`resources/views/errors/`); unknown blog/course/international slugs → 404; blog search works (live posts only); `/categories/*`, `/footer` → 404; `/recipes-and-inspiration` → 301 `/recipe-and-inspiration`; **Industrial Visit page built** from the live site (text + 26 photos). Every public route and all 290 sitemap URLs verified (no 500 left).
+- **Enquire Now = site form (2026-12-07, local + demo):** the APCA Malaysia Zoho popup was replaced (client chose option 1) by `footer/enquirynowpopup` — Full Name, Email, Mobile, Interested Program, Questions, consent (APCA India Privacy Policy/Terms); saved in `contactus` (page "Enquire Now") and sent to LeadSquared. Triggers: footer "Enquire Now", mobile "ENQUIRE NOW", header "Apply" on `Header::header`/`header-home` pages. Referral code and newsletter opt-in from the Zoho form were not carried over (no DB columns).
+- **Legal entity (2026-12-07, local + demo):** privacy policy + terms now name Skipping Stones Entertainment Pvt Ltd, 94, Sunview Apartment, Pocket 4, Sector 11, Dwarka, New Delhi - 110075, email info@apcaindia.com.
+- **Missing page titles added (2026-12-07, local + demo):** 18 public pages + 5 international program pages got a title + description; 3 pages got a description → [SEO.md](SEO.md).
 
 - **Blog old-URL redirects:** 13 changed slugs + blog list URLs → 301 (`config/redirects.php`, tested). Local **and demo**.
 - **Delhi page** rebuilt from live `delhi.html` (same partial/config as the other centres). Live Delhi intake dates are already in the past (copied as-is); the live Delhi photos are the Gurgaon ones. Local and demo.
@@ -20,34 +24,37 @@ Updated 2026-11-18. Git: branch `main` → https://github.com/rajtiwariyng/apcai
 ## 🟡 Started / paused
 | Item | State |
 |---|---|
-| **LeadSquared CRM** (2026-12-07) | All site forms save to the DB **and** push to LeadSquared after the response → [CRM.md](CRM.md). **Live on the demo** (keys in server `.env`; verified with a test lead). Program, preferred date, questions and form name are mapped and verified (lead 407307). Still open: choose the Lead Source for website leads (no "Website" option exists); delete the test lead (contactus #24–25); the Zoho "Enquire Now" popup is not covered. |
+| **LeadSquared CRM** (2026-12-07) | All site forms save to the DB **and** push to LeadSquared after the response → [CRM.md](CRM.md). **Live on the demo** (keys in server `.env`; verified with a test lead). Program, preferred date, questions and form name are mapped and verified (lead 407307). Still open: choose the Lead Source for website leads (no "Website" option exists); the "Enquire Now" popup is now a site form (DB + LeadSquared) since 2026-12-07. |
 | **"Apply Now"** | A modal already exists (header **Apply** button and the new city-page buttons open `#exampleModal`, posting to `contact-us/store`). Static pages `/online-registration`, `/admission`, `/program-application` also exist. **No separate `/apply-now` page** — decide whether one is wanted. |
 
 ## 🔲 Planned / not started (need owner decisions — don't assume)
 1. **Old-URL redirects for the 69 `.html` pages.** Old site: 315 URLs. Blog redirects are done (local); the `.html` pages still 404 on the new site (29 have a counterpart page, 40 have none). Needs an approved `redirect-map.csv` first.
 2. **Missing pages** (old URLs with no new page): 14 award detail pages (`award_*`, `pastry-queen`, …), 13 student profile pages (`niklesh`, `charles`, …), `events-*` (3), `malaysia`, `phillipines`, `master-class`, `degree-program`, `newsletter`, `recipe-ebooks`, `center`, `intensive-pastry`. Choose per group: redirect to nearest page vs build a real page (content from the old site).
-3. **SEO wording** for 20 public pages + 2 courses + 5 international pages + 160 blog descriptions → [SEO.md](SEO.md); and the 11 unmapped sheet rows.
+3. **SEO wording:** done for the pages (2026-12-07). Still open: 160 blog post descriptions, `news-details` (placeholder page), the 11 unmapped sheet rows → [SEO.md](SEO.md).
 4. **Fix known bugs** (below).
 5. **Sync centre config with live** when intake dates change (`config/centres.php` is static text; Mumbai's degree intake "17th Aug 2026" is already in the past — copied as-is from the live site).
-6. **Production deployment**; **git remote/push** (no remote configured); **tests** that run locally ([TESTING.md](TESTING.md)).
+6. **Production deployment** (PHP 8.2+, DB updates, `.env` with `APP_ENV=production`/`APP_DEBUG=false`, videos on server); **tests** that run locally ([TESTING.md](TESTING.md)).
+7. **Content problems found 2026-12-07 (must fix before go-live, need owner text):** placeholder "Lorem ipsum" text on `/achivements`, `/achivements-gallery`, `/news-details` and the static `/courses` page; `/about-us` and `/message-from-founder` contain "APCA Malaysia" wording (admin `tbl_pages` content); `/privacy-policy` still cites the Malaysian "Personal Data Protection Act 2010" (Indian law reference to be confirmed by the client). Company name/address on privacy + terms fixed 2026-12-07.
+8. **Form spam protection** (rate limit / CAPTCHA) — every form now also creates a LeadSquared lead.
 
 ## 🐞 Known bugs (verified)
-| # | Bug | Where |
-|---|---|---|
-| 1 | `/search-posts` → 500 (`categories` not passed to view) | BlogpageController@search |
-| 2 | Unknown `/blog/{slug}`, `/course/{slug}`, `/international-paid-internship/{slug}` → 500 (should be 404) | Blogpage/Courses controllers |
-| 3 | `/categories/*` → 500 (views + `tbl_course` table missing) — not linked anywhere | CategoriesController |
-| 4 | `/footer` → 500 (`Footer::welcome` missing); `Header::IN/MY`, `Footer::404/privacy` views missing | Header/FooterController |
-| 5 | Hidden blog posts open by URL (no status check) | blogDetails |
-| 6 | Home page loads latest blogs but shows none | `home/home.blade.php` |
-| 7 | International program SEO rows use the wrong key (`intprogram-page/…` vs real URL `international-paid-internship/…`) | tbl_seo |
-| 8 | Tests can't run locally (DB `apca_india` missing) | tests/ |
-| 9 | Admin image upload rejects WebP | ImageUploadService |
-| 10 | `/industrial-visit` and `/recipes-and-inspiration` → 500 (view files `aboutus/industrial-visit`, `aboutus/recipes-and-inspiration` missing). `industrial-visit` has an SEO row and an old URL (`pastry-culinary-institute.html`) | AboutusController |
-| 11 | Security items | [SECURITY.md](SECURITY.md) |
+| # | Bug | Where | State |
+|---|---|---|---|
+| 1 | `/search-posts` → 500 | BlogpageController@search | **Fixed 2026-12-07** (also searches live posts only) |
+| 2 | Unknown `/blog/{slug}`, `/course/{slug}`, `/international-paid-internship/{slug}` → 500 | Blogpage/Courses controllers | **Fixed 2026-12-07** (404) |
+| 3 | `/categories/*` → 500 | CategoriesController | **Fixed 2026-12-07** (404; views/table never existed) |
+| 4 | `/footer` → 500 | FooterController | **Fixed 2026-12-07** (404) |
+| 5 | Hidden blog posts open by URL (no status check) | blogDetails | open |
+| 6 | Home page loads latest blogs but shows none | `home/home.blade.php` | open |
+| 7 | International program SEO rows under the wrong key | tbl_seo | **Fixed 2026-12-07** (rows added under `international-paid-internship/<slug>`; old rows left untouched) |
+| 8 | Tests can't run locally (DB `apca_india` missing) | tests/ | open |
+| 9 | Admin image upload rejects WebP | ImageUploadService | open |
+| 10 | `/industrial-visit`, `/recipes-and-inspiration` → 500 | AboutusController | **Fixed 2026-12-07** (page built; duplicate URL redirects) |
+| 11 | Debug mode on the demo showed full stack traces | demo `.env` | **Fixed 2026-12-07** (`APP_DEBUG=false`) |
+| 12 | Security items | [SECURITY.md](SECURITY.md) | see file |
 
 ## Cleanup candidates (unused code — don't delete without approval)
 18 unreferenced views listed in [PAGES.md](PAGES.md); empty/unused tables `tbl_admin`, `tbl_manage_banner`; unused upload folders `cakefondant`, `chefs`, `homebanner`, `news`.
 
 ## Uncommitted work
-The LeadSquared integration (2026-12-07: service, config, 2 controllers, test, `docs/CRM.md`, deploy-4 builder, doc updates) is committed and pushed; the 2026-12-07 field-mapping change (service + test + docs) is **on the demo but not committed**. Anything newer is in [CHANGELOG.md](CHANGELOG.md). Commit/push/deploy only on explicit request (see `AGENTS.md`).
+None after the 2026-12-07 push (go-live fixes, Industrial Visit page, error pages, missing page titles, WhatsApp number, Enquire Now site form, legal entity, campus list). Anything newer is in [CHANGELOG.md](CHANGELOG.md). Commit/push/deploy only on explicit request (see `AGENTS.md`).

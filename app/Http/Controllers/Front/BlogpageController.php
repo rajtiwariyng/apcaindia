@@ -33,6 +33,9 @@ class BlogpageController extends Controller
     public function blogDetails(Request $request, $slug)
     {
         $blog = DB::table('tbl_blog')->where('slug', '=', $slug)->first();
+        if (! $blog) {
+            abort(404); // unknown slug: proper "not found" instead of a 500 error
+        }
         $data['placementpartners'] = DB::table('tbl_placementpartners')->orderBy('id', 'desc')->where('status', '=', 1)->get();
         $data['LatestBlogs'] = DB::table('tbl_blog')->orderBy('id', 'desc')->where('status', '=', 1)->limit(2)->get();
 
@@ -43,12 +46,22 @@ class BlogpageController extends Controller
 
     public function search(Request $request)
     {
-        $term = $request->get('term');
+        $term = trim((string) $request->get('term'));
 
-        $data['blogs'] = DB::table('tbl_blog')->where('title', 'like', '%'.$term.'%')
-            ->orWhere('blog_short_desc', 'like', '%'.$term.'%')
+        // Search live posts only (status = 1). The view also needs the category list and partners,
+        // like the blog listing (missing "categories" made this page fail with a 500 error).
+        $data['blogs'] = DB::table('tbl_blog')
+            ->where('status', '=', 1)
+            ->where(function ($q) use ($term) {
+                $q->where('title', 'like', '%'.$term.'%')
+                    ->orWhere('blog_short_desc', 'like', '%'.$term.'%')
+                    ->orWhere('description', 'like', '%'.$term.'%');
+            })
+            ->orderBy('id', 'desc')
             ->take(10)
             ->get();
+        $data['categories'] = DB::table('tbl_blog_category')->where('status', 1)->orderByDesc('id')->pluck('category_name');
+        $data['placementpartners'] = DB::table('tbl_placementpartners')->orderBy('id', 'desc')->where('status', '=', 1)->get();
 
         return view('Blogpage::blog', compact('data', 'term'));
     }
@@ -56,6 +69,9 @@ class BlogpageController extends Controller
     public function intprogrampageDetails(Request $request, $slug)
     {
         $blog = DB::table('tbl_intprogram_page')->where('slug', '=', $slug)->first();
+        if (! $blog) {
+            abort(404);
+        }
         $data['placementpartners'] = DB::table('tbl_placementpartners')->orderBy('id', 'desc')->where('status', '=', 1)->get();
 
         record_page_view($request);

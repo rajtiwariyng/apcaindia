@@ -155,7 +155,7 @@ if (count($seodata) > 0) {
 
             </li>
             <!-- <li class="d-lg-block d-none"><a class="apply-now" href="#">Apply Now</a></li> -->
-            <li class="d-lg-block"><button class="apply-now" id="zf_button_670730">Apply</button></li>
+            <li class="d-lg-block"><button class="apply-now" data-bs-toggle="modal" data-bs-target="#enquireModal">Apply</button></li>
           </ul>
         </nav>
       </div>

@@ -7,7 +7,7 @@ Added 2026-12-07 — **live on the demo** (verified end-to-end the same day; see
 |---|---|---|---|
 | Apply Now modal, appointment, campus tour, enquiry form, pay-now form, contact page (all forms that post `page_name`) | `POST /contact-us/store` → `ContactusController@submitForm` | row in `contactus` (unchanged behaviour) | lead pushed after the response |
 | Newsletter (footer) | `POST /subscribe` → `FooterController@subscribe` | row in `subscribed_user` (unchanged) | lead pushed after the response (email only; form = "Newsletter") |
-| **Enquire Now** popup | **Zoho Forms embed** (`forms.zohopublic.com/academyofpastryandculinaryarts/...`) | **not saved locally** | **not sent** — it goes to Zoho only. To include it, replace the Zoho embed with a site form (decision needed). |
+| **Enquire Now** popup (footer "Enquire Now", mobile "ENQUIRE NOW", header "Apply" on most pages) | `POST /contact-us/store` with `page_name = Enquire Now` (site form `footer/enquirynowpopup`, since 2026-12-07 — replaced the APCA Malaysia Zoho form at the client's request) | row in `contactus` | lead pushed after the response (Landing Page = "Enquire Now") |
 
 - Code: `app/Services/LeadSquaredService.php` (Lead Capture API), config `config/leadsquared.php`, keys/mapping in `.env`.
 - The CRM call runs **after the response** (`dispatch(...)->afterResponse()`), so the visitor never waits for LeadSquared, and a CRM error (missing keys, timeout, 4xx/5xx) **never loses the lead** — it is already in the database — and is only logged.
@@ -63,7 +63,7 @@ Until the keys are filled the site behaves exactly as before (database only) and
 - Tests: `tests/Feature/Front/LeadSquaredServiceTest.php` (HTTP faked; no DB, no real CRM).
 
 ## Status (2026-12-07)
-- **Demo:** active. Test lead created: contactus #24 and #25 → one LeadSquared lead, Lead Number 407307, "TEST Claude - please delete" (`test-claude-lsq@example.com`) — delete it in LeadSquared and rows 24–25 in admin.
+- **Demo:** active. The two end-to-end test submissions (DB rows #24–25 and LeadSquared lead 407307) were **deleted on 2026-12-07**.
 - **Field mapping set** on the demo and locally (table above). Verified 2026-12-07: a second test submission updated the same test lead (no duplicate) and LeadSquared shows Program = the course, Notes = preferred date + questions, Landing Page = "Apply Now", Lead Origin = API. Lead Source still unset (owner decision).
 - Local `.env` also has keys: a form submitted on localhost now creates a real lead too.
 - Production: not deployed.

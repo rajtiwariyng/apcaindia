@@ -1,4 +1,4 @@
-# Pages (public routes) — verified 2026-11-18
+# Pages (public routes) — verified 2026-11-18, updated 2026-12-07
 
 Legend — **Type**: **D** = content comes from the database (editable in admin), **S** = content is hard-coded in the Blade file (change = code edit), **D+S** = mixed. **SEO**: ✓ = `tbl_seo` row with title (+description), T = title only, ✗ = no row (tab title shows "APCA"). Every page also gets the shared header/footer, and most get a banner from `banner_videos` (admin "All Banner / Video") keyed by the last URL segment.
 
@@ -85,3 +85,15 @@ Apache's trailing-slash rule (`public/.htaccess`) 301s `/x/` to `/x` first, so o
 5. 21 public pages have no SEO row — see [SEO.md](SEO.md).
 6. `/industrial-visit` and `/recipes-and-inspiration` return 500 (view files missing).
 7. Course pages for `weeks2-intensive-bakery-program` and `weekend-part-time-pastry-program-old` have no SEO row.
+
+## Update 2026-12-07 — fixes (local + demo)
+| URL | Now |
+|---|---|
+| `/industrial-visit` | **200** — new view `aboutus/industrial-visit` (live text from `pastry-culinary-institute.html` + 26 photos in `public/assets/images/industrial-visit/`, lightbox gallery); SEO row from the sheet |
+| `/recipes-and-inspiration` | **301** → `/recipe-and-inspiration` (duplicate URL, no view) |
+| `/search-posts?term=` | **200** — searches title, short description and content of **live** posts (max 10) |
+| unknown `/blog/{slug}`, `/course/{slug}`, `/international-paid-internship/{slug}` | **404** |
+| `/categories/*`, `/{currency}/categories/*`, `/footer` | **404** (views/table never existed) |
+| any unknown URL | themed **404** page `errors/404` (site header/footer, links to Home/Courses/Blog/Contact); server errors use the standalone `errors/500` (no database) |
+Verified: all 60 public GET routes (41×200, 18×301 redirects, `/footer` 404) and all 290 sitemap URLs (200), locally and on the demo.
+Content warnings (not fixed — need the owner's text): placeholder "Lorem ipsum" on `/achivements`, `/achivements-gallery`, `/news-details`, `/courses`; Malaysian company named on `/privacy-policy`, `/terms-and-conditions`; "Malaysia" wording on `/about-us`, `/message-from-founder`.

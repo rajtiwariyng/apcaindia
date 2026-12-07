@@ -8,7 +8,7 @@
             <div class="newsletter">
               <h4 class="mb-md-7 mb-7 text-center fw-normal text-uppercase orange">Take the next step</h4>
               <div class="step-buttons justify-content-center gap-3">
-                <a href="#" class="btn" id="zf_button_670730">Enquire Now</a>
+                <a href="#" class="btn" data-bs-toggle="modal" data-bs-target="#enquireModal">Enquire Now</a>
                 <a href="{{url('/')}}/visit-the-academy" class="btn">Visit the academy</a>
               </div>
             </div>
@@ -98,10 +98,10 @@
             Copyright 2025 &copy; Academy of Pastry and Culinary Arts India
           </div>
         </div>
-        <a href="https://wa.me/60125683846" class="watsapp-footer">
+        <a href="https://wa.me/917208644195" class="watsapp-footer">
           <img src="{{url('/')}}/assets/images/wspimg.png" alt="">
         </a>
-        <a href="" class="d-md-none bg-white text-blue p-5 enquire-now-footer rounded-pill">
+        <a href="#" class="d-md-none bg-white text-blue p-5 enquire-now-footer rounded-pill" data-bs-toggle="modal" data-bs-target="#enquireModal">
           ENQUIRE NOW
         </a>
       </div>

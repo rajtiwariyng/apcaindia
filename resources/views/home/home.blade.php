@@ -301,7 +301,7 @@ $image = $data['bannervideos']->image;
                         aria-expanded="false"
                         aria-controls="collapseSeven"
                       >
-                        APCA Indonesia
+                        APCA Jakarta
                       </button>
                     </h2>
                     <div
@@ -313,6 +313,28 @@ $image = $data['bannervideos']->image;
                       <div class="accordion-body">The Flavor Bliss, Unit FB2 No. 19-20
                       Jl. Alam Sutera Boulevard, Pakulonan, Serpong Utara
                       Tangerang Selatan, Banten, 15325, Indonesia.  </div>
+                    </div>
+                  </div>
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingBali">
+                      <button
+                        class="accordion-button text-uppercase collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapseBali"
+                        aria-expanded="false"
+                        aria-controls="collapseBali"
+                      >
+                        APCA Bali
+                      </button>
+                    </h2>
+                    <div
+                      id="collapseBali"
+                      class="accordion-collapse collapse"
+                      aria-labelledby="headingBali"
+                      data-bs-parent="#accordionRight"
+                    >
+                      <div class="accordion-body">Jl. Raya Kuta No.98, Kuta, Kec. Kuta, Kabupaten Badung, Bali 80361, Indonesia</div>
                     </div>
                   </div>
                   <div class="accordion-item">
@@ -358,6 +380,29 @@ $image = $data['bannervideos']->image;
                       data-bs-parent="#accordionRight"
                     >
                       <div class="accordion-body">1 Expo Drive, #01-31 Singapore Expo, Singapore 486150</div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingChandigarh">
+                      <button
+                        class="accordion-button text-uppercase collapsed"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapseChandigarh"
+                        aria-expanded="false"
+                        aria-controls="collapseChandigarh"
+                      >
+                        APCA Chandigarh
+                      </button>
+                    </h2>
+                    <div
+                      id="collapseChandigarh"
+                      class="accordion-collapse collapse"
+                      aria-labelledby="headingChandigarh"
+                      data-bs-parent="#accordionRight"
+                    >
+                      <div class="accordion-body">555, Sector 82, JLPL Industrial Area, SAS Nagar (Mohali)</div>
                     </div>
                   </div>
 

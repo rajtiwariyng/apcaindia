@@ -22,3 +22,8 @@ Severity labels: CRITICAL / HIGH / MEDIUM / LOW. Each item was confirmed in code
 
 ## Rules when changing anything
 Never weaken a control to make a feature work; never put keys/passwords in docs, commits or chat; get approval before touching authentication.
+
+## Update 2026-12-07
+- **#6 fixed on the demo:** `.env` now `APP_ENV=production`, `APP_DEBUG=false` — verified error pages show no stack trace (0 trace markers; before: 279 on one page). Production must use the same values.
+- **#7 fixed:** unknown blog/course/international slugs now return 404 (themed page), not 500.
+- **#9 (hidden blog posts by URL)** and the others are still open.

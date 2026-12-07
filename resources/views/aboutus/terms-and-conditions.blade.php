@@ -10,13 +10,13 @@
         </div>
         
         <div class="policy-intro">
-            <p>By using this website or enrolling in any course offered by APCA Malaysia, you agree to the following terms and conditions:
+            <p>By using this website or enrolling in any course offered by APCA India, you agree to the following terms and conditions:
             </p>
         </div>
         
         <div class="policy-section">
             <h2 class="section-title1">1. General</h2>
-            <p>This website is owned and operated by Academy of Pastry and Culinary Arts Malaysia (Pastry Studio Sdn Bhd). All users must comply with the terms outlined here. If you do not agree, please refrain from using our services.
+            <p>This website is owned and operated by Academy of Pastry and Culinary Arts India (Skipping Stones Entertainment Pvt Ltd). All users must comply with the terms outlined here. If you do not agree, please refrain from using our services.
             </p>
         </div>
         
@@ -69,9 +69,9 @@
             </h2>
             <p>For inquiries regarding these terms, contact us at:
             </p>
-            <p>APCA Malaysia (Pastry Studio Sdn Bhd)
-            6, Jalan 51a/223, Seksyen 51a, 46100 Petaling Jaya, Selangor, Malaysia
-            Email: <a href="mailto:info@apcamalaysia.com" class="blue">info@apcamalaysia.com</a></p>
+            <p>APCA India (Skipping Stones Entertainment Pvt Ltd)
+            94, Sunview Apartment, Pocket 4, Sector 11, Dwarka, New Delhi - 110075
+            Email: <a href="mailto:info@apcaindia.com" class="blue">info@apcaindia.com</a></p>
             
         </div>
         </div>

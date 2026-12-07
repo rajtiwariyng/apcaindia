@@ -80,7 +80,8 @@ Route::get('awards-accolades', [AboutusController::class, 'AwardsAccolades']);
 Route::get('admission', [AboutusController::class, 'admission']);
 Route::get('career-opportunities', [AboutusController::class, 'careerOpportunities']);
 Route::get('industrial-visit', [AboutusController::class, 'industrialVisit']);
-Route::get('recipes-and-inspiration', [AboutusController::class, 'recipesAndInspiration']);
+// Duplicate legacy URL with no view (was a 500 error) -> the real page.
+Route::permanentRedirect('recipes-and-inspiration', '/recipe-and-inspiration');
 Route::get('chef-educators', [AboutusController::class, 'chefEducator']);
 Route::get('apca-alumni', [AboutusController::class, 'apcaAlumni']);
 Route::get('apca-programs', [AboutusController::class, 'apcaPrograms']);

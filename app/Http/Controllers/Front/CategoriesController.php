@@ -17,6 +17,10 @@ class CategoriesController extends Controller
 {
     public function getCategoryPage($category)
     {
+        // The Categories views and the tbl_course table do not exist in this project, so these legacy
+        // pages always failed with a 500 error. Nothing links to them; answer "not found" instead.
+        abort(404);
+
         $type = strtoupper(str_replace('-', ' ', $category));
 
         $data['testimonial'] = DB::table('tbl_testimonial')->where('status', '=', '1')->get();
@@ -28,6 +32,10 @@ class CategoriesController extends Controller
 
     public function getCategoryPageCurrency($currency, $category)
     {
+        // The Categories views and the tbl_course table do not exist in this project, so these legacy
+        // pages always failed with a 500 error. Nothing links to them; answer "not found" instead.
+        abort(404);
+
         $type = strtoupper(str_replace('-', ' ', $category));
 
         $data['testimonial'] = DB::table('tbl_testimonial')->where('status', '=', '1')->get();

@@ -10,7 +10,7 @@
         </div>
         
         <div class="policy-intro">
-            <p>At Academy of Pastry and Culinary Arts Malaysia, APCA Malaysia (Pastry Studio Sdn Bhd), we are committed to protecting your privacy. This Privacy Policy outlines how we collect, use, and safeguard your personal information when you visit our website, enroll in our programs, or engage with us online or offline.</p>
+            <p>At Academy of Pastry and Culinary Arts India, APCA India (Skipping Stones Entertainment Pvt Ltd), we are committed to protecting your privacy. This Privacy Policy outlines how we collect, use, and safeguard your personal information when you visit our website, enroll in our programs, or engage with us online or offline.</p>
         </div>
         
         <div class="policy-section">
@@ -73,9 +73,9 @@
         <div class="policy-section">
             <h2 class="section-title1">7. Contact Us</h2>
             <p>For any privacy-related concerns or requests, please contact:</p>
-            <p>APCA Malaysia (Pastry Studio Sdn Bhd)
-            6, Jalan 51a/223, Seksyen 51a, 46100 Petaling Jaya, Selangor, Malaysia
-            Email: <a href="mailto:info@apcamalaysia.com" class="blue">info@apcamalaysia.com</a></p>
+            <p>APCA India (Skipping Stones Entertainment Pvt Ltd)
+            94, Sunview Apartment, Pocket 4, Sector 11, Dwarka, New Delhi - 110075
+            Email: <a href="mailto:info@apcaindia.com" class="blue">info@apcaindia.com</a></p>
             <p>We trust that you will consent to the processing of your Personal Data. By
             providing your Personal Data to us, you declare that you have read, understood
             and accepted the statements and terms herein contained. Thanks again for

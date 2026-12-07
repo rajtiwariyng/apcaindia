@@ -17,6 +17,8 @@ class FooterController extends Controller
 {
     public function welcome()
     {
+        abort(404); // legacy /footer endpoint: the view Footer::welcome does not exist (was a 500 error)
+
         return view('Footer::welcome');
     }
 

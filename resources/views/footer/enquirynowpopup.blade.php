@@ -1,315 +1,109 @@
-<style>
+{{--
+    "Enquire Now" popup (replaces the APCA Malaysia Zoho form, 2026-12-07 — client chose "option 1").
+    Opened by any element with data-bs-toggle="modal" data-bs-target="#enquireModal"
+    (footer "Enquire Now", mobile "ENQUIRE NOW", header "Apply" on Header::header / header-home).
+    Posts to contact-us/store with page_name "Enquire Now": saved in `contactus` and sent to LeadSquared
+    (ContactusController@submitForm + App\Services\LeadSquaredService). Validation for this form:
+    full_name, email, mobile (10-15 digits), program, questions, privacy — all required.
+--}}
+<div class="modal fade" id="enquireModal" tabindex="-1" aria-labelledby="enquireModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title blue" id="enquireModalLabel">Curious about our programs? Let's chat!</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="enquireForm" novalidate>
+          @csrf
+          <input type="hidden" name="page_name" value="Enquire Now">
+          <div class="row g-4 mb-4">
+              <div class="col-md-6">
+                  <label for="enq_full_name" class="visually-hidden">Full Name</label>
+                  <input type="text" name="full_name" id="enq_full_name" class="form-control custom-input" placeholder="Full Name" autocomplete="name">
+              </div>
+              <div class="col-md-6">
+                  <label for="enq_email" class="visually-hidden">Email Address</label>
+                  <input type="email" name="email" id="enq_email" class="form-control custom-input" placeholder="Email Address" autocomplete="email">
+              </div>
+              <div class="col-md-6">
+                  <label for="enq_mobile" class="visually-hidden">Mobile Number</label>
+                  <input type="tel" name="mobile" id="enq_mobile" class="form-control custom-input" placeholder="Mobile Number" autocomplete="tel" inputmode="numeric">
+              </div>
+              <div class="col-md-6">
+                  <label for="enq_program" class="visually-hidden">Interested Program</label>
+                  <select name="program" id="enq_program" class="form-control custom-input programSelection">
+                      <option value="">Interested Program</option>
+                      <option value="Advanced Diploma in Pastry & Bakery Arts">Advanced Diploma in Pastry & Bakery Arts</option>
+                      <option value="Advanced Diploma in Culinary Arts">Advanced Diploma in Culinary Arts</option>
+                      <option value="Bachelor Degree – Full Time Course">Bachelor Degree – Full Time Course</option>
+                      <option value="Weekend Part-Time Pastry Program">Weekend Part-Time Pastry Program</option>
+                      <option value="Weekend Part-Time Culinary Program">Weekend Part-Time Culinary Program</option>
+                  </select>
+              </div>
+              <div class="col-12">
+                  <label for="enq_questions" class="visually-hidden">Your Questions</label>
+                  <textarea name="questions" id="enq_questions" rows="3" class="form-control custom-input" placeholder="Your Questions"></textarea>
+              </div>
+          </div>
 
-.zf_lB_Dimmer_670730{ 
-    position: fixed;
-    top: 0px;
-    left: 0px;
-    right: 0px;
-    bottom: 0px;
-    background: rgb(0, 0, 0);
-    opacity: 0.8;
-    z-index: 10000000;
-}
+          <div class="mb-4">
+              <div class="custom-checkbox">
+                  <input class="form-check-input" type="checkbox" name="privacy" id="enq_privacy">
+                  <label class="form-check-label" for="enq_privacy">
+                      By submitting this form, you agree to receive WhatsApp communications related to programs and events at APCA India.
+                      I have read and acknowledge APCA India's <a href="{{ url('/privacy-policy') }}" target="_blank">Privacy Policy</a>
+                      and <a href="{{ url('/terms-and-conditions') }}" target="_blank">Terms of Service</a>. *
+                  </label>
+              </div>
+          </div>
+          <div id="enqSuccessMsg" role="status" aria-live="polite"></div>
+          <div class="text-center my-8">
+              <button type="submit" class="btn blue-btn enq-submitbtn">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
 
-.zf_lB_Container_670730{
-  position: fixed;
-  background-color: white;
-  margin: 0;
-  margin-right: 0px;
-  padding: 0;
-  height: 1168px;
-  width:  70%;
-  top: 50%;
-  left: 50%;
-  margin-right: -50%;
-  transform: translate(-50%, -50%);
-  border: 7px solid none;
-  max-height: calc(100% - 60px);
-  z-index: 999999;
-  transition: height 0.5s ease;
-  outline : none;
-}
+<script>
+$(document).ready(function () {
+    $("#enquireForm").on("submit", function (e) {
+        e.preventDefault();
 
-p{
-margin-bottom: 10px;
-}
+        var form = $(this);
+        var submitBtn = form.find(".enq-submitbtn");
+        submitBtn.prop("disabled", true).text("Submitting...");
+        form.find(".error-message").remove();
+        $("#enqSuccessMsg").html("").show();
 
-.zf_lB_Wrapper_670730{
-  position: fixed;
-    top: 50%;
-    left: 50%;
-    margin-left: 0;
-    margin-top: -180px;
-    z-index: 10000001;
-}
-
-.zf_main_id_670730{
-  height: calc(100% - 0px);
-  display: flex;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.zf_lb_closeform_670730 {
-    position: absolute;
-    right: -20px;
-    background: #2f2e2e;
-    padding: 0;
-    border-radius: 50%;
-    width: 34px;
-    height: 34px;
-    top: -15px;
-    cursor: pointer;
-    border: 2px solid #d9d9d9;
-}
-.zf_lb_closeform_670730:before, .zf_lb_closeform_670730:after {
-    position: absolute;
-    left: 16px;
-    content: ' ';
-    height: 19px;
-    width: 2px;
-    top: 7px;
-    background-color: #f7f7f7;
-}
-
-.zf_lb_closeform_670730:before {
-  transform: rotate(45deg);
-}
-.zf_lb_closeform_670730:after {
-  transform: rotate(-45deg);
-} 
-
-
-
-@media screen and (min-device-width: 10px) and (max-device-width: 380px) {  
-   .zf_lB_Container_670730 {
-  width: 270px !important;
-} 
-}
-
-@media screen and (min-device-width: 360px) and (max-device-width: 480px) {  
-   .zf_lB_Container_670730 {
-  width: 350px !important;
-} 
-}
-
-@media screen and (min-device-width: 440px) and (max-device-width: 500px) {  
-   .zf_lB_Container_670730 {
-  width: 380px !important;
-} 
-}
-
-@media only screen  and (min-width:500px) and (max-width:600px)  {  
-  .zf_lB_Container_670730 {
-  width: 450px;
- }
-}
-
-@media only screen  and (min-width:601px) and (max-width:700px)  {  
-  .zf_lB_Container_670730 {
-  width: 540px;
- }
-}
-
-@media only screen  and (min-width:700px) and (max-width:800px)  { 
-.zf_lB_Container_670730 {
-  width: 650px;
- }
-}
-
-@media screen and (min-device-width: 801px) and (max-device-width: 1268px) {  
-   .zf_lB_Container_670730 {
-  width: 750px !important;
-} 
-}
-
-</style>      
-
-
-
-
-
-<script type="text/javascript">(function() {
-  try{
-
-      if( document.readyState == "complete" ){ 
-        onloadActions_670730();
-      }  else {
-          window.addEventListener('load', function (){
-            onloadActions_670730();
-          }, false);
-      }
-
-      function onloadActions_670730(){
-        constructDiv_670730();
-        
-      }
-
-      function constructDiv_670730(){
-        var iframeDiv = document.createElement("div");
-        iframeDiv.setAttribute('id','TNIcvYckBnvnBBYebQKYxoZRFU-w299wuiBDrsVzyB0_670730');
-        iframeDiv.setAttribute('class','zf_main_id_670730');
-
-        var closeFormDiv = document.createElement("div");
-        closeFormDiv.setAttribute('id','deleteform_670730');
-        closeFormDiv.setAttribute('class','zf_lb_closeform_670730');
-        closeFormDiv.setAttribute('tabindex', 0);
-        
-
-        var containerDiv = document.createElement("div");
-        containerDiv.setAttribute('id','containerDiv_670730');
-        containerDiv.setAttribute('class','zf_lB_Container_670730 ');
-        containerDiv.appendChild(iframeDiv);
-        containerDiv.appendChild(closeFormDiv);
-        
-        var wrapperDiv = document.createElement("div");
-        wrapperDiv.setAttribute('class','zf_lB_Wrapper_670730');
-        wrapperDiv.appendChild(containerDiv);
-
-
-        var dimmerDiv = document.createElement("div");
-        dimmerDiv.setAttribute('class','zf_lB_Dimmer_670730');
-        dimmerDiv.setAttribute('elname','popup_box');
-
-        var mainDiv = document.createElement("div");
-        mainDiv.setAttribute('id','formsLightBox_670730');
-        mainDiv.style.display = "none";
-        mainDiv.appendChild(wrapperDiv);
-        mainDiv.appendChild(dimmerDiv);
-
-        document.body.appendChild(mainDiv);
-
-      }
-
-      function showZForm_670730(){
-        var iframe = document.getElementById("TNIcvYckBnvnBBYebQKYxoZRFU-w299wuiBDrsVzyB0_670730").getElementsByTagName("iframe")[0];
-        if(iframe == undefined ||iframe.length == 0){
-          loadZForm_670730();
-          
-        } 
-        document.getElementById("formsLightBox_670730").style.display = "block"; 
-        document.body.style.overflow = "hidden";
-        setTimeout(function() {
-            var containerDiv = document.getElementById("containerDiv_670730");
-            containerDiv.setAttribute('tabindex', '-1');
-            containerDiv.focus();
-        }, 100);
-      }
-
-      function deleteZForm_670730() {
-        var divCont = document.getElementById("formsLightBox_670730");
-        divCont.style.display="none";
-        document.body.style.overflow = "";
-
-        var iframe = document.getElementById("TNIcvYckBnvnBBYebQKYxoZRFU-w299wuiBDrsVzyB0_670730").getElementsByTagName("iframe")[0];
-        iframe.remove();
-      }
-
-      function loadZForm_670730() {
-        var iframe = document.getElementById("TNIcvYckBnvnBBYebQKYxoZRFU-w299wuiBDrsVzyB0_670730").getElementsByTagName("iframe")[0];
-        if(iframe == undefined ||iframe.length == 0){
-          var f = document.createElement("iframe");
-          f.src = getsrcurlZForm_670730('https://forms.zohopublic.com/academyofpastryandculinaryarts/form/CuriousaboutourprogramsLetschat/formperma/TNIcvYckBnvnBBYebQKYxoZRFU-w299wuiBDrsVzyB0?zf_rszfm=1');
-            
-          f.style.border="none";
-          f.style.minWidth="100%";
-          f.style.overflow="hidden";
-          var d = document.getElementById("TNIcvYckBnvnBBYebQKYxoZRFU-w299wuiBDrsVzyB0_670730");
-          d.appendChild(f);
-
-          var deleteForm = document.getElementById("deleteform_670730");
-          deleteForm.onclick =  deleteZForm_670730;
-          deleteForm.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" || event.keyCode === 13 || event.key === " " || event.keyCode === 32) {
-              event.preventDefault();
-              deleteZForm_670730();
+        $.ajax({
+            url: "{{ route('submit.form') }}",
+            type: "POST",
+            data: new FormData(form[0]),
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                $("#enqSuccessMsg").html('<div class="alert alert-success text-center">✔ ' + response.success + '</div>');
+                form[0].reset();
+                setTimeout(function () { $("#enqSuccessMsg").fadeOut(); }, 4000);
+            },
+            error: function (xhr) {
+                if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
+                    $.each(xhr.responseJSON.errors, function (key, value) {
+                        var field = form.find("[name='" + key + "']");
+                        var target = key === "privacy" ? field.closest(".custom-checkbox") : field;
+                        target.after('<div class="error-message text-danger small mt-1">' + value[0] + '</div>');
+                    });
+                } else {
+                    $("#enqSuccessMsg").html('<div class="alert alert-danger text-center">Something went wrong. Please try again.</div>');
+                }
+            },
+            complete: function () {
+                submitBtn.prop("disabled", false).text("Submit");
             }
-          });
-
-          
-
-          window.addEventListener('message', function (){
-            var evntData = event.data;
-            if( evntData && evntData.constructor == String ){
-              var zf_ifrm_data = evntData.split("|");
-              if ( zf_ifrm_data.length == 2 || zf_ifrm_data.length == 3 ) {
-                var zf_perma = zf_ifrm_data[0];
-                var zf_ifrm_ht_nw = ( parseInt(zf_ifrm_data[1], 10) + 15 ) + "px";
-                var iframe = document.getElementById("TNIcvYckBnvnBBYebQKYxoZRFU-w299wuiBDrsVzyB0_670730").getElementsByTagName("iframe")[0];
-                if ( (iframe.src).indexOf('formperma') > 0 && (iframe.src).indexOf(zf_perma) > 0 ) {
-                  var prevIframeHeight = iframe.style.height;
-
-                  var zf_tout = false;
-                  if( zf_ifrm_data.length == 3 ) {
-                      iframe.scrollIntoView();
-                      zf_tout = true;
-                  }
-
-                  if ( prevIframeHeight != zf_ifrm_ht_nw ) {
-                    if( zf_tout ) {
-                      setTimeout(function(){
-                            iframe.style.minHeight = zf_ifrm_ht_nw;
-                        var containerDiv = document.getElementById("containerDiv_670730");
-                        containerDiv.style.height=zf_ifrm_ht_nw;
-                        },500);
-                    } else {
-                        iframe.style.minHeight = zf_ifrm_ht_nw;
-                      var containerDiv = document.getElementById("containerDiv_670730");
-                      containerDiv.style.height=zf_ifrm_ht_nw;
-                    }
-                  }
-                }
-              }
-            }
-
-          }, false);
-        }
-      }
-
-      
-
-      function getsrcurlZForm_670730(zf_src) {
-        try {
-          
-          if ( typeof ZFAdvLead !== "undefined" && typeof zfutm_zfAdvLead !== "undefined" ) {
-            for( var prmIdx = 0 ; prmIdx < ZFAdvLead.utmPNameArr.length ; prmIdx ++ ) {
-                  var utmPm = ZFAdvLead.utmPNameArr[ prmIdx ];
-                  var utmVal = zfutm_zfAdvLead.zfautm_gC_enc( ZFAdvLead.utmPNameArr[ prmIdx ] );
-                  if ( typeof utmVal !== "undefined" ) {
-                    if ( utmVal != "" ){
-                      if(zf_src.indexOf('?') > 0){
-                        zf_src = zf_src+'&'+utmPm+'='+utmVal;//No I18N
-                      }else{
-                        zf_src = zf_src+'?'+utmPm+'='+utmVal;//No I18N
-                      }
-                    }
-                  }
-                }
-          }
-
-          if ( typeof ZFLead !== "undefined" && typeof zfutm_zfLead !== "undefined" ) {
-            for( var prmIdx = 0 ; prmIdx < ZFLead.utmPNameArr.length ; prmIdx ++ ) {
-                  var utmPm = ZFLead.utmPNameArr[ prmIdx ];
-                  var utmVal = zfutm_zfLead.zfutm_gC_enc( ZFLead.utmPNameArr[ prmIdx ] );
-                  if ( typeof utmVal !== "undefined" ) {
-                    if ( utmVal != "" ){
-                      if(zf_src.indexOf('?') > 0){
-                        zf_src = zf_src+'&'+utmPm+'='+utmVal;//No I18N
-                      }else{
-                        zf_src = zf_src+'?'+utmPm+'='+utmVal;//No I18N
-                      }
-                    }
-                  }
-                }
-          }
-        }catch(e){}
-        return zf_src;
-      }
-      var buttonElem = document.getElementById("zf_button_670730");
-      buttonElem.style.display = "block";
-      buttonElem.addEventListener("click", showZForm_670730);
-    
-      
-  }catch(e){}
-})();
-</script>   
+        });
+    });
+});
+</script>

@@ -29,6 +29,9 @@ class CoursesController extends Controller
     {
         $data['banner'] = DB::table('banner_videos')->where('page', $slug)->where('status', 1)->orderBy('id', 'asc')->first();
         $course = DB::table('courses')->where('slug', '=', $slug)->first();
+        if (! $course) {
+            abort(404); // unknown course slug: "not found" instead of a 500 error
+        }
         $data['testimonial'] = DB::table('tbl_testimonial')->orderBy('id', 'desc')->where('status', '=', 1)->where('home', '=', 1)->get();
         $data['placementpartners'] = DB::table('tbl_placementpartners')->orderBy('id', 'desc')->where('status', '=', 1)->get();
         $data['chefeducators'] = DB::table('tbl_chefeducators')->orderBy('id', 'asc')->where('status', '=', 1)->get();

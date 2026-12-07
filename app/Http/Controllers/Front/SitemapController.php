@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\DB;
  * /sitemap.xml — generated from the live data, so it never goes stale.
  *
  * Lists only URLs that return 200 (verified 2026-11-18). Deliberately NOT listed: /footer, /header, /search-posts,
- * /categories/*, /blog-listing (duplicate of /blog), /news-details (unlinked), and the pages whose view files are
- * missing (500): /industrial-visit, /recipes-and-inspiration. Add them back once those pages exist. Hidden content (status != 1) is never listed.
+ * /categories/*, /blog-listing (duplicate of /blog), /news-details (placeholder text), /recipes-and-inspiration
+ * (redirects to /recipe-and-inspiration). Hidden content (status != 1) is never listed.
  */
 class SitemapController extends Controller
 {
@@ -24,7 +24,7 @@ class SitemapController extends Controller
         'admission' => '0.7', 'online-registration' => '0.7', 'program-application' => '0.6', 'program-flyers' => '0.5',
         'academic-intake-calendar' => '0.6', 'apca-programs' => '0.6', 'academy-resource' => '0.6',
         'international-paid-internship' => '0.6', 'accomodation' => '0.5', 'career' => '0.5', 'career-opportunities' => '0.5',
-        'recipe-and-inspiration' => '0.4', 'visit-the-academy' => '0.6', 'pay-now' => '0.5',
+        'industrial-visit' => '0.5', 'recipe-and-inspiration' => '0.4', 'visit-the-academy' => '0.6', 'pay-now' => '0.5',
         'privacy-policy' => '0.2', 'terms-and-conditions' => '0.2',
     ];
 
