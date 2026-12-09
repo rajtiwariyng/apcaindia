@@ -144,6 +144,17 @@ Verified: My account renders; dashboard, blog list/create (CKEditor 2), enquirie
 Note: the aaPanel "Confirm Upload" button moves with the window height; check the dialog before confirming (a first attempt did not upload).
 **Rollback:** copy files back from the backup, delete the NEW files in `/root/apca_deploy23/manifest.txt`, `view:clear && config:cache && route:cache`.
 
+## Eighteenth deployment: demo (2026-12-09), deploy24
+
+Package `docs/deploy/build_demo_package_24.py` -> `deploy24_part1.zip` (10 files). Uploaded to `/root`; the zip md5 and every server file's md5 matched git before installing.
+
+- **Files:** `responsive.css`, `style.css` (phone logo size, justified home text), 3 header templates (CSS `?v=` stamp), `footer.blade.php` (address removed), `home.blade.php` (empty LEARN MORE button removed), `program_home.blade.php` (line breaks), plus 2 new images in `public/assets/upload/homeprogram/`.
+- **Database (3 updates, by `uniqueid`, run after the files):** `tbl_homeprogram` image of `4868406f062d151` and `2568406f2aae803` -> the two new image files; duration of `2668e49b1360580` -> `PART-TIME CERTIFICATE PROGRAM`. Live needs the same 3 updates (or re-select the images in admin Home -> Programs).
+- **Backup:** `/root/apca_backup_20261209_homepage/` holds the old files (`files/`), `tbl_homeprogram_before.sql` and the zip.
+- **Rollback:** copy the files from `files/` back to the site, delete the 2 new images, restore the table with `mysql ... < tbl_homeprogram_before.sql`, then `php artisan view:clear` as `www`.
+- **Verified on demo:** footer address gone, empty LEARN MORE gone, phone logo 112x56 (ends at 65px in a 75px header), both new images load, labels correct, intro text justified.
+- **Open question:** the two Malaysia photos carry a "City & Guilds Certification" badge; not verified whether APCA India offers it.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

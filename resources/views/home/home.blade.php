@@ -82,9 +82,7 @@ $image = $data['bannervideos']->image;
                     <a href="{{url('/')}}/about-us" class="btn btn-primary see-more-btn blue-btn">EXPLORE NOW</a>
                 </div> -->
 
-                <div class=" mt-10">
-                    <a href="" class="btn btn-primary see-more-btn w-45 blue-btn">LEARN MORE</a>
-                </div>
+                {{-- 2026-12-09: "LEARN MORE" button removed (it had an empty link) --}}
             </div>
           </div>
         </div>

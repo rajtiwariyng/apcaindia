@@ -40,8 +40,8 @@ if (count($seodata) > 0) {
     <link rel="stylesheet" href="{{url('/')}}/assets/css/aos.css">
     <link rel="stylesheet" href="{{url('/')}}/assets/css/spacer.css" />
     <link rel="stylesheet" href="{{url('/')}}/assets/css/menu.css" />
-    <link rel="stylesheet" href="{{url('/')}}/assets/css/style.css" />
-    <link rel="stylesheet" href="{{url('/')}}/assets/css/responsive.css" />
+    <link rel="stylesheet" href="{{url('/')}}/assets/css/style.css?v={{ @filemtime(public_path('assets/css/style.css')) }}" />
+    <link rel="stylesheet" href="{{url('/')}}/assets/css/responsive.css?v={{ @filemtime(public_path('assets/css/responsive.css')) }}" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.min.css">
     <script src="{{url('/')}}/assets/js/jquery.min.js"></script>
 

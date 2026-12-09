@@ -3,8 +3,8 @@
     <div class="px-6 px-lg-0">
       <h2 class="section-title orange blue-md mb-5" data-aos="fade-up">APCA Programs</h2>
       <p class="section-description blue" data-aos="fade-up" data-aos-delay="300">
-        Discover our diverse programs, dive into our course offerings, <br>
-        and see how APCA can help transform your culinary <br>
+        Discover our diverse programs, dive into our course offerings, <br class="d-none d-lg-inline">
+        and see how APCA can help transform your culinary <br class="d-none d-lg-inline">
         aspirations into a rewarding career.
       </p>
     </div>

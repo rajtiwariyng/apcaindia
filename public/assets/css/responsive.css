@@ -270,6 +270,11 @@
   .header-item.item-left .logo a {
     top: 8px;
   }
+  /* 2026-12-09: the blue logo (phones/tablets) was 76px high in a 75px header, so "INDIA" touched the banner;
+     112px wide = 56px high, about 10px clear of the banner. */
+  .header-item.item-left .logo { width: 112px; }
+  .header-item.item-left .logo a { width: 112px; top: 9px; }
+  .header-item.item-left .logo img.blue-logo { width: 112px; }
   .testimonial-content {
     padding-right: 0;
   }

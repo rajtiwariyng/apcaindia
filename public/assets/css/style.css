@@ -2329,3 +2329,12 @@ footer .addr {
   .newsletter-heading { font-size: 28px; }
   .newsletter-viewer { display: none; }
 }
+
+/* 2026-12-09: home page intro (text from the admin, home slider content) is justified: both edges line up.
+   hyphens:auto (page is lang="en") stops wide word gaps on narrow phones. */
+.hero-content p {
+  text-align: justify;
+  text-justify: inter-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}

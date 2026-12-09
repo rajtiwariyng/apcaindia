@@ -26,7 +26,7 @@
                 class="img-fluid"
               />
             </div>
-            <p class="addr" style="margin-top:-10px">Plot No. 37, Phase IV, <br> Udyog Vihar, Sector 18, <br>Gurugram, Haryana 122001</p>
+            {{-- 2026-12-09: footer address removed (owner request) --}}
             <div class="social-links pt-12">
                 <a target="_blank" href="https://www.instagram.com/apca_india/" class="social-link"
                   ><img src="{{url('/')}}/assets/images/insta.svg" alt="Instagram"></a>
