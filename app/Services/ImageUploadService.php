@@ -21,19 +21,11 @@ use Illuminate\Support\Str;
  *    (starts with %PDF). A renamed non-image is refused.
  *  - The stored name is made URL-safe ("My Photo (1).JPG" -> "<uniqid>_my-photo-1.jpg").
  *  - No file chosen -> a message instead of a server error.
- *  - Large photos are made lighter after upload: wider than MAX_WIDTH px -> scaled down; JPEGs re-saved at
- *    JPEG_QUALITY (phone rotation applied first). A scaled copy is always kept; a re-compressed one only if it really is
- *    smaller; any problem keeps the original file (the upload never fails because of this step).
+ *  - Images and PDFs are stored exactly as uploaded: NO resizing and NO re-compression (owner request 2026-12-09,
+ *    image quality must not drop). An optimising step added on 2026-12-07 was removed.
  */
 class ImageUploadService
 {
-    public const MAX_WIDTH = 2000;
-
-    public const JPEG_QUALITY = 82;
-
-    /** Re-save JPEGs above this size even when they are not too wide. */
-    public const RECOMPRESS_ABOVE_BYTES = 400_000;
-
     private const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png'];
 
     /**
@@ -66,7 +58,7 @@ class ImageUploadService
 
         $filename = $this->safeName($file);
 
-        $this->moveOrOptimise($file, $subDir, $filename, 'Unable to upload image, please try again');
+        $this->moveUploaded($file, $subDir, $filename, 'Unable to upload image, please try again');
 
         return $filename;
     }
@@ -105,7 +97,7 @@ class ImageUploadService
         $filename = $this->safeName($file);
 
         if ($isImage) {
-            $this->moveOrOptimise($file, $subDir, $filename, $messages['move']);
+            $this->moveUploaded($file, $subDir, $filename, $messages['move']);
         } else {
             try {
                 $file->move(public_path('assets/upload/'.$subDir), $filename);
@@ -123,14 +115,11 @@ class ImageUploadService
      *
      * @throws ImageUploadException
      */
-    private function moveOrOptimise(UploadedFile $file, string $subDir, string $filename, string $failMessage): void
+    private function moveUploaded(UploadedFile $file, string $subDir, string $filename, string $failMessage): void
     {
         $dir = public_path('assets/upload/'.$subDir);
         if (! is_dir($dir)) {
             @mkdir($dir, 0775, true);
-        }
-        if ($this->optimise((string) $file->getRealPath(), $dir.'/'.$filename)) {
-            return;
         }
         try {
             $file->move($dir, $filename);
@@ -173,92 +162,5 @@ class ImageUploadService
         fclose($h);
 
         return str_contains($head, '%PDF');
-    }
-
-    /**
-     * Write a lighter copy of image $path to $dest. Returns false (nothing written) when it is not worth it or
-     * anything goes wrong; the caller then stores the original.
-     */
-    public function optimise(string $path, string $dest): bool
-    {
-        if (! function_exists('imagecreatetruecolor') || ! is_file($path)) {
-            return false;
-        }
-
-        try {
-            $info = @getimagesize($path);
-            if ($info === false) {
-                return false;
-            }
-            [$width, $height, $type] = $info;
-            $size = filesize($path);
-            $isJpeg = $type === IMAGETYPE_JPEG;
-            $tooWide = $width > self::MAX_WIDTH;
-
-            if (! $tooWide && ! ($isJpeg && $size > self::RECOMPRESS_ABOVE_BYTES)) {
-                return false;
-            }
-            // Without EXIF support a re-saved phone photo could end up sideways: leave JPEGs alone then.
-            if ($isJpeg && ! function_exists('exif_read_data')) {
-                return false;
-            }
-            // Guard memory: skip very large pixel counts (~40 MP).
-            if ($width * $height > 40_000_000) {
-                return false;
-            }
-
-            $image = $isJpeg ? @imagecreatefromjpeg($path) : @imagecreatefrompng($path);
-            if (! $image) {
-                return false;
-            }
-
-            if ($isJpeg) {
-                $orientation = (int) (@exif_read_data($path)['Orientation'] ?? 1);
-                $rotated = match ($orientation) {
-                    3 => imagerotate($image, 180, 0),
-                    6 => imagerotate($image, -90, 0),
-                    8 => imagerotate($image, 90, 0),
-                    default => null,
-                };
-                if ($rotated) {
-                    imagedestroy($image);
-                    $image = $rotated;
-                }
-            }
-
-            if (imagesx($image) > self::MAX_WIDTH) {
-                $newHeight = (int) round(imagesy($image) * self::MAX_WIDTH / imagesx($image));
-                $scaled = imagecreatetruecolor(self::MAX_WIDTH, $newHeight);
-                if (! $isJpeg) {
-                    imagealphablending($scaled, false);
-                    imagesavealpha($scaled, true);
-                }
-                imagecopyresampled($scaled, $image, 0, 0, 0, 0, self::MAX_WIDTH, $newHeight, imagesx($image), imagesy($image));
-                imagedestroy($image);
-                $image = $scaled;
-            } elseif (! $isJpeg) {
-                imagesavealpha($image, true);
-            }
-
-            $ok = $isJpeg ? imagejpeg($image, $dest, self::JPEG_QUALITY) : imagepng($image, $dest, 9);
-            imagedestroy($image);
-            clearstatcache(true, $dest);
-
-            // Too wide: always keep the scaled copy. Only re-compressed: keep it only if it is really smaller.
-            if ($ok && is_file($dest) && filesize($dest) > 0 && ($tooWide || filesize($dest) < $size)) {
-                return true;
-            }
-            if (is_file($dest)) {
-                @unlink($dest);
-            }
-
-            return false;
-        } catch (\Throwable $e) {
-            if (is_file($dest)) {
-                @unlink($dest);
-            }
-
-            return false;
-        }
     }
 }

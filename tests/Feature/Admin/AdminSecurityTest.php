@@ -129,15 +129,19 @@ class AdminSecurityTest extends TestCase
         @unlink(public_path('assets/upload/testimonial/'.$name));
     }
 
-    public function test_wide_photos_are_scaled_down(): void
+    public function test_photos_are_stored_exactly_as_uploaded(): void
     {
         $svc = new ImageUploadService;
-        $name = $svc->resolve(UploadedFile::fake()->image('wide.jpg', 3000, 1500), 'new', 'old', 'testimonial');
+        $file = UploadedFile::fake()->image('wide.jpg', 3000, 1500);
+        $original = file_get_contents($file->getRealPath());
+
+        $name = $svc->resolve($file, 'new', 'old', 'testimonial');
         $path = public_path('assets/upload/testimonial/'.$name);
 
+        $this->assertSame($original, file_get_contents($path), 'no resizing or re-compression');
         [$w, $h] = getimagesize($path);
-        $this->assertSame(ImageUploadService::MAX_WIDTH, $w);
-        $this->assertSame(1000, $h);
+        $this->assertSame(3000, $w);
+        $this->assertSame(1500, $h);
         @unlink($path);
     }
 }

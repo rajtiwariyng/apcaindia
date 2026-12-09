@@ -166,6 +166,15 @@ Package `docs/deploy/build_demo_package_25.py` -> `deploy25_part1.zip` (5 files)
 - **Verified on demo:** /blog shows 12 of 242 posts and "Load more" shows 12 more; 256 of 262 blog images lazy; no "Blog Image" alt; home has lazy images, footer address gone, labels correct; /admin-login and /sitemap.xml untouched; 10 public pages return 200 without errors.
 - **No image or video was compressed or resized.**
 
+## Twentieth deployment: demo (2026-12-09), deploy26
+
+Package `docs/deploy/build_demo_package_26.py` -> `deploy26_part1.zip` (1 file: `app/Services/ImageUploadService.php`). Zip md5 and the server file's md5 matched git before installing; `php -l` passed.
+
+- **What:** admin uploads are stored exactly as sent (the resize/re-compress step was removed, owner request: image quality must not drop). No database change.
+- **Demo check:** only 2 files on the demo were uploaded since 2026-12-07 with the admin naming pattern (the two Malaysia course photos, placed at full size by hand), so no demo image was optimised. /admin-login, /, /blog, /contact-us, /courses, /faq return 200.
+- **Backup:** `/root/apca_backup_20261209_uploads/` (old file + zip). **Rollback:** copy `files/.../ImageUploadService.php` back. No view/config cache change needed.
+- **Live:** include this file in the cutover; no extra step.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.
