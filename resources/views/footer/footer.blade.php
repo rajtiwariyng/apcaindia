@@ -118,6 +118,19 @@
     <script src="{{url('/')}}/assets/js/menu.js"></script>
     <script src="{{url('/')}}/assets/js/main.js"></script>
     <script>
+      // Phones: hide the floating "ENQUIRE NOW" pill while a form field is on screen, so it never covers the form.
+      (function () {
+        var pill = document.querySelector('.enquire-now-footer');
+        if (!pill || !('IntersectionObserver' in window)) { return; }
+        var visible = new Set();
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { visible.add(e.target); } else { visible.delete(e.target); } });
+          pill.classList.toggle('enquire-over-form', visible.size > 0);
+        });
+        document.querySelectorAll('form input:not([type=hidden]), form select, form textarea').forEach(function (el) { io.observe(el); });
+      })();
+    </script>
+    <script>
       window.addEventListener('load', () => {
         document.querySelector('.filter-menu').scrollLeft = 0;
       }); 

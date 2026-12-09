@@ -59,11 +59,13 @@
           <div class="col-lg-4 col-md-6 blog-item" data-category="{{ Str::slug($blog->category) }}">
             <div class="blog-card">
               <div class="blog-image">
+                @if(!empty($blog->image))
                 <img
                   src="{{url('/')}}/assets/upload/blog/{{$blog->image}}"
-                  alt="Blog Image"
+                  alt="{{ $blog->title }}"
                   class="img-fluid"
                 />
+                @endif
                 <!-- <div class="blog-overlay">
                   <button class="btn btn-light btn-sm">
                     <i class="fa-regular fa-heart"></i>
@@ -97,7 +99,30 @@
 
           <!-- Add more blog posts here -->
         </div>
+        <div class="text-center mt-8">
+          <button type="button" id="blogLoadMore" class="btn btn-primary blue-btn" style="display:none">Load more articles</button>
+        </div>
       </div>
     </section>
+    {{-- Shows the posts 12 at a time (the page used to render every post at once). Works with the category filter in main.js. --}}
+    <script>
+      (function () {
+        var STEP = 12, shown = STEP;
+        var items = Array.prototype.slice.call(document.querySelectorAll('#blogGrid .blog-item'));
+        var btn = document.getElementById('blogLoadMore');
+        if (!btn || items.length <= STEP) { return; }
+        function apply() {
+          var matching = items.filter(function (el) { return !el.classList.contains('hidden'); });
+          items.forEach(function (el) { if (el.classList.contains('hidden')) { el.style.display = 'none'; } });
+          matching.forEach(function (el, i) { el.style.display = i < shown ? 'block' : 'none'; });
+          btn.style.display = matching.length > shown ? 'inline-block' : 'none';
+        }
+        btn.addEventListener('click', function () { shown += STEP; apply(); });
+        document.querySelectorAll('.filter-btn').forEach(function (b) {
+          b.addEventListener('click', function () { shown = STEP; setTimeout(apply, 350); });
+        });
+        apply();
+      })();
+    </script>
 @include('Home::partners')
 @include('Footer::footer')

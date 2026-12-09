@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\AuthenticateAdmin;
 use App\Http\Middleware\AuthorizeAdmin;
+use App\Http\Middleware\LazyLoadImages;
 use App\Http\Middleware\ProtectPublicForm;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(append: [LazyLoadImages::class]); // public pages: lazy-load images below the fold (no quality change)
         $middleware->alias([
             'auth.admin' => AuthenticateAdmin::class,
             'form.protect' => ProtectPublicForm::class, // public form spam protection

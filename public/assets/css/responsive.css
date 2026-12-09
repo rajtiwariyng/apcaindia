@@ -674,3 +674,43 @@
     width: 130px;
   }
 }
+
+/* 2026-12-09 phone usability (no image/video quality change):
+   - form fields at least 16px, otherwise iPhones zoom the page when a field is tapped
+   - consent text no smaller than 12.5px, easier to tap checkbox and footer social icons
+   - inner-page banners (title only) are shorter, they used to fill half the screen */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="hidden"]),
+  select,
+  textarea,
+  .form-control,
+  .form-select {
+    font-size: 16px;
+  }
+  .custom-checkbox .form-check-label,
+  .custom-checkbox .form-check-label * {
+    font-size: 12.5px !important;
+    line-height: 1.45;
+  }
+  .custom-checkbox .form-check-input {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+  }
+  .footer-bottom .social-link {
+    width: 40px;
+    height: 40px;
+  }
+  .hero-banner:has(.inner-banner-content) {
+    height: 34vh;
+    min-height: 230px;
+  }
+  select.custom-input {
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: normal;
+  }
+  .enquire-now-footer.enquire-over-form {
+    display: none !important;
+  }
+}

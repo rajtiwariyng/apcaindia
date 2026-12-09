@@ -155,6 +155,17 @@ Package `docs/deploy/build_demo_package_24.py` -> `deploy24_part1.zip` (10 files
 - **Verified on demo:** footer address gone, empty LEARN MORE gone, phone logo 112x56 (ends at 65px in a 75px header), both new images load, labels correct, intro text justified.
 - **Open question:** the two Malaysia photos carry a "City & Guilds Certification" badge; not verified whether APCA India offers it.
 
+## Nineteenth deployment: demo (2026-12-09), deploy25
+
+Package `docs/deploy/build_demo_package_25.py` -> `deploy25_part1.zip` (5 files). Zip md5 and every server file's md5 matched git before installing; `php -l` passed on the PHP files.
+
+- **Files:** new `app/Http/Middleware/LazyLoadImages.php`, `bootstrap/app.php` (registers it in the `web` group), `public/assets/css/responsive.css`, `resources/views/blogpage/blog.blade.php` (Load more, alt text), `resources/views/footer/footer.blade.php` (floating ENQUIRE NOW hides over forms). Then `php artisan view:clear` as `www` (no route/config cache change needed).
+- **Database:** 1 data update by `uniqueid` (`tbl_homeprogram.duration` "9 MONTHS PROGRAM (FULL TIME)" -> "9 MONTHS PROGRAM" for `4868406f062d151`, `2568406f2aae803`). Live needs the same 2 edits (or edit in admin Home -> Programs).
+- **Backup:** `/root/apca_backup_20261209_phone/` holds the old files (`files/`), `tbl_homeprogram_before.sql` and the zip.
+- **Rollback:** copy the files from `files/` back, delete `LazyLoadImages.php`, restore the table from the SQL, `view:clear`. Note `bootstrap/app.php` must go back together with deleting the middleware, otherwise the site errors.
+- **Verified on demo:** /blog shows 12 of 242 posts and "Load more" shows 12 more; 256 of 262 blog images lazy; no "Blog Image" alt; home has lazy images, footer address gone, labels correct; /admin-login and /sitemap.xml untouched; 10 public pages return 200 without errors.
+- **No image or video was compressed or resized.**
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.
