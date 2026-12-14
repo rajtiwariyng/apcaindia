@@ -231,6 +231,14 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 - **Verified on demo:** 18 awards, 94 photos all load (63.0 MB), no lorem ipsum, viewer opens.
 - **Photos are not in git.** For the live cutover (or any new checkout) copy `public/assets/upload/achievements/` separately, from the demo server or the zips; otherwise the page shows broken images.
 
+## Twenty-seventh deployment: demo (2026-12-14), deploy33 - Achievements list page
+
+`docs/deploy/build_demo_package_33.py` -> `deploy33_part1.zip` (`achivements.blade.php`, `achivements-gallery.blade.php`). Needs deploy32 (config and photos). No database change.
+
+- **Server:** copy the two views (chown www) -> `view:clear`.
+- **Backup:** `/root/apca_backup_20261214_achlist/` (old views + zip).
+- **Verified on demo:** 18 rows, 13 "View Highlights", photos load, no lorem ipsum, a highlight link lands on that award in the gallery.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

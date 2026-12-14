@@ -5,6 +5,7 @@
     </section>
 
     <style>
+      article[id^="award-"] { scroll-margin-top: 110px; }
       .award-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
     </style>
     <section class="py-15">
@@ -12,7 +13,7 @@
         <h1 class="page-h1 orange mb-10">Awards &amp; Achievements Gallery</h1>
         {{-- Entries: config/achievements.php (copied from the live site's award pages) --}}
         @foreach(config('achievements') as $award)
-          <article class="mb-15">
+          <article class="mb-15" id="award-{{ $loop->iteration }}">
             <p class="orange fw-semibold mb-2">{{ $award['date'] }}</p>
             <h2 class="blue fs-3 fw-medium">{{ $award['title'] }}</h2>
             @foreach($award['lines'] as $line)
