@@ -14,7 +14,7 @@
               <div class="col-lg-6">
                   <div class="content-wrapper" data-aos="fade-right">
                       <h2 class="faculty-title top-banner-title">About us: APCA INDIA</h2>
-                      <p class="faculty-subtitle top-banner-subtitle">At Academy of Pastry and Culinary Arts Malaysia (APCA)</p>
+                      <p class="faculty-subtitle top-banner-subtitle">At Academy of Pastry and Culinary Arts India (APCA)</p>
                   </div>
               </div>
           </div>

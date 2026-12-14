@@ -213,6 +213,15 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 - **Verified on demo:** banners 360/480/540px at 768-990px; desktop header shade present.
 - **Live:** same file at cutover.
 
+## Twenty-fifth deployment: demo (2026-12-14), deploy31 - India wording, Accommodation spelling
+
+`docs/deploy/build_demo_package_31.py` -> `deploy31_part1.zip` (7 views + `database/schema/2026-12-14_wording.sql`). The 7 server files matched git before installing.
+
+- **Server:** copy files (chown www) -> run the SQL -> `view:clear`.
+- **Backup:** `/root/apca_backup_20261214_wording/` (old views, `tables_before.sql` = `tbl_pages` + `tbl_seo`, zip). Rollback: copy views back, restore the two tables, `view:clear`.
+- **Verified on demo:** 7 pages 200 with none of the old wording; founder heading says India.
+- **Live:** same files + SQL at cutover.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

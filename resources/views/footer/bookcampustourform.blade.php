@@ -32,7 +32,7 @@
         <div class="custom-checkbox pb-3">
             <input class="form-check-input" type="checkbox" name="privacy" required="" id="privacy">
             <label class="form-check-label" for="privacy">
-            By submitting this form, you agree to receive WhatsApp communications related to programs and events at APCA Malaysia. I have read and acknowledge APCA Malaysia's <a href="{{url('/')}}/privacy-policy">Privacy Policy</a> and <a href="{{url('/')}}/terms-and-conditions">Terms of Service</a>
+            By submitting this form, you agree to receive WhatsApp communications related to programs and events at APCA India. I have read and acknowledge APCA India's <a href="{{url('/')}}/privacy-policy">Privacy Policy</a> and <a href="{{url('/')}}/terms-and-conditions">Terms of Service</a>
             </label>
         </div>
         <div class="custom-checkbox">

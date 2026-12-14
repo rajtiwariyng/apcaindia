@@ -8,7 +8,7 @@
               <div class="col-lg-6">
                   <div class="content-wrapper" data-aos="fade-right">
                       <h1 class="page-h1 faculty-title text-uppercase">MEET our Chefs Team</h1>
-                      <p class="faculty-subtitle">Learn from a highly experienced culinary team, in state-of-the-art facilities at India, Malaysia,</p>
+                      <p class="faculty-subtitle">Learn from a highly experienced culinary team, in state-of-the-art facilities in India.</p>
                   </div>
               </div>
           </div>

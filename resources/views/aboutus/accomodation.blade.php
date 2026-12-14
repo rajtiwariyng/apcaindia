@@ -48,7 +48,7 @@
               <div class="col-lg-9">
                   <div class="content-wrapper" data-aos="fade-right">
                       <div class="banner-title-container">
-                        <h1 class="faculty-title">Accomodation</h1>
+                        <h1 class="faculty-title">Accommodation</h1>
                       </div>
                       <div class="text-white">
                         <p>
@@ -68,13 +68,13 @@
       </div>
 </section>
 
-     <!-- Accomodation -->
+     <!-- Accommodation -->
      <section>
       <div class="container">
        
           <div class="pt-md-10">
             <div class="highlight-card">
-              <h2 class="title orange fw-medium">Accomodation</h2>
+              <h2 class="title orange fw-medium">Accommodation</h2>
 
               <div class="">
                       <p>
