@@ -261,6 +261,12 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 - **Backup:** `/root/apca_backup_20261214_security/` (old `vendor/`, `bootstrap_cache/`, old files). Rollback: move the old `vendor` back, restore the two files and the cache folder, `view:clear`.
 - **Verified:** public pages 200, hidden post 404, `/admin-login` 200, no errors in the log. Not tested on demo: admin create/upload after the update.
 
+## Thirty-first deployment: demo (2026-12-14), deploy37 - admin delete buttons
+
+`docs/deploy/build_demo_package_37.py` -> `deploy37_part1.zip` (20 admin list views). Copy (chown www) -> `view:clear`. Backup `/root/apca_backup_20261214_delete/`.
+
+Verified on the demo (owner logged in): placement partner create with image upload, edit, and delete with the real button; the test entry is gone (17 partners as before). The uploaded test image `public/assets/upload/placementpartners/*_test-partner.png` is left on disk. The other 19 delete buttons use the same change but were not clicked.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

@@ -111,7 +111,7 @@ class AdminWritePathTest extends TestCase
         $this->asAdmin()->postJson('/admin/testimonial_status', ['id' => $row->uniqueid, 'status' => '0']);
         $this->assertSame('0', (string) DB::table('tbl_testimonial')->where('uniqueid', $row->uniqueid)->value('status'));
 
-        // DELETE (JSON body, as the front-end sends it)
+        // DELETE (JSON body with a JSON content type, as the admin pages send it)
         $this->asAdmin()->postJson('/admin/deletetestimonialdata', [
             'useridd' => $row->uniqueid,
             'table' => 'tbl_testimonial',
@@ -146,5 +146,19 @@ class AdminWritePathTest extends TestCase
         $this->assertFileExists($path, 'Uploaded file landed in public/assets/upload/testimonial');
 
         @unlink($path); // clean up the filesystem side effect (DB row rolls back)
+    }
+
+    /** A JSON string sent without a JSON content type arrives empty, which broke every delete button. */
+    public function test_admin_pages_send_json_bodies_with_a_json_content_type(): void
+    {
+        $checked = 0;
+        foreach (glob(resource_path('views/admin').'/*.blade.php') as $view) {
+            preg_match_all('/data\s*:\s*myJSON.*?success/s', file_get_contents($view), $calls);
+            foreach ($calls[0] as $call) {
+                $checked++;
+                $this->assertMatchesRegularExpression("/contentType\s*:\s*'application\/json'/", $call, basename($view));
+            }
+        }
+        $this->assertSame(20, $checked, 'delete calls found in the admin views');
     }
 }

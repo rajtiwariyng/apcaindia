@@ -116,7 +116,7 @@ type: 'POST',
 url: "{{url('admin/deletecategorydata')}}",
 data: myJSON,
 cache: false,
-contentType: false,
+contentType: 'application/json',
 processData: false,
 success:function(response) 
 {

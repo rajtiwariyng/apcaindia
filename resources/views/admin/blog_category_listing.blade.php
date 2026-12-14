@@ -123,7 +123,7 @@ type: 'POST',
 url: "{{url('admin/deleteblog')}}",
 data: myJSON,
 cache: false,
-contentType: false,
+contentType: 'application/json',
 processData: false,
 success:function(response) 
 {

@@ -108,7 +108,7 @@ type: 'POST',
 url: "{{url('admin/deletecoursepage')}}",
 data: myJSON,
 cache: false,
-contentType: false,
+contentType: 'application/json',
 processData: false,
 success:function(response) 
 {
