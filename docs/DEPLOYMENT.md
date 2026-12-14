@@ -285,6 +285,10 @@ Verified on the demo: banner present on `/`, `/privacy-policy`, `/courses`, `/co
 
 Verified on the demo: `/courses` and `/intensive-pastry.html` 301 to `/apca-programs` (200); unknown page 404; `/course/12-weeks-intensive-course` 200; `/courses` not in `sitemap.xml`.
 
+## Demo upload (2026-12-14): 11 missing blog images
+
+Old imported post images present locally but not on the demo (`public/assets/upload/blog/6afc5b*`, not in git). Copied as `deploy41_blogimages.zip`; 11 installed, none overwritten. Verified: all 245 blog images on `/blog` load.
+
 ## At go-live: tracking tags
 Set `GTM_ID` / `GOOGLE_ADS_ID` / `META_PIXEL_ID` in the server `.env`, then `php artisan config:cache`. Do not paste tag snippets into views: they would run before consent. If the Ads tag or Pixel is inside the GTM container, set only `GTM_ID`.
 

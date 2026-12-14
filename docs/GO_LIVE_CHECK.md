@@ -29,7 +29,7 @@
 
 | # | Kya |
 |---|---|
-| 8 | `/blog` par 11 purani images demo par nahi hain (local par `public/assets/upload/blog/6afc5b*` mein hain; upload karni hain) |
+| 8 | ~~`/blog` par 11 purani images missing~~ - demo par upload ho gayi (2026-12-14) |
 | 9 | `/course/12-weeks-intensive-course` aur 3 aur jagah `default.png` 404 (bina photo wale chef) |
 | 10 | `/international-paid-internship/france` par 1 image toot-i hai (`/kcfinder/...`) |
 | 11 | Footer "Copyright 2025" |
