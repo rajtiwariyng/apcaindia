@@ -92,8 +92,9 @@ Route::permanentRedirect('recipes-and-inspiration', '/recipe-and-inspiration');
 Route::get('chef-educators', [AboutusController::class, 'chefEducator']);
 Route::get('apca-alumni', [AboutusController::class, 'apcaAlumni']);
 Route::get('apca-programs', [AboutusController::class, 'apcaPrograms']);
-Route::get('program-flyers', [AboutusController::class, 'programFlyers']);
-Route::get('academic-intake-calendar', [AboutusController::class, 'academicIntakeCalendar']);
+// Old static pages: the flyers and intake calendar now live on Academy Resources (admin-managed).
+Route::permanentRedirect('program-flyers', '/academy-resource');
+Route::permanentRedirect('academic-intake-calendar', '/academy-resource');
 Route::get('program-application', [AboutusController::class, 'programApplication']);
 Route::get('visit-the-academy', [AboutusController::class, 'visitTheAcademy']);
 Route::get('bangalore', [AboutusController::class, 'bangalore']);

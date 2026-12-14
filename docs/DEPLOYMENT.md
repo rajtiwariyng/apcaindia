@@ -267,6 +267,12 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 
 Verified on the demo (owner logged in): placement partner create with image upload, edit, and delete with the real button; the test entry is gone (17 partners as before). The uploaded test image `public/assets/upload/placementpartners/*_test-partner.png` is left on disk. The other 19 delete buttons use the same change but were not clicked.
 
+## Thirty-second deployment: demo (2026-12-14), deploy38 - redirect old flyer and intake pages
+
+`docs/deploy/build_demo_package_38.py` -> `deploy38_part1.zip` (`routes/web.php`, `SitemapController.php`). Copy (chown www) -> `route:cache`. Backup `/root/apca_backup_20261214_redirect/`.
+
+Verified on the demo: `/program-flyers` and `/academic-intake-calendar` answer 301 to `/academy-resource`; `/academy-resource` and `/courses` 200; neither old page in `sitemap.xml`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

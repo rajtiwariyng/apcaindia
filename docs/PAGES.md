@@ -39,8 +39,8 @@ Legend — **Type**: **D** = content comes from the database (editable in admin)
 | `/admission` | `aboutus/admission` (+ `footer/apform`) | ✗ |
 | `/online-registration` | `aboutus/online-registration` (+ enquiry form) | ✓ |
 | `/program-application` | `aboutus/program-application` | ✗ |
-| `/program-flyers` | `aboutus/program-flyers` | ✗ |
-| `/academic-intake-calendar` | `aboutus/academic-intake-calendar` | ✗ (admin has "Intake Calendar" PDF module; the view reads no data — **(not verified why)**) |
+| `/program-flyers` | 301 → `/academy-resource` | – |
+| `/academic-intake-calendar` | 301 → `/academy-resource` (admin "Intake Calendar" shows there) | – |
 | `/apca-programs` | `aboutus/apca-programs` | ✗ |
 | `/achivements`, `/achivements-gallery` | `aboutus/achivements`, `achivements-gallery` | ✗ |
 | `/news`, `/news/{slug}` (`/news-details` → 301 `/news`) | `aboutus/news`, `news-details` | ✓ (dynamic, `tbl_news`) |

@@ -4,6 +4,7 @@ Newest first. **Update this file with every change** (date, what, files, impact,
 Status of every item: **L** = local only, **D** = also on demo (demo.karmatech.in), **P** = production (nothing is on production yet).
 
 ## 2026-12-14
+- **Old flyer and intake pages redirected [L + demo (deploy38)]:** `/program-flyers` and `/academic-intake-calendar` (static, unlinked) now 301 to `/academy-resource`, where the admin modules show; both removed from the sitemap. Their views and controller methods are left in place, unused.
 - **Admin delete buttons fixed [L + demo (deploy37)]:** all 20 admin list pages sent the delete request without a JSON content type, so the server received it empty and answered "Something went wrong". Found while testing on the demo. They now send `application/json`; a test guards it.
 - **Security updates [L + demo (deploy36)]:** `composer update` of Laravel (12.62.0 -> 12.77.0), symfony, guzzle, league and related packages; `composer audit` reports no advisories. Only `composer.lock` changed.
 - **Hidden blog posts [L + demo (deploy36)]:** `/blog/{slug}` now returns 404 for `status = 0` posts (test added).

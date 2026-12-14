@@ -78,4 +78,13 @@ class FrontPagesTest extends TestCase
 
         $this->get('/blog/'.$slug)->assertOk();
     }
+
+    public function test_old_flyer_and_intake_pages_redirect_to_academy_resource(): void
+    {
+        foreach (['/program-flyers', '/academic-intake-calendar'] as $old) {
+            $this->get($old)->assertStatus(301)->assertRedirect('/academy-resource');
+        }
+
+        $this->get('/sitemap.xml')->assertOk()->assertDontSee('program-flyers')->assertDontSee('academic-intake-calendar');
+    }
 }
