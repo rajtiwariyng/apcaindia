@@ -186,6 +186,16 @@ Package `docs/deploy/build_demo_package_27.py` -> `deploy27_part1.zip` (2 files:
 - **Verified on demo:** /gurgaon, /mumbai, /bangalore intake lists and the 5 course pages show the new dates; no "Fubruary" left.
 - **Live:** run the same SQL file and deploy `centres.php` (then `config:cache`) at cutover, or edit in admin Course Pages.
 
+## Twenty-second deployment: demo (2026-12-14), deploy28 - header logo, H1 headings
+
+Package `docs/deploy/build_demo_package_28.py` -> `deploy28_part1.zip` (6 files: `style.css`, the 4 centre views, `database/schema/2026-12-09_h1_titles.sql`). Zip md5 and server file md5s matched git before installing; the demo's 3 old headings were as expected (nothing edited there was overwritten).
+
+- **Server:** copy files (chown www) -> `view:clear` -> run the SQL with `--default-character-set=utf8mb4` (one heading has a curly apostrophe). No config change.
+- **Backup:** `/root/apca_backup_20261214_h1logo/` (old files, `tables_before.sql` = `courses` + `tbl_content`, zip).
+- **Rollback:** copy the old files back, `view:clear`, restore the two tables from `tables_before.sql`.
+- **Verified on demo:** all 7 pages show the new H1; logo 156x81 ending at 91px in the 98px header, plain and scrolled.
+- **Live:** same files + SQL at cutover.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.
