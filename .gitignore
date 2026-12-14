@@ -29,3 +29,5 @@ Thumbs.db
 *.MOV
 *.avi
 /docs/deploy/out/
+# Achievements gallery photos (63 MB) are kept out of git; copy them to each server
+/public/assets/upload/achievements/

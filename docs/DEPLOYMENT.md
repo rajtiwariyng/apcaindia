@@ -222,6 +222,15 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 - **Verified on demo:** 7 pages 200 with none of the old wording; founder heading says India.
 - **Live:** same files + SQL at cutover.
 
+## Twenty-sixth deployment: demo (2026-12-14), deploy32 - Achievements Gallery
+
+`docs/deploy/build_demo_package_32.py` -> `deploy32_part1..9.zip` (view, `config/achievements.php`, 94 photos). No database change.
+
+- **Server:** copy photos, config and view (chown www) -> `config:cache` -> `view:clear`.
+- **Backup:** `/root/apca_backup_20261214_gallery/` (old view + zips). Rollback: copy the view back, delete `config/achievements.php` and `public/assets/upload/achievements/`, `config:cache`, `view:clear`.
+- **Verified on demo:** 18 awards, 94 photos all load (63.0 MB), no lorem ipsum, viewer opens.
+- **Photos are not in git.** For the live cutover (or any new checkout) copy `public/assets/upload/achievements/` separately, from the demo server or the zips; otherwise the page shows broken images.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

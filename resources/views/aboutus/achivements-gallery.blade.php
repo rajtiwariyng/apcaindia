@@ -4,134 +4,33 @@
       <img src="{{url('/')}}/assets/images/blog/layer_3.jpg" alt="" class="img-fluid" />
     </section>
 
+    <style>
+      .award-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+    </style>
     <section class="py-15">
-      <div class="container px-10">
-        <div class="info-achivement">
-          <h1 class="page-h1 orange">India Pastry Cup 2023: A Journey Through Culinary
-            Artistry and Innovation in the World of Pastry</h1>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Repellendus dolorum ipsum modi a? Porro, dolores possimus. Maiores mollitia repellat exercitationem quas dolorum odit, praesentium culpa ipsam optio ipsa adipisci quae ullam quidem ipsum veniam. Ad possimus laudantium dolorum dicta quasi impedit, harum illum magnam quas rerum provident. Quaerat eaque blanditiis quam obcaecati vero. </p>
-        </div>
-        <main class="achivement-gallery pt-md-10">
-          <div class="item item-1">
-            <a href="{{url('/')}}/assets/images/achivements/rectangle_4.png" data-fancybox="gallery">
-              <img class="img" src="{{url('/')}}/assets/images/achivements/rectangle_4.png" alt="">
-            </a>
-          </div>
-          <div class="item item-2">
-            <a href="{{url('/')}}/assets/images/achivements/rectangle_4_copy.png" data-fancybox="gallery">
-              <img class="img" src="{{url('/')}}/assets/images/achivements/rectangle_4_copy.png" alt="">
-            </a>
-          </div>
-          <div class="item item-3">
-            <a href="{{url('/')}}/assets/images/achivements/rectangle_4_copy_5_2.png" data-fancybox="gallery">
-              <img class="img" src="{{url('/')}}/assets/images/achivements/rectangle_4_copy_5_2.png" alt="">
-            </a>
-          </div>
-          <div class="item item-4">
-            <a href="{{url('/')}}/assets/images/achivements/rectangle_4_copy_4.png" data-fancybox="gallery">
-              <img class="img" src="{{url('/')}}/assets/images/achivements/rectangle_4_copy_4.png" alt="">
-            </a>
-          </div>
-          <div class="item item-5">
-            <a href="{{url('/')}}/assets/images/achivements/rectangle_4_copy_5_3.png" data-fancybox="gallery">
-              <img class="img" src="{{url('/')}}/assets/images/achivements/rectangle_4_copy_5_3.png" alt="">
-            </a>
-          </div>
-          <div class="item item-6">
-            <a href="{{url('/')}}/assets/images/achivements/rectangle_4_copy_2.jpg" data-fancybox="gallery">
-              <img class="img" src="{{url('/')}}/assets/images/achivements/rectangle_4_copy_2.jpg" alt="">
-            </a>
-          </div>
-          <div class="item item-7">
-            <a href="{{url('/')}}/assets/images/achivements/rectangle_2_2.png" data-fancybox="gallery">
-              <img class="img" src="{{url('/')}}/assets/images/achivements/rectangle_2_2.png" alt="">
-            </a>
-          </div>
-          <div class="item item-8">
-            <a href="{{url('/')}}/assets/images/achivements/rectangle_4_copy_3.png" data-fancybox="gallery">
-              <img class="img" src="{{url('/')}}/assets/images/achivements/rectangle_4_copy_3.png" alt="">
-            </a>
-          </div>
-      
-        </main>
-      </div>
-      
-    </section>
-
-    <section class="partners-section">
-      <div class="container pb-15">
-        <h2 class="section-title">Placement Partners</h2>
-        <p class="section-description mb-5">
-          Lorem ipsum dolor sit amet, consectetuer<br />adipiscing elit, sed
-          diam nonummy nibh euismod.
-        </p>
-
-        <div class="position-relative partner-slider pt-10">
-          <div class="swiper partnersSwiper">
-            <div class="swiper-wrapper">
-              <!-- Partner 1 -->
-              <div class="swiper-slide">
-                <div class="partner-logo">
-                  <img
-                    src="{{url('/')}}/assets/images/home/17.png"
-                    alt="Taj Hotels"
-                    class="img-fluid"
-                  />
+      <div class="container">
+        <h1 class="page-h1 orange mb-10">Awards &amp; Achievements Gallery</h1>
+        {{-- Entries: config/achievements.php (copied from the live site's award pages) --}}
+        @foreach(config('achievements') as $award)
+          <article class="mb-15">
+            <p class="orange fw-semibold mb-2">{{ $award['date'] }}</p>
+            <h2 class="blue fs-3 fw-medium">{{ $award['title'] }}</h2>
+            @foreach($award['lines'] as $line)
+              <p class="mb-1">{{ $line }}</p>
+            @endforeach
+            <div class="row g-3 award-photos mt-3">
+              @foreach($award['photos'] as $photo)
+                <div class="col-6 col-md-4 col-lg-3">
+                  <a href="{{ url('/assets/upload/achievements/'.$photo) }}" data-fancybox="gallery" data-caption="{{ $award['title'] }}">
+                    <img src="{{ url('/assets/upload/achievements/'.$photo) }}" alt="{{ $award['title'] }}" loading="lazy">
+                  </a>
                 </div>
-              </div>
-
-              <!-- Partner 2 -->
-              <div class="swiper-slide">
-                <div class="partner-logo">
-                  <img
-                    src="{{url('/')}}/assets/images/home/18.png"
-                    alt="JW Marriott"
-                    class="img-fluid"
-                  />
-                </div>
-              </div>
-
-              <!-- Partner 3 -->
-              <div class="swiper-slide">
-                <div class="partner-logo">
-                  <img
-                    src="{{url('/')}}/assets/images/home/19.png"
-                    alt="The Leela"
-                    class="img-fluid"
-                  />
-                </div>
-              </div>
-
-              <!-- Additional partners for continuous loop -->
-              <div class="swiper-slide">
-                <div class="partner-logo">
-                  <img
-                    src="{{url('/')}}/assets/images/home/17.png"
-                    alt="The Oberoi"
-                    class="img-fluid"
-                  />
-                </div>
-              </div>
-
-              <div class="swiper-slide">
-                <div class="partner-logo">
-                  <img
-                    src="{{url('/')}}/assets/images/home/18.png"
-                    alt="ITC Hotels"
-                    class="img-fluid"
-                  />
-                </div>
-              </div>
+              @endforeach
             </div>
-          </div>
-          <!-- Navigation buttons -->
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-button-next"></div>
-        </div>
-
-        <div class="text-center mt-10">
-          <button class="btn btn-primary blue-btn">SEE MORE</button>
-        </div>
+          </article>
+        @endforeach
       </div>
     </section>
+
+    @include('Home::partners')
 @include('Footer::footer')
