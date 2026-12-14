@@ -252,6 +252,15 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 
 `docs/deploy/build_demo_package_35.py` -> `deploy35_part1.zip` (footer view only). Copy (chown www) -> `view:clear`. Backup `/root/apca_backup_20261214_footerach/`. Verified: footer link opens `/achivements` (200).
 
+## Thirtieth deployment: demo (2026-12-14), deploy36 - security updates, hidden blog fix
+
+`docs/deploy/build_demo_package_36.py` -> `deploy36_part1.zip` (`BlogpageController.php`, `composer.lock`). No database change.
+
+- **Server:** build the new `vendor/` in a staging folder (`composer install --no-dev --optimize-autoloader --no-scripts --no-plugins` with copies of `composer.json`, the new lock, `app/`, `database/`) -> swap it in -> delete `bootstrap/cache/packages.php` and `services.php` -> `package:discover`, `config:cache`, `route:cache`, `view:clear`.
+- **Changed on the demo:** Laravel 12.62.0 -> 12.77.0; dev packages (phpunit, pint, ...) are no longer installed there (46 MB instead of 83 MB).
+- **Backup:** `/root/apca_backup_20261214_security/` (old `vendor/`, `bootstrap_cache/`, old files). Rollback: move the old `vendor` back, restore the two files and the cache folder, `view:clear`.
+- **Verified:** public pages 200, hidden post 404, `/admin-login` 200, no errors in the log. Not tested on demo: admin create/upload after the update.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

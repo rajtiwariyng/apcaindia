@@ -1,169 +1,102 @@
-# APCA Chef — Laravel 12 deployment & cutover guide
+# APCA India — production cutover plan (rewritten 2026-12-14)
 
-This is the Laravel 12 rebuild of the legacy Laravel 7 site, pointed at the
-**same `apca_india` database** (same tables, no migrations run on prod). The goal
-of cutover is to replace the old app with this one **without data loss** and with
-an **instant rollback** path.
+Replaces the current **www.apcaindia.com** with this Laravel 12 app. Demo deployment history is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md); open blockers are in [docs/GO_LIVE_CHECK.md](docs/GO_LIVE_CHECK.md).
 
-> Nothing in this guide changes the database. The schema is shared and untouched.
+The earlier version of this file assumed the live site was a Laravel 7 app on the same database (domain `apcachef.com`). That does not match what is live today, so it was replaced.
 
----
+## 1. What is live today (seen from outside, 2026-12-14)
 
-## 0. Hard prerequisite: PHP version
+| Item | Finding |
+|---|---|
+| Site | Static `.html` pages at the root; forms post to `process.php`, `process1.php`, `sendtoairpay.php` |
+| Blog | WordPress in `/blog/` |
+| Ad landing pages | `/brand-lp/`, `/pastry-intake-mum/`, `/pastry-diploma-ggn/` (forms post to `save_details.php`) |
+| Proxy | Cloudflare; `apcaindia.com` 301s to `www` |
+| Server | **Not verified**: host, panel, PHP version, database, mail, cron, backups |
 
-**Laravel 12 requires PHP 8.2+.** Your production server currently runs
-**PHP 8.0** (`.htaccess` → `AddHandler application/x-httpd-ea-php80`). You must
-raise it before this app will run:
+So the new site does **not** share a database with the live one. The data comes from the **demo database**, and rollback means putting the old files back.
 
-- cPanel → **MultiPHP Manager** → set the domain to **PHP 8.2 or 8.3**.
-- Ensure these extensions are enabled (cPanel → *Select PHP Version → Extensions*):
-  `pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, json, bcmath, fileinfo, curl`.
-- Verify on the server: `php -v` shows 8.2/8.3.
+## 2. Decide before the date (owner / client)
 
-The legacy L7 app does **not** run on 8.2+, so the old and new apps cannot share
-one PHP setting. Use a staging subdomain (below) on 8.2 while the live domain
-stays on 8.0 until the moment of cutover.
+- [ ] Which server will run the new site (PHP **8.2+**, MySQL/MariaDB, Apache with `mod_rewrite`), and who has access.
+- [ ] Tracking: GTM `GTM-MWR3ZHHQ`, Google Ads `AW-740285614`, FB Pixel `533907317002969`, Google/Facebook verification tags.
+- [ ] Ad landing pages: keep or drop.
+- [ ] Online payment (Airpay): needed or not.
+- [ ] Corrected text: intake dates, `/courses`, intake calendar, privacy policy.
+- [ ] Where the old WordPress admin's content work moves to (new posts go into the new admin from cutover day).
 
----
+## 3. Server requirements
 
-## 1. Build the release
+- PHP 8.2+ with `pdo_mysql, mbstring, openssl, tokenizer, xml, ctype, json, bcmath, fileinfo, curl, gd`.
+- Composer 2 (or upload a `vendor/` built from `composer.lock` with `--no-dev`).
+- Disk: uploads are about 920 MB today (`bannervideo` alone 444 MB), `vendor/` about 66 MB, plus backups.
+- Document root = the app's `public/` folder. The app folder, `.env` and `storage/` stay outside the web root.
 
-On the server (or build locally and upload, excluding `vendor/`):
+## 4. Files that are NOT in git (copy them separately)
 
-```bash
-composer install --no-dev --optimize-autoloader
-cp .env.example .env          # then edit .env (see §2)
-php artisan key:generate
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-```
+| What | From |
+|---|---|
+| `public/assets/upload/` (images, PDFs, banner videos, blog and achievement photos) | demo server |
+| `.env` | written on the server, never copied from local |
+| `/blog/wp-content/uploads/2023/07/India6-1-1024x684.jpg` | live server; 2 blog posts (ids 292, 347) point into `wp-content`. Keep that file at the same path, or edit the posts |
+| Landing page folders, if kept | live server, into `public/` under the same names |
 
-All three caches are verified to build cleanly (no closure routes).
+## 5. Preparation (days before, no effect on live)
 
----
-
-## 2. Configure `.env`
-
-Copy from `.env.example` and set, at minimum:
+1. Full backup of the live site: all files (including `/blog` and the landing pages) **and** the WordPress database. Download a copy off the server.
+2. Set up the new app on the server under a temporary host name, protected by password or IP:
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   php artisan key:generate        # after creating .env
+   php artisan config:cache && php artisan route:cache && php artisan view:cache
+   ```
+3. Export the demo database and import it. Before the import or right after, remove test enquiries, test subscribers and test page views (check each row first; do not bulk delete blindly).
+4. Copy the files from §4. Make `storage/`, `bootstrap/cache/` and `public/assets/upload/` writable by the web user.
+5. `.env`:
 
 | Key | Value |
 |---|---|
-| `APP_ENV` | `production` |
-| `APP_DEBUG` | `false`  ← **must** be false in prod |
-| `APP_KEY` | generated via `php artisan key:generate` |
-| `APP_URL` | `https://apcachef.com` |
-| `DB_DATABASE` | `apca_india` (unchanged) |
-| `DB_USERNAME` / `DB_PASSWORD` | the production DB credentials |
-| `SESSION_DRIVER` | `file` (matches legacy; no new tables) |
-| `CACHE_STORE` | `file` |
-| `QUEUE_CONNECTION` | `sync` |
-| `MAIL_*` | real SMTP (contact form / newsletter) |
+| `APP_ENV` / `APP_DEBUG` | `production` / `false` |
+| `APP_URL` | `https://www.apcaindia.com` |
+| `DB_*` | the new database and its own user |
+| `SESSION_DRIVER` / `CACHE_STORE` / `QUEUE_CONNECTION` | `file` / `file` / `sync` |
+| `SESSION_SECURE_COOKIE` | `true` |
+| `LOG_LEVEL` | `error` |
+| `LEADSQUARED_*` | copy the values from the demo `.env` on the server ([docs/CRM.md](docs/CRM.md)) |
+| `MAIL_*` | only needed if e-mail is added; no form sends e-mail today |
 
----
+6. Block PHP execution inside `public/assets/upload/` (server config).
+7. Test on the temporary host: home, courses, the four centres, blog list and one post, `/achivements`, one form (lead in admin **and** LeadSquared), admin login, one create/edit/delete, one image upload, `/sitemap.xml`, a few old `.html` URLs, a bad URL (themed 404, no stack trace).
 
-## 3. Document root (important on cPanel)
+## 6. Cutover day
 
-Laravel serves from the **`public/`** directory, but the legacy app served from
-the project root. Pick one:
+Pick a low-traffic hour. Freeze content changes on live and demo first.
 
-- **Preferred:** point the domain's document root at `.../apcachef-l12/public`
-  (cPanel → *Domains* → edit the document root). Cleanest and most secure.
-- **If you cannot change the doc root:** place the app folder **outside**
-  `public_html`, then move the **contents** of `public/` into `public_html` and
-  edit the two paths in `public_html/index.php`:
-  ```php
-  require __DIR__.'/../apcachef-l12/vendor/autoload.php';
-  $app = require_once __DIR__.'/../apcachef-l12/bootstrap/app.php';
-  ```
-  Keep `storage/`, `bootstrap/`, `.env` etc. **outside** the web root.
+1. Take a fresh live backup.
+2. Copy anything added since preparation (new live blog posts, new demo content/uploads).
+3. Point the `www.apcaindia.com` document root at the new `public/`. The old WordPress `/blog` folder must **not** be inside the new document root (except the one image in §4), or WordPress will answer `/blog` instead of Laravel.
+4. Set the real `APP_URL`, then `config:cache`, `route:cache`, `view:clear`.
+5. Cloudflare: purge the cache; turn **Rocket Loader off** (the live pages show it is on; it can break the site's scripts).
+6. Check the visitor IP reaches PHP (see §8, item 1).
+7. Run the §5.7 test on the real domain. Send one real test lead with the owner's agreement, then remove it.
+8. Submit `https://www.apcaindia.com/sitemap.xml` in Search Console.
 
----
+## 7. Rollback
 
-## 4. Carry over the uploaded media (REQUIRED)
+Point the document root back to the old site folder and purge Cloudflare. The old files and WordPress database are untouched, so this takes minutes. Leads received on the new site stay in the new database: export them before or after rolling back.
 
-User-uploaded images/PDFs/videos live in **`public/assets/upload/`** and are
-**git-ignored** (they are data, not code). Copy them from the live server's
-legacy app into this app before cutover:
+Roll back if: forms do not save, admin login fails, or key pages return 500 and cannot be fixed within 30 minutes.
 
-```
-legacy:  <site>/public/assets/upload/   ->   apcachef-l12/public/assets/upload/
-```
+## 8. Checks that depend on the live server
 
-Subfolders in use: `blog, category, testimonial, gallery, photogallery,
-placementpartners, supportingbrands, alumni, chefeducators, homeprogram,
-homeslider, studentsection, bannervideo, pages, pdf, coursepage, coursemodule,
-intprogram, intprogram_page`.
+1. **Visitor IP behind Cloudflare.** The app has no trusted-proxy setting. If the server does not restore the real IP (`mod_remoteip` / `CF-Connecting-IP`), all visitors share a few Cloudflare IPs, and the form limit (10 posts per 10 minutes per IP) and admin lockout would hit real users. Verify by looking at the IP stored in `page_views`.
+2. `/blog/<slug>/` (trailing slash, the old WordPress form) must 301 to `/blog/<slug>`.
+3. HTTPS redirect and `apcaindia.com` -> `www` still work.
+4. Add security headers (HSTS, `X-Frame-Options`, `X-Content-Type-Options`).
+5. Set up a daily database + uploads backup.
 
-Ensure `storage/` and `bootstrap/cache/` are writable by the web user, and that
-`public/assets/upload/` stays writable (admin uploads write there).
+## 9. First week
 
----
-
-## 5. Cutover sequence (with instant rollback)
-
-1. **Backup**: `mysqldump apca_india > backup.sql` + archive the legacy app dir
-   and `public/assets/upload`.
-2. **Stage**: deploy this app to a subdomain (e.g. `beta.apcachef.com`) on PHP
-   8.2, `.env` pointing at a **copy** of `apca_india`. Smoke-test: log in, open
-   each admin list, create/edit one record, submit the contact form, load the
-   home page and a few public pages.
-3. **Go live**: when satisfied, point the production document root at this app's
-   `public/` (or do the `index.php` swap from §3), set `.env` to the **real**
-   `apca_india`, and re-run the three `artisan *:cache` commands.
-4. **Verify** on the live domain (see §7).
-5. **Rollback (if needed)**: point the document root back at the legacy app.
-   Because **no migrations were run** and the schema is unchanged, rollback is
-   immediate and lossless.
-
----
-
-## 6. md5 → bcrypt password migration (separate, opt-in)
-
-Admin login currently authenticates against `users.password` using **`md5()`**
-(ported verbatim so login keeps working). md5 is insecure. Recommended phased,
-zero-lockout migration — **not yet applied; do on your go-ahead**:
-
-1. On a successful **md5** login, transparently re-hash and store bcrypt:
-   ```php
-   // in Admin\AuthController::loginCheck(), after fetching $user
-   if (Hash::check($password, $user->password)) {
-       // already bcrypt — ok
-   } elseif ($user->password === md5($password)) {
-       DB::table('users')->where('id', $user->id)
-         ->update(['password' => Hash::make($password)]); // upgrade in place
-   } else {
-       return /* invalid credentials */;
-   }
-   ```
-2. After all active admins have logged in once (passwords upgraded), remove the
-   md5 branch entirely.
-
-This changes stored `users.password` values, so it needs your explicit approval
-and a DB backup first.
-
----
-
-## 7. Post-deploy checklist
-
-- [ ] `https://apcachef.com/` loads (home page) with images.
-- [ ] `/admin-login` → log in → dashboard counts render.
-- [ ] One admin **create + edit + status-toggle + delete** works (writes verified).
-- [ ] An image **upload** succeeds and the file appears under `public/assets/upload/`.
-- [ ] Contact form submits (`/contact-us`) and a row lands in `contactus`.
-- [ ] Newsletter subscribe works (confirm the form's POST URL — see §8).
-- [ ] `APP_DEBUG=false`; hitting a bad URL shows a generic 404, not a stack trace.
-- [ ] Apply `database/performance/recommended_indexes.sql` (reviewed) on the DB.
-
----
-
-## 8. Known follow-ups before / around go-live
-
-- **Newsletter POST URL**: the subscribe route is `/subscribe` here; confirm the
-  front-end JS posts there (or tell us the real path) and adjust.
-- **Category pages**: `Category` admin + `Categories` front query
-  `tbl_course_category` / `tbl_course`, which are **absent locally**. Provide the
-  production schema for those tables (and add migrations) before relying on them.
-- **Orphan legacy features** (SEO admin, subscriber list, banner manager) were
-  unrouted/dead in the legacy app and were not ported — tell us if any should be
-  rebuilt.
+- Watch `storage/logs/laravel.log` and the web server's 404 log; add redirects in `config/redirects.php`.
+- Compare enquiry volume with the previous week.
+- Keep the old site backup for at least 30 days.

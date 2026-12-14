@@ -32,9 +32,9 @@ class BlogpageController extends Controller
 
     public function blogDetails(Request $request, $slug)
     {
-        $blog = DB::table('tbl_blog')->where('slug', '=', $slug)->first();
+        $blog = DB::table('tbl_blog')->where('slug', '=', $slug)->where('status', '=', 1)->first();
         if (! $blog) {
-            abort(404); // unknown slug: proper "not found" instead of a 500 error
+            abort(404); // unknown or hidden post: proper "not found" instead of a 500 error
         }
         $data['placementpartners'] = DB::table('tbl_placementpartners')->orderBy('id', 'desc')->where('status', '=', 1)->get();
         $data['LatestBlogs'] = DB::table('tbl_blog')->orderBy('id', 'desc')->where('status', '=', 1)->limit(2)->get();

@@ -45,7 +45,7 @@ Updated 2026-12-07. Git: branch `main` → https://github.com/rajtiwariyng/apcai
 | 2 | Unknown `/blog/{slug}`, `/course/{slug}`, `/international-paid-internship/{slug}` → 500 | Blogpage/Courses controllers | **Fixed 2026-12-07** (404) |
 | 3 | `/categories/*` → 500 | CategoriesController | **Fixed 2026-12-07** (404; views/table never existed) |
 | 4 | `/footer` → 500 | FooterController | **Fixed 2026-12-07** (404) |
-| 5 | Hidden blog posts open by URL (no status check) | blogDetails | open |
+| 5 | Hidden blog posts open by URL (no status check) | blogDetails | **Fixed 2026-12-14** (404) |
 | 6 | Home page loads latest blogs but shows none | `home/home.blade.php` | open |
 | 7 | International program SEO rows under the wrong key | tbl_seo | **Fixed 2026-12-07** (rows added under `international-paid-internship/<slug>`; old rows left untouched) |
 | 8 | Tests can't run locally (DB `apca_india` missing) | tests/ | **fixed 2026-12-07** — tests use the local DB from `.env` (see TESTING.md) |

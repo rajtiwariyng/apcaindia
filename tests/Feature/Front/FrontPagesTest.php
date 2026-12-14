@@ -66,4 +66,16 @@ class FrontPagesTest extends TestCase
             $this->get('/blog/'.$slug)->assertOk();
         }
     }
+
+    public function test_hidden_blog_post_is_not_reachable_by_url(): void
+    {
+        $slug = 'hidden-post-'.uniqid();
+        DB::table('tbl_blog')->insert(['uniqueid' => $slug, 'title' => 'Hidden post', 'slug' => $slug, 'status' => 0]);
+
+        $this->get('/blog/'.$slug)->assertNotFound();
+
+        DB::table('tbl_blog')->where('slug', $slug)->update(['status' => 1]);
+
+        $this->get('/blog/'.$slug)->assertOk();
+    }
 }
