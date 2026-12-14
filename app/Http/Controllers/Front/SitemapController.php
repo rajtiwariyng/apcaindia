@@ -17,7 +17,7 @@ class SitemapController extends Controller
     /** Static public pages (path => priority). */
     private const STATIC_PAGES = [
         '' => '1.0',
-        'courses' => '0.8', 'bangalore' => '0.9', 'gurgaon' => '0.9', 'mumbai' => '0.9', 'delhi' => '0.9',
+        'bangalore' => '0.9', 'gurgaon' => '0.9', 'mumbai' => '0.9', 'delhi' => '0.9',
         'about-us' => '0.7', 'faculty' => '0.6', 'chef-educators' => '0.7', 'apca-alumni' => '0.6',
         'awards-accolades' => '0.6', 'message-from-founder' => '0.5', 'achivements' => '0.5', 'achivements-gallery' => '0.4',
         'gallery' => '0.6', 'news' => '0.5', 'newsletter' => '0.4', 'blog' => '0.8', 'faq' => '0.7', 'contact-us' => '0.8',

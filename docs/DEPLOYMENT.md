@@ -279,6 +279,12 @@ Verified on the demo: `/program-flyers` and `/academic-intake-calendar` answer 3
 
 Verified on the demo: banner present on `/`, `/privacy-policy`, `/courses`, `/contact-us` (200); policy shows the DPDP Act and no 2010 Act. No tracking IDs are set on the demo. Accept/Reject behaviour was tested locally.
 
+## Thirty-fourth deployment: demo (2026-12-14), deploy40 - remove the /courses mock-up
+
+`docs/deploy/build_demo_package_40.py` -> `deploy40_part1.zip` (5 changed files; `delete.txt` lists the two `courses.blade.php` views). Copy (chown www); move the two views into the backup folder -> `config:cache` + `route:cache` + `view:clear`. Backup `/root/apca_backup_20261214_courses/`.
+
+Verified on the demo: `/courses` and `/intensive-pastry.html` 301 to `/apca-programs` (200); unknown page 404; `/course/12-weeks-intensive-course` 200; `/courses` not in `sitemap.xml`.
+
 ## At go-live: tracking tags
 Set `GTM_ID` / `GOOGLE_ADS_ID` / `META_PIXEL_ID` in the server `.env`, then `php artisan config:cache`. Do not paste tag snippets into views: they would run before consent. If the Ads tag or Pixel is inside the GTM container, set only `GTM_ID`.
 

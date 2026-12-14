@@ -65,8 +65,8 @@ return [
         'culinary-part-time.html' => '/course/weekend-part-time-culinary-program',
         '12-wk-intensive-course.html' => '/course/12-weeks-intensive-course',
         'eggless.html' => '/course/eggless-6-week-certificate',
-        'intensive-pastry.html' => '/courses',          // 6-week intensive pastry: no longer offered
-        'master-class.html' => '/courses',              // 2023 master class
+        'intensive-pastry.html' => '/apca-programs',    // 6-week intensive pastry: no longer offered
+        'master-class.html' => '/apca-programs',        // 2023 master class
 
         // About / info pages
         'chefs.html' => '/chef-educators',

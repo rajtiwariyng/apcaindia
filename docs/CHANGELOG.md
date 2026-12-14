@@ -4,6 +4,7 @@ Newest first. **Update this file with every change** (date, what, files, impact,
 Status of every item: **L** = local only, **D** = also on demo (demo.karmatech.in), **P** = production (nothing is on production yet).
 
 ## 2026-12-14
+- **`/courses` mock-up removed [L + demo (deploy40)]:** the page was an unfinished design (Lorem ipsum, dummy quote, dead form). Deleted its views and controller method; `/courses` now 301s to `/apca-programs` (old `.html` redirects, 404 page button and sitemap updated).
 - **Cookie banner [L + demo (deploy39)]:** Accept / Reject banner on every page with a footer, plus a "Cookie Settings" footer link (`footer/cookie-consent`). Choice kept 180 days in the `apca_consent` cookie. Tracking tags (`config/tracking.php`, `.env` `GTM_ID`, `GOOGLE_ADS_ID`, `META_PIXEL_ID`) load only after Accept; all three are empty, so nothing is tracked yet. Google Maps / YouTube embeds are not held back.
 - **Privacy policy [L + demo (deploy39)]:** removed the Malaysian "Personal Data Protection Act 2010" reference (now India's DPDP Act, 2023), added access/correction/erasure, service providers and cookie types; dated 14 December 2026. Terms had no Malaysian references and are unchanged. Wording needs the client's legal review.
 - **Old flyer and intake pages redirected [L + demo (deploy38)]:** `/program-flyers` and `/academic-intake-calendar` (static, unlinked) now 301 to `/academy-resource`, where the admin modules show; both removed from the sitemap. Their views and controller methods are left in place, unused.

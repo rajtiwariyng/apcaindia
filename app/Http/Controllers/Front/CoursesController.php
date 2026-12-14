@@ -16,15 +16,6 @@ use Illuminate\Support\Facades\DB;
  */
 class CoursesController extends Controller
 {
-    public function courses()
-    {
-        $data['testimonial'] = DB::table('tbl_testimonial')->orderBy('id', 'desc')->where('status', '=', 1)->where('home', '=', 1)->get();
-        $data['placementpartners'] = DB::table('tbl_placementpartners')->orderBy('id', 'desc')->where('status', '=', 1)->get();
-        $data['chefeducators'] = DB::table('tbl_chefeducators')->orderBy('id', 'asc')->where('status', '=', 1)->get();
-
-        return view('Courses::courses', compact('data'));
-    }
-
     public function courseDetails(Request $request, $slug)
     {
         $data['banner'] = DB::table('banner_videos')->where('page', $slug)->where('status', 1)->orderBy('id', 'asc')->first();

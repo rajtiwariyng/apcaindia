@@ -6,7 +6,7 @@ Legend — **Type**: **D** = content comes from the database (editable in admin)
 | URL | Controller@method | View | Data tables | Type | SEO |
 |---|---|---|---|---|---|
 | `/` | HomeController@home | `home/home` (+ includes `program_home`, `testimonials_home`, `partners`, `faqs_home`) | banner_videos, tbl_content, tbl_faqs (home=1), tbl_homeprogram, tbl_homeslider, tbl_placementpartners, tbl_testimonial (home=1). The controller also loads the latest 3 `tbl_blog` posts but **the home view has no blog block** (`home/bloghome` is unused). | D | ✓ |
-| `/courses` | CoursesController@courses | `courses/courses` | The controller loads tbl_chefeducators, tbl_placementpartners, tbl_testimonial, but the view contains **no `$data` / `@foreach` at all** (verified: 0 uses) — it is fully static markup | S | ✗ |
+| `/courses` | 301 → `/apca-programs` (old design mock-up removed 2026-12-14) | – | – |
 | `/course/{slug}` | CoursesController@courseDetails | `courses/course-details` | courses, course_modules, banner_videos, tbl_chefeducators, tbl_homeslider (student), tbl_pdf, tbl_placementpartners, tbl_testimonial | D | ✓ for 7 of 9 courses |
 | `/track-pdf-download/{id}` | CoursesController@download | — (file download, increments count) | tbl_pdf | D | — |
 | `/blog` (`/blog-listing`) | BlogpageController@blog | `blogpage/blog` | banner_videos, tbl_blog (status=1), tbl_blog_category, tbl_placementpartners | D | ✓ |
@@ -65,7 +65,7 @@ Legend — **Type**: **D** = content comes from the database (editable in admin)
 | `/storage/{path}` | 403 (storage link route) |
 
 ## Views that exist but are never used (verified by cross-referencing controllers + includes)
-`aboutus/about-us`, `aboutus/blog`, `aboutus/blog-details`, `aboutus/courses`, `courses/advanced-diploma-dual-program`, `courses/advanced-diploma-in-culinary-arts`, `courses/advanced-diploma-in-pastry-bakery-arts`, `courses/asia-pastry-forum`, `courses/days-24-intensive-pastry-program`, `courses/weekend-part-time-pastry-program`, `courses/weeks2-intensive-bakery-program`, `courses/weeks2-intensive-chocolate-program`, `header/header-home`, `home/bloghome`, `welcome`, `admin/categorycreate`, `admin/categorylisting`, `admin/contactuspage`.
+`aboutus/about-us`, `aboutus/blog`, `aboutus/blog-details`, `courses/advanced-diploma-dual-program`, `courses/advanced-diploma-in-culinary-arts`, `courses/advanced-diploma-in-pastry-bakery-arts`, `courses/asia-pastry-forum`, `courses/days-24-intensive-pastry-program`, `courses/weekend-part-time-pastry-program`, `courses/weeks2-intensive-bakery-program`, `courses/weeks2-intensive-chocolate-program`, `header/header-home`, `home/bloghome`, `welcome`, `admin/categorycreate`, `admin/categorylisting`, `admin/contactuspage`.
 `aboutus/about-us` itself is unused, but it is the only file that includes `Footer::bloghome` (which does not exist) — another sign it is a leftover.
 Course detail pages all render through the single dynamic `courses/course-details` view; the per-course static views above are legacy leftovers.
 

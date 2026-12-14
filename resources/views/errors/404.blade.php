@@ -7,7 +7,7 @@
         <p class="fs-6 mb-8">The page you are looking for does not exist or has moved.</p>
         <div class="d-flex flex-wrap justify-content-center gap-3">
             <a href="{{ url('/') }}" class="btn btn-primary see-more-btn blue-btn">Home</a>
-            <a href="{{ url('/courses') }}" class="btn btn-primary see-more-btn blue-btn">Courses</a>
+            <a href="{{ url('/apca-programs') }}" class="btn btn-primary see-more-btn blue-btn">Courses</a>
             <a href="{{ url('/blog') }}" class="btn btn-primary see-more-btn blue-btn">Blog</a>
             <a href="{{ url('/contact-us') }}" class="btn btn-primary see-more-btn blue-btn">Contact Us</a>
         </div>

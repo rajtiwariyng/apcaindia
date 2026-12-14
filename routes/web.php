@@ -53,7 +53,8 @@ foreach (config('redirects.html_pages', []) as $oldPage => $target) {
 Route::get('international-paid-internship/{slug}', [BlogpageController::class, 'intprogrampageDetails']);
 
 // Courses
-Route::get('courses', [CoursesController::class, 'courses']);
+// The old /courses page was an unfinished design mock-up (dummy text); the real list is APCA Programs.
+Route::permanentRedirect('courses', '/apca-programs');
 Route::get('course/{slug}', [CoursesController::class, 'courseDetails']);
 Route::get('/track-pdf-download/{id}', [CoursesController::class, 'download'])->name('track.pdf.download');
 

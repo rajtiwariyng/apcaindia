@@ -36,7 +36,7 @@ class FrontPagesTest extends TestCase
     {
         return array_map(fn ($u) => [$u], [
             '/', '/contact-us', '/about-us', '/faq', '/blog', '/blog-listing',
-            '/courses', '/gallery', '/apca-alumni', '/chef-educators',
+            '/apca-programs', '/gallery', '/apca-alumni', '/chef-educators',
             '/international-paid-internship', '/academy-resource',
             '/message-from-founder', '/terms-and-conditions',
             '/bangalore', '/gurgaon', '/mumbai', '/delhi',
@@ -77,6 +77,12 @@ class FrontPagesTest extends TestCase
         DB::table('tbl_blog')->where('slug', $slug)->update(['status' => 1]);
 
         $this->get('/blog/'.$slug)->assertOk();
+    }
+
+    public function test_old_courses_mockup_redirects_to_programs(): void
+    {
+        $this->get('/courses')->assertStatus(301)->assertRedirect('/apca-programs');
+        $this->get('/sitemap.xml')->assertDontSee('/courses</loc>', false);
     }
 
     public function test_cookie_banner_and_privacy_policy(): void
