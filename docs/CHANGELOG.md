@@ -4,6 +4,7 @@ Newest first. **Update this file with every change** (date, what, files, impact,
 Status of every item: **L** = local only, **D** = also on demo (demo.karmatech.in), **P** = production (nothing is on production yet).
 
 ## 2026-12-14
+- **Footer [L + demo (deploy35)]:** "Achievements" link (`/achivements`) added under Explore, after "Awards & Accolades".
 - **From the live audit [L + demo (deploy34)]:** footer YouTube link fixed (was `studio.youtube.com`) and a call link (+91-844 844 9002) added to the footer; 9 live blog posts (20 Nov - 14 Dec 2026) added with images and SEO rows (`database/schema/2026-12-14_blog_posts.sql`); 7 more old `.html` URLs redirect (76 total).
 - **Live vs demo audit (docs only):** `docs/LIVE_VS_DEMO_AUDIT.md` lists what live has and the demo does not (tracking tags, ad landing pages, Airpay payment, 9 blog posts, some content and links). Nothing changed on the site.
 - **Achievements list page filled [L + demo (deploy33)]:** `/achivements` placeholder (3 lorem ipsum cards, dummy partner slider) now lists the 18 awards from `config/achievements.php`; "View Highlights" (only where there is more than one photo) jumps to that award on `/achivements-gallery`. Needs the same uncommitted photo folder as the gallery.

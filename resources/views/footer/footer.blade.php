@@ -52,6 +52,7 @@
                 <li><a href="{{url('/')}}/about-us">About Us</a></li>
                 <li><a href="{{url('/')}}/message-from-founder">Founder's Message</a></li>
                 <li><a href="{{url('/')}}/awards-accolades">Awards & Accolades</a></li>
+                <li><a href="{{url('/')}}/achivements">Achievements</a></li>
                 <li><a href="{{url('/')}}/chef-educators">Chef Educators</a></li>
                 <li><a href="{{url('/')}}/apca-alumni">APCA Alumni</a></li>
                 <li><a href="{{url('/')}}/gallery">Gallery</a></li>

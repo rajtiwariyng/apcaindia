@@ -248,6 +248,10 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 - **Verified on demo:** 9 posts 200 with images, 7 redirects land on the right page, footer has the call link and the new YouTube link.
 - **Live cutover:** run the same SQL and copy `public/assets/upload/blog/` (not in git).
 
+## Twenty-ninth deployment: demo (2026-12-14), deploy35 - Achievements link in footer
+
+`docs/deploy/build_demo_package_35.py` -> `deploy35_part1.zip` (footer view only). Copy (chown www) -> `view:clear`. Backup `/root/apca_backup_20261214_footerach/`. Verified: footer link opens `/achivements` (200).
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.
