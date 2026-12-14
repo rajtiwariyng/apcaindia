@@ -74,6 +74,7 @@
               <li><a href="https://www.asiapastryforum.com">Asia Pastry Forum</a></li> 
               <li><a href="{{url('/')}}/privacy-policy">Privacy Policy</a></li>
               <li><a href="{{url('/')}}/terms-and-conditions">Terms & Conditions</a></li>
+              <li><a href="#" data-cc-open>Cookie Settings</a></li>
             </ul>
           </div>
 
@@ -111,6 +112,7 @@
     </footer>
     @include("Footer::applynowpopup")
     @include("Footer::enquirynowpopup")
+    @include("Footer::cookie-consent")
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.full.min.js"></script>
     <script src="{{url('/')}}/assets/js/bootstrap.bundle.min.js"></script>

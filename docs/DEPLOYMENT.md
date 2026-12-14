@@ -273,6 +273,15 @@ Verified on the demo (owner logged in): placement partner create with image uplo
 
 Verified on the demo: `/program-flyers` and `/academic-intake-calendar` answer 301 to `/academy-resource`; `/academy-resource` and `/courses` 200; neither old page in `sitemap.xml`.
 
+## Thirty-third deployment: demo (2026-12-14), deploy39 - cookie banner and privacy policy
+
+`docs/deploy/build_demo_package_39.py` -> `deploy39_part1.zip` (`config/tracking.php`, `cookie-consent.blade.php` new; `footer.blade.php`, `privacy-policy.blade.php`). `install` (owner www) -> `config:cache` + `view:clear`. Backup `/root/apca_backup_20261214_cookie/` (the two changed files; the two new ones are simply deleted to roll back).
+
+Verified on the demo: banner present on `/`, `/privacy-policy`, `/courses`, `/contact-us` (200); policy shows the DPDP Act and no 2010 Act. No tracking IDs are set on the demo. Accept/Reject behaviour was tested locally.
+
+## At go-live: tracking tags
+Set `GTM_ID` / `GOOGLE_ADS_ID` / `META_PIXEL_ID` in the server `.env`, then `php artisan config:cache`. Do not paste tag snippets into views: they would run before consent. If the Ads tag or Pixel is inside the GTM container, set only `GTM_ID`.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

@@ -79,6 +79,18 @@ class FrontPagesTest extends TestCase
         $this->get('/blog/'.$slug)->assertOk();
     }
 
+    public function test_cookie_banner_and_privacy_policy(): void
+    {
+        config(['tracking.gtm_id' => 'GTM-TEST123']);
+        $page = $this->get('/privacy-policy')->assertOk()
+            ->assertSee('id="ccBanner"', false)->assertSee('data-cc-open', false)
+            ->assertSee('Digital Personal Data Protection Act, 2023')
+            ->assertDontSee('Personal Data Protection Act 2010');
+
+        // The tag ID is only handed to the consent script; no tag is on the page before consent.
+        $page->assertSee('GTM-TEST123')->assertDontSee('gtm.js?id=GTM', false)->assertDontSee('ns.html', false);
+    }
+
     public function test_old_flyer_and_intake_pages_redirect_to_academy_resource(): void
     {
         foreach (['/program-flyers', '/academic-intake-calendar'] as $old) {

@@ -6,7 +6,7 @@
         <h1 class="page-h1 section-title">Privacy Policy</h1>
         <div class="col-md-8">
         <div class="last-updated">
-            Last updated: 22 April 2025
+            Last updated: 14 December 2026
         </div>
         
         <div class="policy-intro">
@@ -35,39 +35,34 @@
         
         <div class="policy-section">
             <h2 class="section-title1">3. Data Sharing & Security</h2>
-            <p>We do not sell or rent your personal data. We may share your information with trusted partners, including international internship coordinators (e.g., GEM, GeSS), only when necessary to deliver services you've opted into. We use industry-standard security measures to protect your information from unauthorized access or disclosure.</p>
+            <p>We do not sell or rent your personal data. We may share your information with trusted partners, including international internship coordinators (e.g., GEM, GeSS), only when necessary to deliver services you've opted into, and with service providers who help us run our website, manage enquiries and advertise. We use industry-standard security measures to protect your information from unauthorized access or disclosure.</p>
         </div>
         
         <div class="policy-section">
             <h2 class="section-title1">4. Protection of Personal Data</h2>
-            <p>Please be rest assured that we take the necessary precautions, both
-            administrative and technical, to prevent and safeguard your Personal Data
-            against loss, theft, misuse and unauthorised access, disclosure, usage,
-            alternation or destruction.</p>
+            <p>We take the necessary precautions, both administrative and technical, to safeguard your
+            Personal Data against loss, theft, misuse and unauthorised access, disclosure, usage,
+            alteration or destruction.</p>
             
         </div>
         
         <div class="policy-section">
-            <h2 class="section-title1">5. Withdrawal of Consent</h2>
-            <p>Notwithstanding anything to the contrary, you may at any time withdraw your
-              consent to us processing any Personal Data or to any part or portion of the same
-              by sending to us a written notice of withdrawal to the email stated below and
-              within the period prescribed under the Personal Data Protection Act 2010. We
-              shall take all necessary measures to give effect to your withdrawal of consent.
-              If you do not wish to have your personal data shared with any other party or if
-              you do not wish to be solicited for programs or products offered by us, kindly
-              inform us in writing at the email stated below.</p>
-            <p>You shall, upon written request to us, be granted access to all your Personal Data
-            held or stored or processed by us. For the avoidance of doubt, the word “access”
-            for the purposes of this Privacy Policy shall mean notification of such Personal
-            Data that is processed by or on behalf of us and to have a copy of such personal
-            data communicated or conveyed to you in the form and manner of our choice.</p>  
+            <h2 class="section-title1">5. Your Rights and Withdrawal of Consent</h2>
+            <p>You may at any time withdraw your consent to us processing your Personal Data, or any part of
+              it, by writing to us at the email stated below. We will act on your request as required under
+              applicable Indian law, including the Digital Personal Data Protection Act, 2023. If you do not
+              wish to have your Personal Data shared with any other party, or do not wish to be contacted
+              about programs or products offered by us, please inform us in writing at the email stated below.</p>
+            <p>On written request, you may also ask for access to the Personal Data we hold about you, and
+              ask us to correct or erase it.</p>
         </div>
         
-        <div class="policy-section">
+        <div class="policy-section" id="cookies">
             <h2 class="section-title1">6. Cookies</h2>
-            <p>Our website uses cookies to enhance user experience. You can choose to
-            disable cookies in your browser settings.</p>
+            <p><strong>Essential cookies:</strong> needed for the website and its forms to work and to keep them secure. They are always on.</p>
+            <p><strong>Analytics and advertising cookies:</strong> help us understand how the website is used and measure our advertising (for example, Google and Meta tools). Our own tools of this kind are used only if you press "Accept" on the cookie banner.</p>
+            <p>Embedded content such as Google Maps and YouTube videos is provided by those companies, which may set their own cookies.</p>
+            <p>You can change your choice at any time from "Cookie Settings" at the bottom of the page, or delete cookies in your browser settings.</p>
         </div>
         
         <div class="policy-section">
