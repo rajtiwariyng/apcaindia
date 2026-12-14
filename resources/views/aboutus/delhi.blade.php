@@ -48,7 +48,7 @@
               <div class="col-lg-9">
                   <div class="content-wrapper" data-aos="fade-right">
                       <div class="banner-title-container">
-                        <h1 class="faculty-title">Best Culinary, Pastry &amp; Baking Institute in Delhi</h1>
+                        <h1 class="faculty-title centre-h1">Best Culinary, Pastry &amp; Baking Institute in Delhi</h1>
                       </div>
                       <div class="text-white">
                         <p>
@@ -137,6 +137,8 @@
   document.addEventListener("DOMContentLoaded", function () {
     const toggleBtn = document.getElementById("toggleDelhiContent");
     const moreContent = document.getElementById("delhiCourseMoreContent");
+
+    if (!toggleBtn || !moreContent) { return; }
 
     toggleBtn.addEventListener("click", function () {
       moreContent.classList.toggle("show");

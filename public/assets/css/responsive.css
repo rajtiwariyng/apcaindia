@@ -714,3 +714,20 @@
     display: none !important;
   }
 }
+
+/* 2026-12-14: the long Delhi heading pushed the ENQUIRE NOW button out of the banner on phones. */
+@media (max-width: 767px) { .hero-banner h1.centre-h1 { font-size: 28px; line-height: 1.25; } }
+
+/* 2026-12-14: Gurgaon / Mumbai / Bangalore banner below 992px: heading and intro were hidden on phones and the
+   form was squeezed on tablets. They now stack (heading first) and the banner grows with its content. */
+@media (max-width: 991px) {
+  .hero-banner.centre-hero { height: auto; min-height: 0; padding: 24px 0; }
+  .centre-hero .container { height: auto !important; }
+  .centre-hero .col-lg-6 { width: 100%; }
+  .centre-hero .centre-intro { background-color: rgba(215, 215, 225, 0.85); border-radius: 6px; margin-bottom: 16px; }
+  .centre-hero .centre-intro h1 { font-size: 26px; line-height: 1.25; }
+  .centre-hero .centre-intro p { margin-top: 12px !important; }
+}
+
+/* 2026-12-14: long email addresses in the Contact centre cards pushed the page sideways on tablets. */
+.contact-info .info-item > div { min-width: 0; overflow-wrap: anywhere; }

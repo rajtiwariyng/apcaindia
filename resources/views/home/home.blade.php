@@ -5,14 +5,14 @@ $image = $data['bannervideos']->image;
 @endphp
     <section class="hero-banner position-relative d-md-block d-none" style="background-image: url('{{ url('/assets/upload/bannervideo/' . $image) }}');">
       <!-- Desktop Video -->
-      <video width="100%" height="100%" autoplay muted loop playsinline class=" video-element" oncanplaythrough="this.previousElementSibling.style.display='none'">
+      <video width="100%" height="100%" autoplay muted loop playsinline class=" video-element" oncanplaythrough="if (this.previousElementSibling) this.previousElementSibling.style.display='none'">
         <source src="{{url('/')}}/assets/upload/bannervideo/{{$videoPath}}" type="video/mp4">
         Your browser does not support the video tag.
       </video>
 
       <!-- Mobile Video -->
       <!-- <video width="100%" height="100%" autoplay muted loop playsinline
-             class="d-md-none d-block video-element" oncanplaythrough="this.previousElementSibling.style.display='none'">
+             class="d-md-none d-block video-element" oncanplaythrough="if (this.previousElementSibling) this.previousElementSibling.style.display='none'">
         <source src="{{url('/')}}/assets/homeVid.mp4" type="video/mp4">
         Your browser does not support the video tag.
       </video> -->

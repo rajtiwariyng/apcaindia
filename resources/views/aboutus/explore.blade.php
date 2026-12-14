@@ -1,7 +1,7 @@
 @include("Header::header-fixed")
 <section class="explore-banner hero-banner" style="background-image: url('{{ url('/assets/upload/bannervideo/' . $data['banner']->image) }}');">
     @if(!empty($data['banner']->video_path))
-            <video width="100%" height="100%" autoplay muted loop playsinline class="video-element" oncanplaythrough="this.previousElementSibling.style.display='none'">
+            <video width="100%" height="100%" autoplay muted loop playsinline class="video-element" oncanplaythrough="if (this.previousElementSibling) this.previousElementSibling.style.display='none'">
                 <source src="{{ url('/assets/upload/bannervideo/' . $data['banner']->video_path) }}" type="video/mp4">
                 Your browser does not support the video tag.
             </video>

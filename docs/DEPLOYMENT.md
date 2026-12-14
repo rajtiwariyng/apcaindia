@@ -196,6 +196,15 @@ Package `docs/deploy/build_demo_package_28.py` -> `deploy28_part1.zip` (6 files:
 - **Verified on demo:** all 7 pages show the new H1; logo 156x81 ending at 91px in the 98px header, plain and scrolled.
 - **Live:** same files + SQL at cutover.
 
+## Twenty-third deployment: demo (2026-12-14), deploy29 - fixes from the all-pages test
+
+Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files: views, `style.css`, `responsive.css`). Zip md5 matched; all 19 server files matched git before installing. No database or config change.
+
+- **Server:** copy files (chown www) -> `view:clear`.
+- **Backup / rollback:** old files in `/root/apca_backup_20261214_alltest/files/`; copy back and `view:clear`.
+- **Verified on demo:** 12 pages return 200; Gurgaon/Delhi/Contact at 360 and 768px: no sideways scroll, H1 visible, hero buttons inside the banner.
+- **Live:** same files at cutover.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

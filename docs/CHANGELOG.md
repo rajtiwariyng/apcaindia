@@ -4,6 +4,9 @@ Newest first. **Update this file with every change** (date, what, files, impact,
 Status of every item: **L** = local only, **D** = also on demo (demo.karmatech.in), **P** = production (nothing is on production yet).
 
 ## 2026-12-14
+- **Fixes from the all-pages test [L + demo (deploy29)]:** Gurgaon/Mumbai/Bangalore heading and intro now show on phones and stack above the form below 992px; Contact page no longer scrolls sideways at tablet width (long emails wrap); script errors fixed (footer filter menu, Delhi "read more", banner video handlers); missing images dealt with (calendar icon is now inline SVG; the two absent files `rectangle_7.png` and `flag.png` are no longer requested - they never showed, so nothing looks different).
+- **Delhi page on phones: ENQUIRE NOW button was hidden [L + demo (deploy29)]:** the longer H1 (deploy28) pushed it below the banner edge. Smaller heading size on phones for this page only (`delhi.blade.php` + `responsive.css`).
+- **All-pages browser test (headless Chrome, 360/768/1366/1920):** Still open: tall banners on tablets; menu/title contrast over bright photos; content items (intake calendar heading "2025", lorem ipsum on Achievements Gallery, "Malaysia" wording, "Accomodation" spelling). Safari/Firefox not tested.
 - **Desktop header logo cut off ("INDIA" ran into the banner) [L + demo (deploy28)]:** the logo was 13% of the screen width, so from about 1330px wide it was taller than the 98px header (117px bottom at 1600, 138px at 1920). Capped at 156px on screens 992px and up (`public/assets/css/style.css`); ends at 91px. Phones/tablets unchanged. Measured at 390 to 1920px on home and contact.
 
 ## 2026-12-09

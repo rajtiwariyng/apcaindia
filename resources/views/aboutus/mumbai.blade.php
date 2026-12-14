@@ -30,9 +30,9 @@
 }
 </style>
 
-    <section class="explore-banner hero-banner"style="background-image: linear-gradient(to right, rgba(147, 147, 152, 0.55) 0%, rgba(147, 147, 152, 0.55) 30%, rgba(147, 147, 152, 0.01) 100%), url('{{ url('/assets/upload/bannervideo/' . $image) }}');">
+    <section class="explore-banner hero-banner centre-hero" style="background-image: linear-gradient(to right, rgba(147, 147, 152, 0.55) 0%, rgba(147, 147, 152, 0.55) 30%, rgba(147, 147, 152, 0.01) 100%), url('{{ url('/assets/upload/bannervideo/' . $image) }}');">
           @if(!empty($data['banner']->video_path))
-              <video width="100%" height="100%" autoplay muted loop playsinline class="video-element" oncanplaythrough="this.previousElementSibling.style.display='none'">
+              <video width="100%" height="100%" autoplay muted loop playsinline class="video-element" oncanplaythrough="if (this.previousElementSibling) this.previousElementSibling.style.display='none'">
                   <source src="{{ url('/assets/upload/bannervideo/' . $data['banner']->video_path) }}" type="video/mp4">
                   Your browser does not support the video tag.
               </video>
@@ -41,7 +41,7 @@
           <img src="{{url('/')}}/assets/images/apca-pattern.png" alt="">
         </div>-->
         <div class="container position-relative d-flex justify-content-center align-items-center h-100">
-            <div class="d-flex flex-row-reverse my-auto">
+            <div class="d-flex flex-column-reverse flex-lg-row-reverse my-auto">
                 <div class="col-lg-6 d-flex flex-column align-items-center justify-content-center px-5 py-8 lg:px-10 lg:py-12 rounded" style="background-color: rgba(215, 215, 225, 0.7);">
                     <h2 class="title blue fw-semibold mb-2 mb-lg-10 text-center">
                     Send Us Your Enquiry
@@ -80,7 +80,7 @@
                     </form>
                 </div>
 
-                <div class="d-none d-md-block col-lg-6 d-flex flex-column align-items-center justify-content-center p-5 lg:p-10 ">
+                <div class="centre-intro col-lg-6 p-5 lg:p-10">
 
                 <h1 class="title blue fw-semibold text-center">
 

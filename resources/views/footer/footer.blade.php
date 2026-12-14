@@ -132,7 +132,8 @@
     </script>
     <script>
       window.addEventListener('load', () => {
-        document.querySelector('.filter-menu').scrollLeft = 0;
+        var menu = document.querySelector('.filter-menu');
+        if (menu) { menu.scrollLeft = 0; }
       }); 
     </script>
   </body>
