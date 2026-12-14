@@ -29,7 +29,7 @@ class RedirectsTest extends TestCase
     public function test_old_static_html_pages_redirect_permanently(): void
     {
         $map = config('redirects.html_pages');
-        $this->assertCount(69, $map); // every *.html URL in the live sitemap (2026-12-07)
+        $this->assertCount(76, $map); // 69 in the live sitemap (2026-12-07) + 7 found by the 2026-12-14 crawl
 
         foreach ($map as $old => $target) {
             $this->get('/'.$old)->assertStatus(301)->assertRedirect($target);

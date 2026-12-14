@@ -27,7 +27,8 @@
               />
             </div>
             {{-- 2026-12-09: footer address removed (owner request) --}}
-            <div class="social-links pt-12">
+            <p class="pt-12 mb-0"><a href="tel:+918448449002" class="text-white text-decoration-none fs-5"><i class="fas fa-phone-alt me-2" aria-hidden="true"></i>+91-844 844 9002</a></p>
+            <div class="social-links pt-4">
                 <a target="_blank" href="https://www.instagram.com/apca_india/" class="social-link"
                   ><img src="{{url('/')}}/assets/images/insta.svg" alt="Instagram"></a>
                 <!-- <a target="_blank" href="https://www.tiktok.com/@apca_malaysia" class="social-link"
@@ -38,7 +39,7 @@
                   ><img src="{{url('/')}}/assets/images/fb.svg" alt="Facebook"></a>
                 <!-- <a target="_blank" href="https://www.linkedin.com/company/apca-schools-of-pastry-culinary/ " class="social-link"
                   ><img src="{{url('/')}}/assets/images/linkedin.svg" alt=""></a> -->
-                  <a target="_blank" href="https://studio.youtube.com/channel/apcaindia" class="social-link"
+                  <a target="_blank" href="https://www.youtube.com/channel/UC0clnyOhgPGIYMmVgI8dN8Q" class="social-link"
                   ><img src="{{url('/')}}/assets/images/yt.svg" alt="YouTube"></a>  
               </div>
           </div>

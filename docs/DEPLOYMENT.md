@@ -239,6 +239,15 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 - **Backup:** `/root/apca_backup_20261214_achlist/` (old views + zip).
 - **Verified on demo:** 18 rows, 13 "View Highlights", photos load, no lorem ipsum, a highlight link lands on that award in the gallery.
 
+## Twenty-eighth deployment: demo (2026-12-14), deploy34 - footer links, redirects, 9 blog posts
+
+`docs/deploy/build_demo_package_34.py` -> `deploy34_part1.zip` (footer view, `config/redirects.php`, `database/schema/2026-12-14_blog_posts.sql`, 9 blog images).
+
+- **Server:** copy files (chown www) -> run the SQL (`--default-character-set=utf8mb4`) -> `config:cache` -> `route:cache` (routes are cached on the demo) -> `view:clear`.
+- **Backup:** `/root/apca_backup_20261214_blogs/` (old files, `tables_before.sql` = `tbl_blog` + `tbl_seo`, zip).
+- **Verified on demo:** 9 posts 200 with images, 7 redirects land on the right page, footer has the call link and the new YouTube link.
+- **Live cutover:** run the same SQL and copy `public/assets/upload/blog/` (not in git).
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

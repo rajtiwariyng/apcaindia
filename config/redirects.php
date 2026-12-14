@@ -37,6 +37,14 @@ return [
     | pages with no direct equivalent go to the nearest listing page. See docs/GOLIVE_AUDIT.md.
     */
     'html_pages' => [
+        // Old pages found by the 2026-12-14 live crawl (not in the sitemap list)
+        'index.html' => '/',
+        'refund-policy.html' => '/privacy-policy',
+        'pastry&culinaryinstitute.html' => '/course/advanced-diploma-in-culinary-arts',
+        'dualprogram.html' => '/course/bachelor-degree-with-specialization-in-pastry-culinary-arts',
+        'dual-program.html' => '/contact-us',
+        'gallery.html' => '/gallery',
+        'sponsors.html' => '/contact-us',
         // Campuses
         'bangalore.html' => '/bangalore',
         'gurgaon.html' => '/gurgaon',
