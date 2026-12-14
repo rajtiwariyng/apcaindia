@@ -261,15 +261,15 @@ return [
         'intakes' => [
             [
                 'name' => 'Full Time Pastry & Bakery',
-                'date' => '23rd Nov. 2026',
+                'date' => '22nd February 2027',
             ],
             [
                 'name' => 'Part Time Pastry & Bakery',
-                'date' => '5th Sep 2026',
+                'date' => 'Feb 2027',
             ],
             [
                 'name' => 'Full Time Culinary',
-                'date' => '23rd Nov. 2026',
+                'date' => '24th May 2027',
             ],
             [
                 'name' => '6 Weeks Eggless Certificate',
@@ -277,7 +277,7 @@ return [
             ],
             [
                 'name' => 'Part Time Culinary',
-                'date' => '5th Sep 2026',
+                'date' => 'Feb 2027',
             ],
             [
                 'name' => '12 Week Intensive course',
@@ -518,7 +518,7 @@ return [
         'intakes' => [
             [
                 'name' => 'Full Time Pastry & Bakery',
-                'date' => '23rd November 2026',
+                'date' => '22nd February 2027',
             ],
             [
                 'name' => 'Part Time Pastry & Bakery',
@@ -538,7 +538,7 @@ return [
             ],
             [
                 'name' => '3 years degree course with specialization in Culinary & Pastry arts',
-                'date' => '17th Aug 2026',
+                'date' => '17th Aug 2027',
             ],
             [
                 'name' => 'Egg Free Baking weekend course',

@@ -84,7 +84,7 @@
 
                 <h1 class="title blue fw-semibold text-center">
 
-                ELEVATE YOUR CULINARY JOURNEY
+                Best Culinary, Pastry &amp; Baking Institute in Bangalore
 
                 </h1>
 

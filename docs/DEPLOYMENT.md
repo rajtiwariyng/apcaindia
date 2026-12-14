@@ -175,6 +175,17 @@ Package `docs/deploy/build_demo_package_26.py` -> `deploy26_part1.zip` (1 file: 
 - **Backup:** `/root/apca_backup_20261209_uploads/` (old file + zip). **Rollback:** copy `files/.../ImageUploadService.php` back. No view/config cache change needed.
 - **Live:** include this file in the cutover; no extra step.
 
+## Twenty-first deployment: demo (2026-12-09), deploy27 - intake dates
+
+Package `docs/deploy/build_demo_package_27.py` -> `deploy27_part1.zip` (2 files: `config/centres.php`, `database/schema/2026-12-09_intake_dates.sql`). Zip md5 and the server's `centres.php` md5 matched git before installing; `php -l` passed.
+
+- **Order on the server:** copy files -> `php artisan config:cache` + `view:clear` as `www` (the demo caches config, `centres.php` is a config file, so the cache MUST be rebuilt) -> back up the `courses` table -> run the SQL file (data only, re-runnable).
+- **Dates:** copied from the live site's centre pages (www.apcaindia.com, read 2026-12-09); see CHANGELOG for the list. Delhi unchanged (live Delhi is outdated too). To confirm with the client: Gurgaon Full Time Culinary "24th May 2027", Delhi dates.
+- **Backup:** `/root/apca_backup_20261209_intake/` (old `centres.php`, `courses_before.sql`, zip). Earlier the same day the "Fubruary" typo fix was applied to the demo with its own backup `/root/apca_backup_20261209_coursetypo/`.
+- **Rollback:** copy the old `centres.php` back, `config:cache`, restore `courses` from `courses_before.sql`.
+- **Verified on demo:** /gurgaon, /mumbai, /bangalore intake lists and the 5 course pages show the new dates; no "Fubruary" left.
+- **Live:** run the same SQL file and deploy `centres.php` (then `config:cache`) at cutover, or edit in admin Course Pages.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

@@ -294,6 +294,11 @@ h1:where(.page-h1) {
   top: 10%;
   width: 13%;
 }
+/* 2026-12-14: 13% of a wide screen made the logo taller than the 98px header ("INDIA" was cut into the banner).
+   156px wide = about 81px high, clear of the header edge. Below 992px responsive.css sizes it. */
+@media (min-width: 992px) {
+  .header-item.item-left .logo a { max-width: 156px; }
+}
 .header.fixed-top .blue-logo ,
 .header.stickyHeader .blue-logo{
   display: block !important;

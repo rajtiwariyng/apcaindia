@@ -84,7 +84,7 @@
 
                 <h1 class="title blue fw-semibold text-center">
 
-                ELEVATE YOUR CULINARY JOURNEY
+                Top Culinary, Pastry &amp; Baking Courses in Gurgaon
 
                 </h1>
 
