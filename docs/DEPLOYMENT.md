@@ -205,6 +205,14 @@ Package `docs/deploy/build_demo_package_29.py` -> `deploy29_part1.zip` (19 files
 - **Verified on demo:** 12 pages return 200; Gurgaon/Delhi/Contact at 360 and 768px: no sideways scroll, H1 visible, hero buttons inside the banner.
 - **Live:** same files at cutover.
 
+## Twenty-fourth deployment: demo (2026-12-14), deploy30 - tablet banners, header readability
+
+`docs/deploy/build_demo_package_30.py` -> `deploy30_part1.zip` (`public/assets/css/responsive.css` only). Server file matched git before installing. No database, config or cache step (the stylesheet link carries a file-time version).
+
+- **Backup / rollback:** `/root/apca_backup_20261214_banners/files/`; copy the file back.
+- **Verified on demo:** banners 360/480/540px at 768-990px; desktop header shade present.
+- **Live:** same file at cutover.
+
 ## Next deployment (template — kept for reference; deployed as the eighth deployment above)
 Order matters: the code queries `tbl_news`, so create the table first.
 1. Back up the database (`mysqldump`), as in earlier deployments.

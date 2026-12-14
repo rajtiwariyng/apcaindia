@@ -731,3 +731,33 @@
 
 /* 2026-12-14: long email addresses in the Contact centre cards pushed the page sideways on tablets. */
 .contact-info .info-item > div { min-width: 0; overflow-wrap: anywhere; }
+
+/* 2026-12-14: on tablets every inner-page banner filled the whole screen. */
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-banner.course-banner, .hero-banner.achievment-banner, .hero-banner.blog-banner,
+  .hero-banner.explore-banner:not(.centre-hero) { height: 480px; min-height: 0; }
+  .hero-banner:has(.inner-banner-content) { height: 360px; min-height: 0; }
+  .hero-banner.explore-banner:not(.centre-hero) .min-vh-75, .hero-banner.achievment-banner .min-vh-75 { min-height: 360px !important; }
+  .hero-banner.course-banner video, .hero-banner.explore-banner video, .hero-banner.achievment-banner video,
+  .hero-banner.blog-banner video { width: 100%; height: 100%; }
+}
+
+/* 2026-12-14: the transparent desktop header was unreadable over bright photos and video. */
+@media (min-width: 992px) {
+  header.header:not(.fixed-top):not(.stickyHeader) {
+    background: linear-gradient(to bottom, rgba(6, 12, 60, 0.75) 0%, rgba(6, 12, 60, 0.5) 65%, rgba(6, 12, 60, 0) 100%);
+  }
+}
+
+/* 2026-12-14: banner titles sitting directly on a photo (Academy Resources, Paid Internship). */
+.hero-banner.explore-banner .top-banner-title {
+  display: inline-block; background: rgba(255, 255, 255, 0.88); padding: 10px 18px; border-radius: 6px;
+}
+
+/* 2026-12-14: tablet - keep banner text clear of the photo on the right. */
+@media (min-width: 768px) and (max-width: 991px) { .hero-banner.achievment-banner .content-wrapper, .hero-banner.course-banner .content-wrapper { max-width: 68%; } }
+@media (min-width: 768px) and (max-width: 991px) { .hero-banner.course-banner { height: 540px; } }
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-banner.faq-banner, .hero-banner.faculty-hero { height: 360px; min-height: 0; }
+  .hero-banner.faq-banner .min-vh-75, .hero-banner.faculty-hero .min-vh-75 { min-height: 244px !important; }
+}
