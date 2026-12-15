@@ -234,14 +234,6 @@ class AboutusController extends Controller
         return view('Aboutus::admission', compact('data'));
     }
 
-    public function careerOpportunities(Request $request)
-    {
-        $data = $this->base($request);
-        record_page_view($request);
-
-        return view('Aboutus::career-opportunities', compact('data'));
-    }
-
     public function career(Request $request)
     {
         $data = $this->base($request);

@@ -294,6 +294,10 @@ Old imported post images present locally but not on the demo (`public/assets/upl
 `docs/deploy/build_demo_package_42.py` -> `deploy42_part1.zip` (11 changed files + new `app/Http/Middleware/KeepHtmlUrls.php` and `database/schema/2026-12-15_gallery_videos.sql`). Copy (chown www) -> `config:cache` + `route:cache` + `view:clear`. Backup `/root/apca_backup_20261215_urls/` (the changed files, plus `tbl_gallery_before.sql` = 30 rows). DB: `2026-12-15_gallery_videos.sql` run once (5 video rows, `tbl_gallery` 30 -> 35). nginx needed no change: `/blog/slug/` already answered 200 on the demo. Verified against the 315 live-sitemap URLs: 30 kept `.html` pages 200 (canonical = the same URL), 138 blog posts + `/blog/` 200 with slash canonical; 39 `.html` still 301 by design; 93 old WordPress author/category/page URLs 301 to `/blog`; 13 blog posts 301 (the import renamed their slugs). Admin "Videos (YouTube)" form not clicked through on the demo (needs the owner's login).
 Rollback: copy the backup files back (delete `KeepHtmlUrls.php`), `config:cache` + `route:cache` + `view:clear`; `DELETE FROM tbl_gallery WHERE category='videos'`.
 
+## Thirty-sixth deployment: demo (2026-12-15), deploy43 - footer Job Opportunities link, remove /career-opportunities
+
+`docs/deploy/build_demo_package_43.py` -> `deploy43_part1.zip` (4 changed files; `delete.txt` lists `aboutus/career-opportunities.blade.php`). Copy (chown www); move the view into the backup folder -> `config:cache` + `route:cache` + `view:clear`. Backup `/root/apca_backup_20261215_career/`. Verified on the demo: `/career-opportunities` 404 (live is 404 too), `/career` and `/career.html` 200, footer shows `career.html` Job Opportunities, sitemap has no career-opportunities.
+
 ## At go-live: tracking tags
 Set `GTM_ID` / `GOOGLE_ADS_ID` / `META_PIXEL_ID` in the server `.env`, then `php artisan config:cache`. Do not paste tag snippets into views: they would run before consent. If the Ads tag or Pixel is inside the GTM container, set only `GTM_ID`.
 

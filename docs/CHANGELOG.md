@@ -4,6 +4,8 @@ Newest first. **Update this file with every change** (date, what, files, impact,
 Status of every item: **L** = local only, **D** = also on demo (demo.karmatech.in), **P** = production (nothing is on production yet).
 
 ## 2026-12-15
+- **`/career-opportunities` removed [L]:** page, route, controller method, view and sitemap entry deleted (it had no live URL - live returns 404 - and no link; the Job Opportunities page is `/career.html`). Its `tbl_seo` row is left in place (harmless).
+- **Footer "Job Opportunities" link [L]:** Academy RESOURCES column links to `/career.html` (the live site's Job Opportunities page; kept at that URL).
 - **Old `.html` URLs kept as indexed (local, not deployed):** 30 live `.html` pages now answer 200 on the same URL (`html_pages_kept`, middleware `KeepHtmlUrls`); canonical and sitemap use them. Blog posts keep the live trailing slash (`/blog/slug/`) as canonical/sitemap URL. See `docs/URL_MIGRATION.md`. Tests updated (RedirectsTest, NewsTest).
 - **Footer [L]:** added "Admission" (`/admission`) and "Pay Now" (`/pay-now`) under Academy Resources.
 - **Gallery Videos tab [L]:** `/gallery` has a VIDEOS tab (shown only when videos exist) with the 5 YouTube videos of the live site's Video Gallery page, opening in a pop-up player (youtube-nocookie). Managed in Admin > Gallery: category "Videos (YouTube)" asks for a YouTube link instead of an image (watch / youtu.be / embed / shorts links all accepted; stored as the video id in `tbl_gallery.videourl`, no table change). Photos stay in ALL / CULINARY / PASTRY / EVENT. Data: `database/schema/2026-12-15_gallery_videos.sql` (idempotent; back up `tbl_gallery` first). Video thumbnails load from `img.youtube.com` (no cookies).

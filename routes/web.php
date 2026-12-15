@@ -86,7 +86,6 @@ Route::get('newsletter', [AboutusController::class, 'newsletter']);
 Route::get('message-from-founder', [AboutusController::class, 'messageFromFounder']);
 Route::get('awards-accolades', [AboutusController::class, 'AwardsAccolades']);
 Route::get('admission', [AboutusController::class, 'admission']);
-Route::get('career-opportunities', [AboutusController::class, 'careerOpportunities']);
 Route::get('industrial-visit', [AboutusController::class, 'industrialVisit']);
 // Duplicate legacy URL with no view (was a 500 error) -> the real page.
 Route::permanentRedirect('recipes-and-inspiration', '/recipe-and-inspiration');

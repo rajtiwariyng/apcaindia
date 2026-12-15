@@ -31,7 +31,7 @@ Verified 2026-11-18 from controllers, views and the database. Page-by-page detai
 | What | Where |
 |---|---|
 | **Centre pages' text, courses, intake dates, centre photos** (Bangalore, Gurgaon, Mumbai, Delhi) | `config/centres.php` (+ images in `public/assets/images/centres/`) |
-| `/faculty`, `/accomodation`, `/admission`, `/online-registration`, `/program-application`, `/apca-programs`, `/achivements`, `/achivements-gallery`, `/career`, `/career-opportunities`, `/recipe-and-inspiration`, `/visit-the-academy`, `/pay-now`, `/privacy-policy`, `/terms-and-conditions` | the matching file in `resources/views/aboutus/` |
+| `/faculty`, `/accomodation`, `/admission`, `/online-registration`, `/program-application`, `/apca-programs`, `/achivements`, `/achivements-gallery`, `/career`, `/recipe-and-inspiration`, `/visit-the-academy`, `/pay-now`, `/privacy-policy`, `/terms-and-conditions` | the matching file in `resources/views/aboutus/` |
 | Header navigation, footer link columns, campus links, newsletter row | `resources/views/header/*.blade.php`, `resources/views/footer/footer.blade.php` |
 | Apply Now modal, Enquire Now popup, appointment/enquiry forms | `resources/views/footer/*`, `aboutus/enquiry-form`, `courses/appointment-form` |
 | Static site images (logos, icons, sponsor logos, banners) | `public/assets/images/` (not editable in admin) |

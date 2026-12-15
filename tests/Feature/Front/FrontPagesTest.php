@@ -108,6 +108,7 @@ class FrontPagesTest extends TestCase
 
     public function test_footer_has_admission_and_pay_now_links(): void
     {
-        $this->get('/faq')->assertOk()->assertSee('/admission">Admission</a>', false)->assertSee('/pay-now">Pay Now</a>', false);
+        $this->get('/faq')->assertOk()->assertSee('/admission">Admission</a>', false)->assertSee('/pay-now">Pay Now</a>', false)
+            ->assertSee('/career.html">Job Opportunities</a>', false);
     }
 }

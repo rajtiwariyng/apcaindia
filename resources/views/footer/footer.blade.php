@@ -72,6 +72,7 @@
               <!-- <li><a href="https://www.asiapastryforum.com">Program Flyers</a></li> -->
               <!-- <li><a href="https://www.asiapastryforum.com">Program Application</a></li> -->
               <li><a href="{{url('/')}}/international-paid-internship">International Paid Internship</a></li>
+              <li><a href="{{url('/')}}/career.html">Job Opportunities</a></li>
               <li><a href="{{url('/')}}/faq">FAQ</a></li> 
               <li><a href="https://www.asiapastryforum.com">Asia Pastry Forum</a></li> 
               <li><a href="{{url('/')}}/privacy-policy">Privacy Policy</a></li>

@@ -23,7 +23,7 @@ class SitemapController extends Controller
         'gallery' => '0.6', 'news' => '0.5', 'newsletter' => '0.4', 'blog' => '0.8', 'faq' => '0.7', 'contact-us' => '0.8',
         'admission' => '0.7', 'online-registration' => '0.7', 'program-application' => '0.6',
         'apca-programs' => '0.6', 'academy-resource' => '0.6',
-        'international-paid-internship' => '0.6', 'accomodation' => '0.5', 'career' => '0.5', 'career-opportunities' => '0.5',
+        'international-paid-internship' => '0.6', 'accomodation' => '0.5', 'career' => '0.5',
         'industrial-visit' => '0.5', 'recipe-and-inspiration' => '0.4', 'visit-the-academy' => '0.6', 'pay-now' => '0.5',
         'privacy-policy' => '0.2', 'terms-and-conditions' => '0.2',
     ];
