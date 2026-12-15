@@ -3,7 +3,13 @@
 Newest first. **Update this file with every change** (date, what, files, impact, where applied: local / demo / production). Detailed records for big changes: [changes/CR-001.md](changes/CR-001.md).
 Status of every item: **L** = local only, **D** = also on demo (demo.karmatech.in), **P** = production (nothing is on production yet).
 
+## 2026-12-15
+- **Old `.html` URLs kept as indexed (local, not deployed):** 30 live `.html` pages now answer 200 on the same URL (`html_pages_kept`, middleware `KeepHtmlUrls`); canonical and sitemap use them. Blog posts keep the live trailing slash (`/blog/slug/`) as canonical/sitemap URL. See `docs/URL_MIGRATION.md`. Tests updated (RedirectsTest, NewsTest).
+- **Footer [L]:** added "Admission" (`/admission`) and "Pay Now" (`/pay-now`) under Academy Resources.
+- **Gallery Videos tab [L]:** `/gallery` has a VIDEOS tab (shown only when videos exist) with the 5 YouTube videos of the live site's Video Gallery page, opening in a pop-up player (youtube-nocookie). Managed in Admin > Gallery: category "Videos (YouTube)" asks for a YouTube link instead of an image (watch / youtu.be / embed / shorts links all accepted; stored as the video id in `tbl_gallery.videourl`, no table change). Photos stay in ALL / CULINARY / PASTRY / EVENT. Data: `database/schema/2026-12-15_gallery_videos.sql` (idempotent; back up `tbl_gallery` first). Video thumbnails load from `img.youtube.com` (no cookies).
+
 ## 2026-12-14
+- **Footer copyright year [L]:** was fixed at 2025; now prints the current year (2026).
 - **`/courses` mock-up removed [L + demo (deploy40)]:** the page was an unfinished design (Lorem ipsum, dummy quote, dead form). Deleted its views and controller method; `/courses` now 301s to `/apca-programs` (old `.html` redirects, 404 page button and sitemap updated).
 - **Cookie banner [L + demo (deploy39)]:** Accept / Reject banner on every page with a footer, plus a "Cookie Settings" footer link (`footer/cookie-consent`). Choice kept 180 days in the `apca_consent` cookie. Tracking tags (`config/tracking.php`, `.env` `GTM_ID`, `GOOGLE_ADS_ID`, `META_PIXEL_ID`) load only after Accept; all three are empty, so nothing is tracked yet. Google Maps / YouTube embeds are not held back.
 - **Privacy policy [L + demo (deploy39)]:** removed the Malaysian "Personal Data Protection Act 2010" reference (now India's DPDP Act, 2023), added access/correction/erasure, service providers and cookie types; dated 14 December 2026. Terms had no Malaysian references and are unchanged. Wording needs the client's legal review.

@@ -68,7 +68,23 @@
     <title>{{ $pageTitle }}</title>
     @if($pageDesc !== '')<meta name="description" content="{{ $pageDesc }}">@endif
     @if($seo_keywords !== '')<meta name="keywords" content="{{ $seo_keywords }}">@endif
-    <link rel="canonical" href="{{ url()->current() }}">
+    @php
+        // Canonical URL (2026-12-15): pages whose old live URL was *.html keep that URL; blog URLs keep the live site's trailing slash.
+        $canonical = url()->current();
+        $pagePath = trim(Request::path(), '/');
+        $keptByTarget = [];
+        foreach (config('redirects.html_pages_kept', []) as $oldHtml => $target) {
+            $keptByTarget[trim($target, '/')] ??= $oldHtml; // the first .html listed for a page is its canonical
+        }
+        if (request()->attributes->get('html_alias')) {
+            $canonical = url('/'.request()->attributes->get('html_alias'));
+        } elseif (isset($keptByTarget[$pagePath])) {
+            $canonical = url('/'.$keptByTarget[$pagePath]);
+        } elseif ($pagePath === 'blog' || (Request::segment(1) === 'blog' && Request::segment(2) && ! Request::segment(3))) {
+            $canonical = rtrim($canonical, '/').'/';
+        }
+    @endphp
+    <link rel="canonical" href="{{ $canonical }}">
     <meta property="og:site_name" content="{{ $siteName }}">
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:title" content="{{ $pageTitle }}">

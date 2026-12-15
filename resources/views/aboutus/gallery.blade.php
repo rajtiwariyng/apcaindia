@@ -32,6 +32,9 @@
           <button class="filter-btn" data-category="culinary">CULINARY</button>
           <button class="filter-btn" data-category="pastery">PASTRY</button>
           <button class="filter-btn" data-category="events">EVENT</button>
+          @if(count($data['videos']) > 0)
+          <button class="filter-btn" data-category="videos">VIDEOS</button>
+          @endif
         </div>
   
          <!-- Gallery -->
@@ -47,6 +50,43 @@
             </div>
             @endforeach
         </main>
+
+        @if(count($data['videos']) > 0)
+        <!-- Videos tab: YouTube videos from Admin > Gallery (category "Videos") -->
+        <div class="row g-5" id="videoGallery" style="display:none">
+          @foreach($data['videos'] as $video)
+          <div class="col-md-4 col-sm-6">
+            <a href="https://www.youtube-nocookie.com/embed/{{ $video->videourl }}?autoplay=1" data-fancybox="videos" data-type="iframe" class="video-card" aria-label="Play video: {{ $video->caption }}">
+              <img src="https://img.youtube.com/vi/{{ $video->videourl }}/hqdefault.jpg" alt="{{ $video->caption }}" loading="lazy">
+              <span class="video-play" aria-hidden="true"></span>
+            </a>
+            <p class="video-caption">{{ $video->caption }}</p>
+          </div>
+          @endforeach
+          <div class="col-12 text-center">
+            <a href="https://www.youtube.com/channel/UC0clnyOhgPGIYMmVgI8dN8Q" target="_blank" rel="noopener" class="btn btn-primary see-more-btn blue-btn">View more on YouTube</a>
+          </div>
+        </div>
+        <style>
+          .video-card { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+          .video-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+          .video-play { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(17, 31, 144, .85); }
+          .video-play::after { content: ""; position: absolute; top: 20px; left: 26px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent #fff; }
+          .video-card:hover .video-play { background: #ff671d; }
+          .video-caption { margin: 10px 0 0; font-size: 15px; }
+        </style>
+        <script>
+          document.addEventListener('DOMContentLoaded', function () {
+            var videos = document.getElementById('videoGallery');
+            document.querySelectorAll('.filter-btn').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                videos.style.display = this.getAttribute('data-category') === 'videos' ? 'flex' : 'none';
+              });
+            });
+            if (window.Fancybox) { Fancybox.bind('[data-fancybox=videos]', {}); }
+          });
+        </script>
+        @endif
       </div>
     </section>
 

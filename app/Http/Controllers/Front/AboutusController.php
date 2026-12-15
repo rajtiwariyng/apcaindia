@@ -144,7 +144,9 @@ class AboutusController extends Controller
     public function gallery(Request $request)
     {
         $data = $this->base($request);
-        $data['gallery'] = DB::table('tbl_gallery')->where('status', '=', 1)->get();
+        $data['gallery'] = DB::table('tbl_gallery')->where('status', '=', 1)->where('category', '<>', 'videos')->get();
+        $data['videos'] = DB::table('tbl_gallery')->where('status', '=', 1)->where('category', '=', 'videos')
+            ->whereNotNull('videourl')->orderBy('id', 'asc')->get();
         record_page_view($request);
 
         return view('Aboutus::gallery', compact('data'));

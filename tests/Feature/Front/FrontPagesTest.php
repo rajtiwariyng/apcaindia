@@ -105,4 +105,9 @@ class FrontPagesTest extends TestCase
 
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('program-flyers')->assertDontSee('academic-intake-calendar');
     }
+
+    public function test_footer_has_admission_and_pay_now_links(): void
+    {
+        $this->get('/faq')->assertOk()->assertSee('/admission">Admission</a>', false)->assertSee('/pay-now">Pay Now</a>', false);
+    }
 }

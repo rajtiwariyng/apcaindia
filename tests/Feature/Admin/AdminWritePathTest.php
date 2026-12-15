@@ -161,4 +161,34 @@ class AdminWritePathTest extends TestCase
         }
         $this->assertSame(20, $checked, 'delete calls found in the admin views');
     }
+
+    /** Gallery video: YouTube link in, no image needed; shows in the Videos tab; bad link refused. */
+    public function test_gallery_video_create_and_show_in_videos_tab(): void
+    {
+        $this->assertSame('dQw4w9WgXcQ', \App\Http\Controllers\Admin\GalleryController::youtubeId('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5'));
+        $this->assertSame('dQw4w9WgXcQ', \App\Http\Controllers\Admin\GalleryController::youtubeId('https://youtu.be/dQw4w9WgXcQ?si=x'));
+        $this->assertSame('dQw4w9WgXcQ', \App\Http\Controllers\Admin\GalleryController::youtubeId('dQw4w9WgXcQ'));
+        $this->assertNull(\App\Http\Controllers\Admin\GalleryController::youtubeId('https://example.com/watch?v=dQw4w9WgXcQ'));
+
+        $post = fn (string $url) => $this->asAdmin()->post('/admin/gallery/addupdategallery', [
+            'category' => 'videos', 'caption' => 'SMOKE_VIDEO', 'videourl' => $url, 'uniqueid' => '', 'publishingStatus' => '1',
+            'image_name' => '', 'imagePath' => '',
+        ]);
+
+        $post('https://example.com/nope')->assertJson(['status' => '401', 'msg' => 'Please enter a valid YouTube link.']);
+        $this->assertNull(DB::table('tbl_gallery')->where('caption', 'SMOKE_VIDEO')->first());
+
+        $post('https://www.youtube.com/watch?v=dQw4w9WgXcQ')->assertJson(['status' => '200']);
+        $row = DB::table('tbl_gallery')->where('caption', 'SMOKE_VIDEO')->first();
+        $this->assertSame('dQw4w9WgXcQ', $row->videourl);
+        $this->assertSame('videos', $row->category);
+
+        $this->get('/gallery')->assertOk()->assertSee('data-category="videos"', false)
+            ->assertSee('youtube-nocookie.com/embed/dQw4w9WgXcQ', false)->assertSee('SMOKE_VIDEO');
+
+        $this->asAdmin()->get('/admin/gallery/creategallery/'.$row->uniqueid)->assertOk()->assertSee('watch?v=dQw4w9WgXcQ', false);
+        $this->asAdmin()->get('/admin/gallery/listing')->assertOk()->assertSee('img.youtube.com/vi/dQw4w9WgXcQ', false);
+
+        DB::table('tbl_gallery')->where('uniqueid', $row->uniqueid)->delete();
+    }
 }

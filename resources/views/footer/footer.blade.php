@@ -67,6 +67,8 @@
             <h5 class="footer-title orange">Academy RESOURCES</h5>
             <ul class="footer-links">
               <li><a href="{{url('/')}}/academy-resource">Academy Resources</a></li>
+              <li><a href="{{url('/')}}/admission">Admission</a></li>
+              <li><a href="{{url('/')}}/pay-now">Pay Now</a></li>
               <!-- <li><a href="https://www.asiapastryforum.com">Program Flyers</a></li> -->
               <!-- <li><a href="https://www.asiapastryforum.com">Program Application</a></li> -->
               <li><a href="{{url('/')}}/international-paid-internship">International Paid Internship</a></li>
@@ -99,7 +101,7 @@
         <!-- Bottom Footer -->
         <div class="footer-bottom mt-5 ">
           <div class="copyright text-start mt-4">
-            Copyright 2025 &copy; Academy of Pastry and Culinary Arts India
+            Copyright {{ date('Y') }} &copy; Academy of Pastry and Culinary Arts India
           </div>
         </div>
         <a href="https://wa.me/917208644195" class="watsapp-footer">

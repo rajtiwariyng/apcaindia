@@ -8,13 +8,14 @@ if(count($data)>0)
  $uniqueid=$data[0]->uniqueid; 
  $category=$data[0]->category;
   $caption=$data[0]->caption;  
+ $videourl=$data[0]->videourl;
  //$title=$data[0]->title; 
  $image=$data[0]->image;
  
  $created_at=$data[0]->created_at;
 
  $btnName="Update";
- $pagetitle="Edit Gallery Photo";
+ $pagetitle="Edit Gallery Photo / Video";
  $status=$data[0]->status;
 }
 else
@@ -23,11 +24,12 @@ $uniqueid =  Request::segment(4);
 
 $category='';
 $caption='';
+$videourl='';
 //$title='';
 $image='';
 $created_at='';
 $btnName="Add";
-$pagetitle="Add Gallery Photo";
+$pagetitle="Add Gallery Photo / Video";
 
 $status="";
 }
@@ -77,7 +79,12 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
                   <label for="">Caption<span class="astric">*</span></label>                              
                   <input type="text" name="caption" id="caption" class="form-control ckeditor" value="<?php echo $caption;?>">                    
                 </div> 
-             <div class="form-group">
+             <div class="form-group" id="videoField" style="display:none">
+                  <label for="">YouTube link<span class="astric">*</span></label>
+                  <input type="text" name="videourl" id="videourl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." value="{{$videourl ? 'https://www.youtube.com/watch?v='.$videourl : ''}}">
+                  <small>Paste the video's YouTube link. It shows in the Videos tab of the Gallery page.</small>
+                </div>
+             <div class="form-group" id="imageField">
                     <label for="">Image<span class="astric">*</span></label>
                     <label for="" class="al-uploadfile">
                     <span class="error-msg" id="errorMsg"></span>
@@ -107,6 +114,7 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
                       <option <?php if($categories->name==$category){echo "selected";}else{echo "";}?> value="{{$categories->name}}">{{$categories->name}}</option>
                       @endforeach
                       @endif
+                      <option value="videos" <?php if($category=='videos'){echo "selected";}?>>Videos (YouTube)</option>
                                        
                 </select>                 
                 </div>   
@@ -148,6 +156,15 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
  @include('Admin::common-file.footer') 
 
    <script type="text/javascript">
+  // Videos need a YouTube link instead of an image.
+  function toggleVideoField()
+  {
+    var isVideo = $("#category").val() == 'videos';
+    $("#videoField").toggle(isVideo);
+    $("#imageField").toggle(!isVideo);
+  }
+  $(function(){ toggleVideoField(); $("#category").on("change", toggleVideoField); });
+
   function updategallery()
   {
    
@@ -159,6 +176,7 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
     var imagePath = $("#imagePath").val();
     //var title = $("#title").val();
     var publishingOption = $("#publishingOption").val();
+    var videourl = $("#videourl").val().trim();
 
     if(caption =='')
       {
@@ -217,6 +235,18 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
         } 
 
    
+   if(category =='videos' && videourl =='')
+        {
+        document.getElementById("wordCnt").innerHTML="Please enter the YouTube link." ;
+        $("#videourl").css("border","#ff1346 solid 1px"); 
+           $("#wordCnt").css("text-align", "center");
+        return false;
+        }
+        else
+        {
+          $("#videourl").css("border","#d3d3d3 solid 1px"); 
+        }
+
    if(publishingOption =='')
         {
         document.getElementById("wordCnt").innerHTML="Please select publishing options" ;
@@ -244,6 +274,7 @@ $data['eventcategory']=DB::table('gallary_category')->where('status','=','1')->g
         form.append('publishingStatus', publishingOption);      
         //form.append('title', title);
         form.append('caption', caption);      
+        form.append('videourl', videourl);
 
         form.append('uniqueid', '{{$uniqueid}}');     
    $("#pleasewaitimage").css('display','block'); 

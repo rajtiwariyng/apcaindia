@@ -36,7 +36,47 @@ return [
     | 2026-12-07) => closest page on the new site. Targets chosen from each old page's title;
     | pages with no direct equivalent go to the nearest listing page. See docs/GOLIVE_AUDIT.md.
     */
+
+    /*
+    | html_pages_kept: old *.html URLs that are served as-is (200, no redirect) because the client wants the
+    | indexed URLs unchanged (2026-12-15). Each one runs the same controller as its target page; the <link rel=canonical>
+    | and /sitemap.xml use the .html URL. The first .html listed for a target is its canonical.
+    */
+    'html_pages_kept' => [
+        'bangalore.html' => '/bangalore',
+        'gurgaon.html' => '/gurgaon',
+        'mumbai.html' => '/mumbai',
+        'delhi.html' => '/delhi',
+        'culinary-full-time.html' => '/course/advanced-diploma-in-culinary-arts',
+        'culinary-course.html' => '/course/advanced-diploma-in-culinary-arts',
+        'pastry-full-time.html' => '/course/advanced-diploma-in-pastry-bakery-arts',
+        'pastry-course.html' => '/course/advanced-diploma-in-pastry-bakery-arts',
+        'bachelor-degree.html' => '/course/bachelor-degree-with-specialization-in-pastry-culinary-arts',
+        'part-time.html' => '/course/weekend-part-time-pastry-program',
+        'culinary-part-time.html' => '/course/weekend-part-time-culinary-program',
+        '12-wk-intensive-course.html' => '/course/12-weeks-intensive-course',
+        'eggless.html' => '/course/eggless-6-week-certificate',
+        'alumni.html' => '/apca-alumni',
+        'accomodation.html' => '/accomodation',
+        'career.html' => '/career',
+        'contact-us.html' => '/contact-us',
+        'faq.html' => '/faq',
+        'message-from-founder.html' => '/message-from-founder',
+        'news.html' => '/news',
+        'newsletter.html' => '/newsletter',
+        'online-registration.html' => '/online-registration',
+        'pay-now.html' => '/pay-now',
+        'policy.html' => '/privacy-policy',
+        'terms.html' => '/terms-and-conditions',
+        'recipe-ebooks.html' => '/recipe-and-inspiration',
+        'events.html' => '/news',
+        'events-graduation-day.html' => '/news/graduation-day',
+        'events-kids-workshop.html' => '/news/kids-workshop',
+        'events_ChefChampCompetition.html' => '/news/chef-champ-competition',
+    ],
+
     'html_pages' => [
+        'degree-program.html' => '/bachelor-degree.html',   // the live site also redirects this one
         // Old pages found by the 2026-12-14 live crawl (not in the sitemap list)
         'index.html' => '/',
         'refund-policy.html' => '/privacy-policy',
@@ -46,50 +86,19 @@ return [
         'gallery.html' => '/gallery',
         'sponsors.html' => '/contact-us',
         // Campuses
-        'bangalore.html' => '/bangalore',
-        'gurgaon.html' => '/gurgaon',
-        'mumbai.html' => '/mumbai',
-        'delhi.html' => '/delhi',
         'center.html' => '/contact-us',               // "Our Centres" (campus list is on Contact Us)
         'malaysia.html' => 'https://www.apcamalaysia.com',
         'phillipines.html' => 'https://apcaphilippines.com',
 
         // Courses
-        'culinary-full-time.html' => '/course/advanced-diploma-in-culinary-arts',
-        'culinary-course.html' => '/course/advanced-diploma-in-culinary-arts',
-        'pastry-full-time.html' => '/course/advanced-diploma-in-pastry-bakery-arts',
-        'pastry-course.html' => '/course/advanced-diploma-in-pastry-bakery-arts',
-        'bachelor-degree.html' => '/course/bachelor-degree-with-specialization-in-pastry-culinary-arts',
-        'degree-program.html' => '/course/bachelor-degree-with-specialization-in-pastry-culinary-arts',
-        'part-time.html' => '/course/weekend-part-time-pastry-program',     // Certification in Baking & Confectionery
-        'culinary-part-time.html' => '/course/weekend-part-time-culinary-program',
-        '12-wk-intensive-course.html' => '/course/12-weeks-intensive-course',
-        'eggless.html' => '/course/eggless-6-week-certificate',
         'intensive-pastry.html' => '/apca-programs',    // 6-week intensive pastry: no longer offered
         'master-class.html' => '/apca-programs',        // 2023 master class
 
         // About / info pages
         'chefs.html' => '/chef-educators',
-        'alumni.html' => '/apca-alumni',
-        'accomodation.html' => '/accomodation',
-        'career.html' => '/career',
-        'contact-us.html' => '/contact-us',
-        'faq.html' => '/faq',
-        'message-from-founder.html' => '/message-from-founder',
-        'news.html' => '/news',
-        'newsletter.html' => '/newsletter',
-        'online-registration.html' => '/online-registration',
-        'pay-now.html' => '/pay-now',
-        'policy.html' => '/privacy-policy',
-        'terms.html' => '/terms-and-conditions',
-        'recipe-ebooks.html' => '/recipe-and-inspiration',
         'pastry-culinary-institute.html' => '/industrial-visit',   // "Industrial Visit & Educational Tour"
 
         // Events and galleries
-        'events.html' => '/news',
-        'events-graduation-day.html' => '/news/graduation-day',
-        'events-kids-workshop.html' => '/news/kids-workshop',
-        'events_ChefChampCompetition.html' => '/news/chef-champ-competition',
         'culinary-gallery.html' => '/gallery',
         'pastry-gallery.html' => '/gallery',
         'videos-gallery.html' => '/gallery',

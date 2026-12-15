@@ -135,7 +135,7 @@ class NewsTest extends TestCase
             ->assertDontSee('April 2031')
             ->assertDontSee($hidden->slug);
         $this->get('/news')->assertSee(url('newsletter').'#'.$slug, false);
-        $this->get('/newsletter.html')->assertRedirect('/newsletter');
-        $this->get('/sitemap.xml')->assertSee('/newsletter</loc>', false);
+        $this->get('/newsletter.html')->assertOk(); // kept as-is, no redirect (2026-12-15)
+        $this->get('/sitemap.xml')->assertSee('/newsletter.html</loc>', false);
     }
 }

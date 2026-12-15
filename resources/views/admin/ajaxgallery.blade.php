@@ -47,7 +47,13 @@
                          
                       <td> {{$category}} </td>
 
-                        <td><img src="{{url('/')}}/assets/upload/photogallery/<?php echo $dataresult->image;?>" style="width: 130px;height: 70px;"></td>                       
+                        <td>
+                          @if($category=='videos' && $dataresult->videourl)
+                            <img src="https://img.youtube.com/vi/{{$dataresult->videourl}}/mqdefault.jpg" style="width: 130px;height: 70px;object-fit:cover" alt="YouTube video"> <small>Video</small>
+                          @else
+                            <img src="{{url('/')}}/assets/upload/photogallery/<?php echo $dataresult->image;?>" style="width: 130px;height: 70px;">
+                          @endif
+                        </td>                       
                          
                          <td>                         
                         <div class="editDlt">                       

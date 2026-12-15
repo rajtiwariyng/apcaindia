@@ -41,6 +41,26 @@ class GalleryController extends Controller
         return view('Admin::creategallery', compact('data'));
     }
 
+    /** Gallery videos are stored with this category; the public Videos tab shows them. */
+    public const VIDEO_CATEGORY = 'videos';
+
+    /** The 11-character YouTube id from a watch / share / embed / shorts link (or the bare id), else null. */
+    public static function youtubeId(string $input): ?string
+    {
+        $input = trim($input);
+
+        if (preg_match('/^[A-Za-z0-9_-]{11}$/', $input)) {
+            return $input;
+        }
+
+        if (preg_match('~^https?://(?:www\.|m\.)?(?:youtube\.com|youtube-nocookie\.com)/(?:watch\?(?:[^#]*&)?v=|embed/|shorts/|live/)([A-Za-z0-9_-]{11})(?:[?&#/]|$)~i', $input, $m)
+            || preg_match('~^https?://youtu\.be/([A-Za-z0-9_-]{11})(?:[?&#/]|$)~i', $input, $m)) {
+            return $m[1];
+        }
+
+        return null;
+    }
+
     public function addupdategallery(Request $request)
     {
         $category = trim((string) $request->input('category'));
@@ -50,10 +70,21 @@ class GalleryController extends Controller
         $uniqueid = trim((string) $request->input('uniqueid'));
         $publishingStatus = trim((string) $request->input('publishingStatus'));
 
-        try {
-            $filename = $this->images->resolve($request->file('imageidd'), $image_name, $imagePath, 'photogallery');
-        } catch (ImageUploadException $e) {
-            return response()->json(['status' => '401', 'msg' => $e->getMessage()]);
+        $videoId = null;
+        $filename = null;
+
+        if ($category === self::VIDEO_CATEGORY) {
+            $videoId = self::youtubeId((string) $request->input('videourl'));
+
+            if ($videoId === null) {
+                return response()->json(['status' => '401', 'msg' => 'Please enter a valid YouTube link.']);
+            }
+        } else {
+            try {
+                $filename = $this->images->resolve($request->file('imageidd'), $image_name, $imagePath, 'photogallery');
+            } catch (ImageUploadException $e) {
+                return response()->json(['status' => '401', 'msg' => $e->getMessage()]);
+            }
         }
 
         try {
@@ -61,6 +92,7 @@ class GalleryController extends Controller
                 Gallery::where('uniqueid', '=', $uniqueid)->update([
                     'category' => $category,
                     'image' => $filename,
+                    'videourl' => $videoId,
                     'updated_at' => date('Y-m-d h:i:s'),
                     'ip' => $request->ip(),
                     'status' => $publishingStatus,
@@ -74,6 +106,7 @@ class GalleryController extends Controller
                 'uniqueid' => random_unique_id(),
                 'category' => $category,
                 'image' => $filename,
+                'videourl' => $videoId,
                 'created_at' => date('Y-m-d h:i:s'),
                 'ip' => $request->ip(),
                 'status' => $publishingStatus,
